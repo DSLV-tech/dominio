@@ -6,13 +6,15 @@
 import { memo } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { useUIStore } from '../../store/uiStore';
-import { FACTION_DEFINITIONS, FACTION_LORE } from '../../data';
+import { FACTION_DEFINITIONS, FACTION_LORE, TERRITORY_DEFINITIONS } from '../../data';
+import { BARRICADE_COST, barricadeBlocker } from '../../engine';
 import type { GamePhase, Player } from '../../types';
-import { PHASES, PHASE_INDEX } from './phaseMeta';
+import { PHASES, PHASE_INDEX, canStillBarricade, phaseHint } from './phaseMeta';
 import { cssVars } from '../common/cssVars';
 import { FactionEmblem } from '../common/FactionEmblem';
 import { TroopStepper } from '../common/TroopStepper';
 import { useLocalTurn } from '../../online/useControl';
+import { BarricadeIcon } from '../common/BarricadeIcon';
 import { waitingLabel } from '../../online/control';
 
 // ─── Sotto-componenti ─────────────────────────────────────────────────────────
@@ -52,6 +54,37 @@ const PhaseStepper = memo(function PhaseStepper({ phase }: { phase: GamePhase })
   );
 });
 
+// Barricata dell'Ordine Civico: agisce sul territorio scelto per lo spostamento.
+const BarricadeButton = memo(function BarricadeButton() {
+  const target  = useUIStore(s => s.moveFromId);
+  const blocker = useGameStore(s => {
+    const g = s.game;
+    if (!g) return 'Partita non in corso.';
+    const me = g.players[g.currentPlayerIndex]!;
+    return target ? barricadeBlocker(g, me.id, target) : 'Scegli prima un tuo territorio.';
+  });
+  const build      = useGameStore(s => s.buildBarricade);
+  const setMoveFrom = useUIStore(s => s.setMoveFrom);
+  const name = target ? TERRITORY_DEFINITIONS[target].name : null;
+  const label = name
+    ? `Alza una barricata a ${name}: −${BARRICADE_COST} ${BARRICADE_COST === 1 ? 'truppa' : 'truppe'}, +1 ai dadi in difesa`
+    : 'Barricata: scegli prima un tuo territorio';
+  return (
+    <button
+      type="button"
+      className="btn btn--ghost btn--barricade"
+      disabled={!!blocker}
+      title={blocker ?? label}
+      aria-label={blocker ? `Barricata non disponibile: ${blocker}` : label}
+      onClick={() => { if (target) { build(target); setMoveFrom(null); } }}
+    >
+      <BarricadeIcon className="btn--barricade__icon" />
+      <span className="btn--barricade__label">Barricata</span>
+      <span>−{BARRICADE_COST}</span>
+    </button>
+  );
+});
+
 // ─── PhaseBar ─────────────────────────────────────────────────────────────────
 
 export const PhaseBar = memo(function PhaseBar() {
@@ -63,6 +96,7 @@ export const PhaseBar = memo(function PhaseBar() {
   const endAttackPhase      = useGameStore(s => s.endAttackPhase);
   const endMovementPhase    = useGameStore(s => s.endMovementPhase);
   const reinforcementBudget = useGameStore(s => s.reinforcementBudget);
+  const barricadeReady      = useGameStore(s => canStillBarricade(s.game));
 
   const stagingTroops    = useUIStore(s => s.stagingTroops);
   const setStagingTroops = useUIStore(s => s.setStagingTroops);
@@ -74,6 +108,7 @@ export const PhaseBar = memo(function PhaseBar() {
   const meta = PHASES[PHASE_INDEX[phase]]?.[1];
   // comandi solo a chi gioca da questo dispositivo (online: non durante il turno dell'amico)
   const human = localTurn;
+  const hint = phaseHint(phase, barricadeReady);
 
   function handleNextPhase() {
     if (phase === 'REINFORCEMENT') confirmReinforcements();
@@ -116,6 +151,7 @@ export const PhaseBar = memo(function PhaseBar() {
             {phase === 'MOVEMENT' && (
               <>
                 <TroopStepper value={stagingTroops} onChange={setStagingTroops} />
+                {barricadeReady && <BarricadeButton />}
                 <button type="button" className="btn btn--phase" onClick={handleNextPhase}>Chiudi la notte →</button>
               </>
             )}
@@ -123,7 +159,7 @@ export const PhaseBar = memo(function PhaseBar() {
         )}
       </div>
 
-      {human && meta && <p className="turnbar__hint">{meta.hint}</p>}
+      {human && hint && <p className="turnbar__hint">{hint}</p>}
     </section>
   );
 });

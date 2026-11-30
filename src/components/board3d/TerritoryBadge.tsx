@@ -8,6 +8,7 @@
 
 import { memo, useLayoutEffect, useRef } from 'react';
 import { StableHtml } from './StableHtml';
+import { BarricadeIcon } from '../common/BarricadeIcon';
 import type { TerritoryId } from '../../types';
 
 interface TerritoryBadgeProps {
@@ -17,6 +18,8 @@ interface TerritoryBadgeProps {
   readonly name: string;
   readonly showName: boolean;
   readonly isBottleneck: boolean;
+  /** Barricata dell'Ordine: transenna sul bordo del gettone. */
+  readonly barricade: boolean;
   readonly interactive: boolean;
   readonly onSelect: (id: TerritoryId) => void;
   readonly onHover: (id: TerritoryId | null) => void;
@@ -83,7 +86,7 @@ const Z_IDLE: [number, number] = [20, 0];
 const Z_NAMED: [number, number] = [40, 21];
 
 export const TerritoryBadge = memo(function TerritoryBadge({
-  id, troops, color, name, showName, isBottleneck, interactive, onSelect, onHover,
+  id, troops, color, name, showName, isBottleneck, barricade, interactive, onSelect, onHover,
 }: TerritoryBadgeProps) {
   return (
     <StableHtml position={[0, 0.55, 0.95]} center zIndexRange={showName ? Z_NAMED : Z_IDLE}>
@@ -92,7 +95,7 @@ export const TerritoryBadge = memo(function TerritoryBadge({
         data-territory={id}
         role="button"
         tabIndex={interactive ? 0 : -1}
-        aria-label={`${name}: ${troops} truppe`}
+        aria-label={`${name}: ${troops} truppe${barricade ? ', barricata' : ''}`}
         style={{ cursor: interactive ? 'pointer' : 'default' }}
         onClick={() => onSelect(id)}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(id); } }}
@@ -103,6 +106,7 @@ export const TerritoryBadge = memo(function TerritoryBadge({
         <div key={troops} className="b3d-badge" style={{ borderColor: color, color }}>
           {troops}
         </div>
+        {barricade && <BarricadeIcon className="b3d-barricade" />}
       </div>
     </StableHtml>
   );

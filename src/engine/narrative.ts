@@ -204,7 +204,7 @@ export function beatToDispatch(beat: StoryBeat, round: number, serial: number): 
     case 'GAME_START':
       return {
         id, round, tone: 'act', faction: null,
-        headline: 'Novarata senza sindaco',
+        headline: 'Castelmora senza sindaco',
         body: 'Venier morto nel rogo di Palazzo del Potere. Trenta notti all\'arrivo del commissario. Le fazioni sono già in strada.',
       };
 

@@ -94,6 +94,9 @@ export interface GameState {
   /** Whether the current player has conquered at least one territory this turn */
   conqueredThisTurn: boolean;
 
+  /** L'Ordine Civico ha già alzato la sua barricata in questo turno */
+  barricadeBuiltThisTurn: boolean;
+
   /** Currently resolved attack (for UI animation) */
   pendingAttack: PendingAttack | null;
 

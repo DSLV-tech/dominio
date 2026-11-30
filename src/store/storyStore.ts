@@ -12,6 +12,10 @@ import type { Dispatch, StoryAct } from '../types';
 const MAX_DISPATCHES = 60;
 
 interface StoryStore {
+  /** Schermata del titolo superata in questa sessione. */
+  titleDone: boolean;
+  leaveTitle: () => void;
+
   /** Prologo visto in questa sessione: si passa direttamente alla lobby. */
   prologueDone: boolean;
   finishPrologue: () => void;
@@ -32,6 +36,9 @@ interface StoryStore {
 }
 
 export const useStoryStore = create<StoryStore>((set) => ({
+  titleDone: false,
+  leaveTitle: () => set({ titleDone: true }),
+
   prologueDone: false,
   finishPrologue: () => set({ prologueDone: true }),
   replayPrologue: () => set({ prologueDone: false }),

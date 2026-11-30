@@ -30,7 +30,7 @@ export function JoinScreen() {
         <span className="kicker">Invito</span>
       </header>
 
-      <h1 className="room__title">Ti hanno sfidato a Novarata</h1>
+      <h1 className="room__title">Ti hanno sfidato a Castelmora</h1>
       <p className="room__hint">Stanza <strong className="room__code room__code--inline">{code}</strong></p>
 
       <form className="join" onSubmit={submit}>

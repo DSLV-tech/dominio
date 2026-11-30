@@ -2,7 +2,7 @@
 // Etichetta, colore e suggerimento delle tre fasi del turno: condivisi da
 // PhaseBar (barra del turno) e MapDock (fascia sotto la mappa sui telefoni).
 
-import type { GamePhase } from '../../types';
+import type { GamePhase, GameState } from '../../types';
 
 export type PlayablePhase = Extract<GamePhase, 'REINFORCEMENT' | 'ATTACK' | 'MOVEMENT'>;
 
@@ -22,8 +22,18 @@ export const PHASE_INDEX: Readonly<Record<GamePhase, number>> = {
   SETUP: -1, REINFORCEMENT: 0, ATTACK: 1, MOVEMENT: 2, EVENT_PHASE: 2, GAME_OVER: 3,
 };
 
-/** Cosa fare adesso nella fase (null fuori dalle fasi giocabili). */
-export function phaseHint(phase: GamePhase): string | null {
-  return PHASES[PHASE_INDEX[phase]]?.[1].hint ?? null;
+const BARRICADE_HINT = 'Ordine: tocca un tuo territorio con almeno 2 truppe e premi «Barricata» (una per quartiere).';
+
+/** Cosa fare adesso nella fase (null fuori dalle fasi giocabili).
+ *  `barricadeReady`: l'Ordine Civico può ancora alzare la barricata del turno. */
+export function phaseHint(phase: GamePhase, barricadeReady = false): string | null {
+  const hint = PHASES[PHASE_INDEX[phase]]?.[1].hint ?? null;
+  return hint && phase === 'MOVEMENT' && barricadeReady ? `${hint} ${BARRICADE_HINT}` : hint;
+}
+
+/** L'Ordine Civico di turno può ancora alzare una barricata (selettore per gameStore). */
+export function canStillBarricade(game: GameState | null): boolean {
+  if (!game || game.phase !== 'MOVEMENT' || game.barricadeBuiltThisTurn) return false;
+  return game.players[game.currentPlayerIndex]?.factionId === 'ORDINE';
 }
 

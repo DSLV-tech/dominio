@@ -11,7 +11,7 @@ export const BoardLoadingOverlay = memo(function BoardLoadingOverlay() {
   return (
     <div className="b3d-overlay" role="status" aria-live="polite">
       <div className="b3d-loader">
-        <div className="b3d-loader-title">Costruzione di Novarata…</div>
+        <div className="b3d-loader-title">Costruzione di Castelmora…</div>
         <div className="b3d-loader-bar"><div style={{ width: `${pct}%` }} /></div>
         <div className="b3d-loader-pct">{pct}%</div>
       </div>

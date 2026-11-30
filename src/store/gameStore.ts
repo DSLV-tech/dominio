@@ -20,6 +20,8 @@ import {
   updatePiazzaHold,
   getEliminatedPlayerIds,
   resolveEventCard,
+  buildBarricade,
+  dropBarricade,
 } from '../engine';
 import type { EventCardContext } from '../engine';
 import { getSetBonus } from '../data';
@@ -50,6 +52,8 @@ interface GameStore {
 
   // Movement phase
   moveTroops: (fromId: TerritoryId, toId: TerritoryId, count: number) => void;
+  /** Ordine Civico: converte 2 truppe in una barricata (una per turno, fase di spostamento). */
+  buildBarricade: (territoryId: TerritoryId) => void;
   endMovementPhase: () => void;
 
   // Turn management
@@ -242,8 +246,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
       ? { ...toState, ownerId: currentPlayer.id, troops: movedIn }
       : { ...toState, troops: toState.troops - result.defenderLosses };
 
-    // Check if defender is eliminated
-    let updatedPlayers = game.players;
+    // Check if defender is eliminated (la barricata cade col territorio)
+    let updatedPlayers = result.conquered
+      ? dropBarricade(game, defenderPlayerId, toId).players
+      : game.players;
     const conquered = game.conqueredThisTurn || result.conquered;
 
     // Effetti di Rappresaglia: consumo del bersaglio usato; chi perde un territorio con la carta pronta ottiene il bersaglio
@@ -266,7 +272,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       }).filter(t => t.ownerId === defenderPlayerId);
 
       if (defenderTerritories.length === 0) {
-        updatedPlayers = game.players.map(p =>
+        updatedPlayers = updatedPlayers.map(p =>
           p.id === defenderPlayerId ? { ...p, isEliminated: true } : p
         );
         // Inherit eliminated player's cards
@@ -366,6 +372,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
+  buildBarricade: (territoryId) => {
+    const { game } = get();
+    if (!game) return;
+    const currentPlayer = game.players[game.currentPlayerIndex]!;
+    const next = buildBarricade(game, currentPlayer.id, territoryId);
+    if (next !== game) set({ game: next });
+  },
+
   endMovementPhase: () => {
     const { game } = get();
     if (!game || game.phase !== 'MOVEMENT') return;
@@ -454,6 +468,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         round: nextRound,
         currentPlayerIndex: nextIdx,
         conqueredThisTurn: false,
+        barricadeBuiltThisTurn: false,
         pendingAttack: null,
         activeEffects: cleanEffects,
       },

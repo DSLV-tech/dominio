@@ -21,7 +21,7 @@
   <path fill="url(#gold)" fill-rule="evenodd"
     d="M150 118 H262 C352 118 410 176 410 252 C410 328 352 386 262 386 H150 Z
        M206 168 V336 H258 C318 336 352 300 352 252 C352 204 318 168 258 168 Z"/>
-  <!-- skyline di Novarata dentro la D: palazzo, campanile, cupola -->
+  <!-- skyline di Castelmora dentro la D: palazzo, campanile, cupola -->
   <g fill="#e8a33d">
     <path d="M218 336 V276 L236 262 L254 276 V336 Z"/>
     <path d="M262 336 V214 L272 192 L282 214 V336 Z"/>

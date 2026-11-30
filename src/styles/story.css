@@ -51,6 +51,93 @@
   .prologue__actions .btn { min-height: 44px; padding: 0 12px; }
 }
 
+/* ─── Schermata del titolo ────────────────────────────────────────────────── */
+.title {
+  position: relative; min-height: 100dvh; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center;
+  padding: clamp(20px, 5vh, 48px) var(--gutter) max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(1100px 520px at 50% 108%, rgba(232, 110, 35, 0.28), transparent 70%),
+    linear-gradient(180deg, #06080b 0%, #0d1118 55%, #1a1410 100%);
+}
+.title__art {
+  position: absolute; z-index: -2; inset: 0;
+  background-size: cover; background-position: 50% 70%;
+  animation: title-art 2s var(--ease-out) both, title-drift 40s ease-in-out 2s infinite alternate;
+}
+/* velo: cielo più scuro dietro al titolo, bordo inferiore che sfuma nell'inchiostro */
+.title__art::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(max(60%, 420px) 50% at 50% 46%, rgba(6, 8, 11, 0.72), transparent 78%),
+    linear-gradient(180deg, rgba(6, 8, 11, 0.35) 0%, transparent 35%, transparent 70%, rgba(6, 8, 11, 0.7) 100%);
+}
+@keyframes title-art   { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1.02); } }
+@keyframes title-drift { from { transform: scale(1.02); } to { transform: scale(1.08) translateY(-1%); } }
+.title__fire {
+  position: absolute; z-index: -1; left: 34%; right: 38%; top: 38%; height: 24%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 120, 30, 0.22), transparent);
+  filter: blur(30px); mix-blend-mode: screen; animation: ember 3.2s ease-in-out infinite alternate;
+}
+
+.title__content {
+  position: relative; display: grid; justify-items: center; gap: clamp(10px, 2vh, 18px); text-align: center;
+  width: min(720px, 100%);
+}
+.title__kicker { animation: fade-in-up 600ms 200ms ease-out both; }
+.title .title__mark {   /* .title: vince sulle riduzioni di .brand-mark in mobile.css */
+  margin: 0; font-size: clamp(56px, 14vw, 148px); letter-spacing: 0.18em; padding-left: 0.18em; /* compensa la spaziatura finale */
+  filter: drop-shadow(0 4px 28px rgba(232, 163, 61, 0.35));
+  animation: title-mark 1.1s 350ms var(--ease-out) both;
+}
+@keyframes title-mark { from { opacity: 0; letter-spacing: 0.5em; filter: blur(8px); } to { opacity: 1; } }
+.title__sub {
+  margin: 0; font: italic 400 clamp(18px, 2.6vw, 26px)/1.2 var(--font-serif); color: var(--text);
+  animation: fade-in-up 700ms 900ms ease-out both;
+}
+
+.title__factions { list-style: none; margin: clamp(6px, 2vh, 18px) 0 0; padding: 0; display: flex; gap: clamp(14px, 3vw, 32px); }
+.title__faction {
+  display: grid; justify-items: center; gap: 6px;
+  font: 600 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text);
+  text-shadow: 0 1px 2px #000, 0 0 10px rgba(0, 0, 0, 0.9);
+  animation: fade-in-up 500ms ease-out both; animation-delay: calc(1100ms + var(--i) * 110ms);
+}
+.title__faction .emblem { filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--faction) 45%, transparent)); transition: transform 200ms var(--ease-out); }
+.title__faction:hover .emblem { transform: translateY(-3px) scale(1.06); }
+
+.title__actions {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: clamp(8px, 2.5vh, 22px);
+  animation: fade-in-up 600ms 1600ms ease-out both;
+}
+.title__start { min-width: 220px; min-height: 48px; font-size: 16px; }
+.title__actions .btn { min-height: 48px; }
+.title__actions .btn--ghost { background: rgba(8, 10, 14, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.title__sub, .title__kicker { text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.85); }
+.title__hint {
+  margin: 0; font: 400 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+  animation: fade-in 600ms 2000ms ease-out both, title-blink 2.4s 2.6s ease-in-out infinite;
+}
+@keyframes title-blink { 50% { opacity: 0.35; } }
+
+@media (hover: none) { .title__hint { display: none; } }
+@media (max-width: 560px) {
+  .title__actions { flex-direction: column; align-self: stretch; }
+  .title__start { min-width: 0; }
+  .title__faction .emblem { width: 44px; height: 44px; }
+}
+/* telefono in orizzontale: tutto in uno schermo */
+@media (max-height: 520px) {
+  .title__content { gap: 6px; }
+  .title .title__mark { font-size: clamp(40px, 13vh, 72px); }
+  .title__sub { font-size: 16px; }
+  .title__factions { margin-top: 2px; }
+  .title__faction .emblem { width: 36px; height: 36px; }
+  .title__actions { margin-top: 4px; }
+  .title__actions .btn { min-height: 40px; }
+  .title__hint { display: none; }
+}
+
 /* ─── Interludio d'atto ───────────────────────────────────────────────────── */
 .interlude {
   position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 16px;

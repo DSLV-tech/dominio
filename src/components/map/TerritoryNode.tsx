@@ -4,6 +4,7 @@
 //  - fascia verticale nel colore della fazione, nome su una o due righe
 //  - gettone delle truppe a moneta (pop al cambio del numero)
 //  - stella per gli snodi strategici
+//  - transenna in basso a destra se c'è una Barricata dell'Ordine
 // Stile in styles/map2d.css (classi per variante + custom property --faction).
 // Hover: la targa si solleva (CSS, rispetta reduced-motion). Nessun <title>
 // nativo: il nome e i dettagli li mostra la scheda TerritoryInfoCard.
@@ -12,6 +13,7 @@ import { memo, useCallback, useState, type KeyboardEvent } from 'react';
 import type { TerritoryDefinition, TerritoryState, Player, TerritoryVariant } from '../../types';
 import { FACTION_DEFINITIONS } from '../../data';
 import { cssVars } from '../common/cssVars';
+import { BarricadeGlyph } from '../common/BarricadeIcon';
 import { NODE_H, NODE_W } from './layout2d';
 
 export type NodeVariant = TerritoryVariant;
@@ -61,6 +63,7 @@ export const TerritoryNode = memo(function TerritoryNode({
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(id); }
   }, [id, onClick]);
   const [line1, line2] = splitName(name);
+  const barricade = !!owner?.barricades[id];
 
   const classes = ['tnode', `tnode--${variant}`];
   if (isHovered) classes.push('is-hover');
@@ -83,7 +86,7 @@ export const TerritoryNode = memo(function TerritoryNode({
       transform={`translate(${svgPosition.x - NODE_W / 2}, ${svgPosition.y - NODE_H / 2})`}
       role="button"
       tabIndex={0}
-      aria-label={`${name}, ${ownerLabel}, ${state.troops} truppe${isBottleneck ? ', snodo strategico' : ''}`}
+      aria-label={`${name}, ${ownerLabel}, ${state.troops} truppe${isBottleneck ? ', snodo strategico' : ''}${barricade ? ', barricata' : ''}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       onMouseEnter={handleMouseEnter}
@@ -113,6 +116,13 @@ export const TerritoryNode = memo(function TerritoryNode({
           <g className="tnode__star-wrap" transform="translate(4 3)">
             <circle r={7.5} className="tnode__star-bg" />
             <path className="tnode__star" d={STAR_PATH} />
+          </g>
+        )}
+
+        {barricade && (
+          <g className="tnode__barricade" transform={`translate(${NODE_W - 4}, ${NODE_H - 3})`}>
+            <circle r={11} className="tnode__barricade-bg" />
+            <g transform="scale(1.3)"><BarricadeGlyph /></g>
           </g>
         )}
 

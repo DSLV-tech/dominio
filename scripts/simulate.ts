@@ -3,7 +3,7 @@
 // le partite arrivino alla fine. Uso: npx tsx scripts/simulate.ts [partite] [giocatori]
 import { TERRITORY_CARDS } from '../src/data';
 import { useGameStore } from '../src/store/gameStore';
-import { planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, AI_MAX_ATTACKS_PER_TURN } from '../src/engine';
+import { planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from '../src/engine';
 import { ALL_FACTION_IDS } from '../src/data';
 import type { GameConfig, PlayerCount } from '../src/types';
 
@@ -51,6 +51,8 @@ for (let g = 0; g < GAMES; g++) {
     // spostamento (deciso sullo stato reale)
     const mv = aiChooseMovement(useGameStore.getState().game!, me.id);
     if (mv.shouldMove && mv.fromId && mv.toId && mv.count) s.moveTroops(mv.fromId, mv.toId, mv.count);
+    const bar = aiChooseBarricade(useGameStore.getState().game!, me.id);
+    if (bar) s.buildBarricade(bar);
     s.endMovementPhase();
   }
   const end = useGameStore.getState().game!;

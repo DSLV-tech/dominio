@@ -66,7 +66,15 @@ export function factionBonus(
     const pvControlled = pvZone.territories.filter(
       tid => state.territories[tid as TerritoryId].ownerId === playerId
     ).length;
-    bonus += pvControlled; // max +4
+    // Racket: +1 per ogni territorio del Porto oltre i due di partenza (max +2,
+    // oltre al bonus di zona). Con +1 per territorio la Mano Nera partiva con +2
+    // a turno e vinceva oltre metà delle partite simulate.
+    bonus += Math.max(0, pvControlled - 2);
+  }
+
+  if (player.factionId === 'ORDINE') {
+    // Presidio: ogni barricata in piedi tiene il quartiere e porta 1 rinforzo
+    bonus += Object.keys(player.barricades).length;
   }
 
   return bonus;

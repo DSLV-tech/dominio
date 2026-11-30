@@ -15,16 +15,17 @@ import { useLocalTurn } from '../../online/useControl';
 import { waitingLabel } from '../../online/control';
 import { TurnRecap } from './TurnRecap';
 import { CoachMark } from './CoachMark';
-import { phaseHint } from './phaseMeta';
+import { canStillBarricade, phaseHint } from './phaseMeta';
 import { EventTargetBar } from '../cards/EventTargetBar';
 import { TerritoryInfoCard } from '../story/TerritoryInfoCard';
 
 const PhaseHint = memo(function PhaseHint() {
   const phase   = useGameStore(s => s.game?.phase);
   const current = useGameStore(s => (s.game ? s.game.players[s.game.currentPlayerIndex] ?? null : null));
+  const barricadeReady = useGameStore(s => canStillBarricade(s.game));
   const localTurn = useLocalTurn();
   if (!phase || !current) return null;
-  const text = localTurn ? phaseHint(phase) : `${waitingLabel(current)}…`;
+  const text = localTurn ? phaseHint(phase, barricadeReady) : `${waitingLabel(current)}…`;
   if (!text) return null;
   return <p className="dock__hint" role="status">{text}</p>;
 });

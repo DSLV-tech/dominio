@@ -1,5 +1,5 @@
 // ─── Story Types ──────────────────────────────────────────────────────────────
-// Struttura narrativa di "La Notte Lunga di Novarata".
+// Struttura narrativa di "La Notte Lunga di Castelmora".
 // I contenuti vivono in data/story.ts; il rilevamento dei momenti narrativi
 // in engine/narrative.ts (funzione pura, testabile senza React).
 
@@ -75,7 +75,7 @@ export type StoryBeat =
 
 export type DispatchTone = 'news' | 'alert' | 'act' | 'obituary';
 
-/** Un articolo della Gazzetta di Novarata, generato da uno StoryBeat. */
+/** Un articolo della Gazzetta di Castelmora, generato da uno StoryBeat. */
 export interface Dispatch {
   readonly id: string;
   readonly round: number;

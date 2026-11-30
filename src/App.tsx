@@ -1,5 +1,5 @@
 // ─── App ──────────────────────────────────────────────────────────────────────
-// Instradamento: Prologo → Lobby → Partita (→ Epilogo nel VictoryModal).
+// Instradamento: Titolo → Prologo → Lobby → Partita (→ Epilogo nel VictoryModal).
 // Online: invito (JoinScreen) → sala d'attesa (RoomScreen) → Partita.
 // Layout partita: barra superiore, barra del turno, mappa a tutto spazio,
 // sidebar a schede. Su desktop occupa esattamente il viewport (niente scroll
@@ -25,6 +25,7 @@ import { CoachMark } from './components/hud/CoachMark';
 import { MapDock } from './components/hud/MapDock';
 import { VictoryModal } from './components/modals/VictoryModal';
 import { PrologueScreen } from './components/story/PrologueScreen';
+import { TitleScreen } from './components/story/TitleScreen';
 import { ActInterlude } from './components/story/ActInterlude';
 import { TerritoryInfoCard } from './components/story/TerritoryInfoCard';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
@@ -63,7 +64,7 @@ function StageFallback() {
   return (
     <div className="stage__loading" role="status">
       <span className="spinner" aria-hidden="true" />
-      Novarata si accende…
+      Castelmora si accende…
     </div>
   );
 }
@@ -103,7 +104,7 @@ function GameScreen() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark">DOMINIO</span>
-          <span className="brand-sub">La Notte Lunga di Novarata</span>
+          <span className="brand-sub">La Notte Lunga di Castelmora</span>
         </div>
         <div className="topbar__actions">
           <AudioControls />
@@ -117,7 +118,7 @@ function GameScreen() {
       <PhaseBar />
 
       <div className="game__main">
-        <section className="stage" aria-label="Mappa di Novarata">
+        <section className="stage" aria-label="Mappa di Castelmora">
           {mapMode === '3D' ? (
             <Suspense fallback={<StageFallback />}>
               <GameBoard3D />
@@ -162,6 +163,7 @@ function GameScreen() {
 
 export default function App() {
   const hasGame      = useGameStore(s => s.game !== null);
+  const titleDone    = useStoryStore(s => s.titleDone);
   const prologueDone = useStoryStore(s => s.prologueDone);
   const inRoom       = useOnlineStore(s => s.room !== null || s.resuming);
   const invited      = useOnlineStore(s => s.inviteCode !== null);
@@ -182,6 +184,7 @@ export default function App() {
       {hasGame ? <GameScreen />
         : inRoom ? <RoomScreen />
         : invited ? <JoinScreen />
+        : !titleDone ? <TitleScreen />
         : prologueDone ? <SetupScreen /> : <PrologueScreen />}
     </ErrorBoundary>
   );

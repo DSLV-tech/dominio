@@ -42,7 +42,7 @@ export const VictoryModal = memo(function VictoryModal() {
         </header>
         <p className="frontpage__kicker">{CONDITION_LABELS[condition]}</p>
         <h2 id="victory-title" className="frontpage__headline">
-          Novarata è {lore.grammar.of}
+          Castelmora è {lore.grammar.of}
         </h2>
         <p className="frontpage__deck">
           {lore.leader} riceve il commissario. «{lore.motto}» — Vince <strong>{winner.name}</strong>.

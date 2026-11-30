@@ -83,6 +83,16 @@
 }
 .b3d-star { color: var(--sodium, #e8a33d); margin-right: 5px; }
 
+/* Barricata dell'Ordine: transenna sul bordo in basso a destra del gettone */
+.b3d-barricade {
+  position: absolute; right: -11px; bottom: -9px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #0b0e13;
+  border: 1.2px solid color-mix(in srgb, var(--sodium, #e8a33d) 80%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
 @keyframes b3d-pop {
   0%   { transform: scale(0.6); }
   55%  { transform: scale(1.22); }

@@ -1,9 +1,9 @@
 # Dominio — note per Claude
 
-Gioco web di strategia territoriale tipo Risiko ambientato a Novarata (città immaginaria).
+Gioco web di strategia territoriale tipo Risiko ambientato a Castelmora (città immaginaria).
 Stack: React 19 + TypeScript strict, Zustand, Vite, three.js (@react-three/fiber) per la vista 3D.
 Modelli 3D generati da Blender (`blender/`): città/monumenti da `build_dominio.py` + `export_gltf.py`;
-truppe, bandiere, dadi, arena e stemmi (PNG in `public/ui/`) da `build_pezzi.py` → `./scripts/models.sh`. Game design completo in `../GDD_Dominio.md`.
+truppe, bandiere, dadi, arena e stemmi (PNG in `public/ui/`) da `build_pezzi.py` → `./scripts/models.sh`. Dopo ogni export comprimere con `./scripts/compress-models.sh` (Draco + weld, stessa quantizzazione di Blender; `models.sh` lo fa già). Game design completo in `../GDD_Dominio.md`.
 
 ## Parti da qui: grafo Graphify
 Prima di esplorare i file, leggi `graphify-out/GRAPH_REPORT.md` (nodi centrali, comunità, struttura).
@@ -32,6 +32,7 @@ Preferenze in `uiStore.attackPrefs` (localStorage `dominio.attack`), pannello `h
 `pendingOccupation` + `occupy(n)` (`modals/OccupyDialog`). La tregua è verificata in `validateAttack`. Rappresaglia: `RAPPRESAGLIA_READY` → `RAPPRESAGLIA_TARGET` (primo lancio senza perdite). Spostamento: `GameState.movementRule` (`adjacent`/`chain`, scelto in lobby), `engine/movement.ts`.
 
 ## Eventi, CPU, grafica, guida
+- Barricata (Ordine Civico): regole in `engine/barricade.ts` (costo 1, una per turno nello spostamento, una per quartiere, +1 ai dadi di difesa in `combat.ts`, +1 rinforzo ciascuna in `reinforcements.ts`); CPU `ai.ts → aiChooseBarricade`; pulsante in `hud/PhaseBar`, suggerimento in `phaseMeta.phaseHint`; segno sulla mappa con `common/BarricadeIcon` (2D `TerritoryNode`, 3D `TerritoryBadge`). Bilanciamento verificato con `npm run simulate -- 600 4`.
 - Eventi con bersaglio: `engine/events.ts → getEventTargets`, `uiStore.eventTargeting`, `cards/EventTargetBar`; la CPU gioca via `ai.ts → aiChooseEvent`; Gazzetta: `GameState.lastEvent` → beat `EVENT`.
 - Turno CPU: `store/settingsStore` (velocità, camera), `uiStore.cameraFocus/traces/turnRecap`, `engine/recap.ts`, `hud/TurnRecap`.
 - Possesso: `engine/reinforcements.ts → controlledZones`, `board3d/OwnershipDecal`, `board3d/ZoneOutline`.
@@ -48,7 +49,8 @@ Partita con amici via link. Una stanza = un documento (`rooms/{CODICE}` su Fires
 - Schermate: lobby → «Online» (`SetupScreen.handleOnline`: gli altri umani diventano posti per amici; se non ce ne sono, il giocatore 2) → `online/RoomScreen` (codice, link, posti) ; invito `?stanza=CODICE` → `online/JoinScreen`. Rientro automatico dopo una ricarica (localStorage `dominio.online`).
 - Firebase: `firebase.json` (hosting di `dist/` + regole), `firestore.rules`, `.env.example`. Prima volta `./scripts/firebase-setup.sh` (progetto, app web, `.env.local`, Firestore, accesso anonimo, pubblicazione); poi `npm run deploy`.
 
-## Storia: "La Notte Lunga di Novarata"
+## Storia: "La Notte Lunga di Castelmora"
+Apertura: `story/TitleScreen` (titolo, skyline SVG, stemmi; `storyStore.titleDone`) → prologo → lobby; «Salta il racconto» va dritto in lobby.
 Contenuti in `src/data/story.ts`: prologo (3 pagine), 4 atti per turno (1, 3, 5, 7) con indizi sul mistero
 dell'incendio, dossier delle fazioni (leader, motto, movente, segreto, forme grammaticali), riga di racconto
 per ogni territorio, 12 epiloghi (fazione × condizione di vittoria).

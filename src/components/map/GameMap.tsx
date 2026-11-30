@@ -1,5 +1,5 @@
 // ─── GameMap ──────────────────────────────────────────────────────────────────
-// Mappa 2D (SVG) come una carta di Novarata: fondo con trama e vignettatura,
+// Mappa 2D (SVG) come una carta di Castelmora: fondo con trama e vignettatura,
 // mare lungo il porto, quartieri incorniciati con tacche agli angoli,
 // collegamenti come strade, targhe dei territori, cartiglio con rosa dei venti
 // e legenda. La logica dei click vive in useTerritoryInteraction, condivisa
@@ -15,6 +15,7 @@ import { cssVars } from '../common/cssVars';
 import { ConnectionLines } from './ConnectionLines';
 import { TerritoryNode } from './TerritoryNode';
 import { MAP_H, MAP_W, ZONE_FRAMES, type ZoneFrame } from './layout2d';
+import { BarricadeGlyph } from '../common/BarricadeIcon';
 
 // ─── Decorazioni statiche ─────────────────────────────────────────────────────
 
@@ -103,7 +104,7 @@ const Cartouche = memo(function Cartouche({ round }: { readonly round: number })
         <path d="M -16 0 L 0 -2.4 L 16 0 L 0 2.4 Z" className="map2d__compass-ew" />
         <text y={-21} textAnchor="middle" className="map2d__compass-label">N</text>
       </g>
-      <text x={-54} y={18} textAnchor="end" className="map2d__title">NOVARATA</text>
+      <text x={-54} y={18} textAnchor="end" className="map2d__title">CASTELMORA</text>
       <text x={-54} y={34} textAnchor="end" className="map2d__subtitle">CARTA DEI QUARTIERI · NOTTE {round}</text>
       <line x1={-210} x2={-54} y1={42} y2={42} className="map2d__rule" />
     </g>
@@ -171,8 +172,8 @@ const ZoneHeader = memo(function ZoneHeader({ zone, frame: f, ownerColor }: Zone
 
 const Legend = memo(function Legend() {
   return (
-    <g className="map2d__legend" transform={`translate(${MAP_W / 2 - 160}, ${MAP_H - 30})`} aria-hidden="true">
-      <rect className="map2d__legend-bg" width={320} height={22} rx={11} />
+    <g className="map2d__legend" transform={`translate(${MAP_W / 2 - 205}, ${MAP_H - 30})`} aria-hidden="true">
+      <rect className="map2d__legend-bg" width={410} height={22} rx={11} />
       <g transform="translate(18, 11)">
         <circle r={6.5} className="tnode__star-bg" />
         <path d="M 0 -4.5 L 1.3 -1.5 4.4 -1.3 2 .7 2.8 3.9 0 2.2 -2.8 3.9 -2 .7 -4.4 -1.3 -1.3 -1.5 Z" className="tnode__star" />
@@ -185,6 +186,11 @@ const Legend = memo(function Legend() {
       <g transform="translate(232, 11)">
         <path d="M -6 0 H 6" className="map2d__legend-line map2d__legend-line--move" />
         <text x={11} y={3.2}>spostamento</text>
+      </g>
+      <g transform="translate(330, 11)">
+        <circle r={7.5} className="tnode__barricade-bg" />
+        <g transform="scale(0.85)"><BarricadeGlyph /></g>
+        <text x={12} y={3.2}>barricata</text>
       </g>
     </g>
   );
@@ -265,7 +271,7 @@ export function GameMap() {
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
         className="map2d__svg"
         role="group"
-        aria-label="Mappa 2D di Novarata"
+        aria-label="Mappa 2D di Castelmora"
         xmlns="http://www.w3.org/2000/svg"
       >
         <MapDefs />

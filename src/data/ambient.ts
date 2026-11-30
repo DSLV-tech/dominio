@@ -1,7 +1,7 @@
 // ─── Ambient Data ─────────────────────────────────────────────────────────────
 // Traffico (traffic.json, generato da scripts/traffic.ts sulla mesh della città)
 // + rotte delle barche e stormo di gabbiani, disegnati a mano sulle acque di
-// Novarata. Coordinate three.js (x, z); il livello del mare è in board3d.json.
+// Castelmora. Coordinate three.js (x, z); il livello del mare è in board3d.json.
 // Validazione pigra come per board3d: un JSON corrotto viene intercettato
 // dall'ErrorBoundary della vita cittadina e la plancia resta giocabile.
 

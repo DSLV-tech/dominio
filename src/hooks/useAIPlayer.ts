@@ -16,7 +16,7 @@ import { useStoryStore } from '../store/storyStore';
 import { TERRITORY_DEFINITIONS, getBoardMeta } from '../data';
 import { CPU_DELAY_FACTOR, useSettingsStore } from '../store/settingsStore';
 import type { GameState, TerritoryId } from '../types';
-import { AI_MAX_ATTACKS_PER_TURN, aiChooseAttack, aiChooseEvent, aiChooseMovement, planAITurn, summarizeTurn } from '../engine';
+import { AI_MAX_ATTACKS_PER_TURN, aiChooseAttack, aiChooseEvent, aiChooseBarricade, aiChooseMovement, planAITurn, summarizeTurn } from '../engine';
 import { AI_COMBAT_SPEED, AI_RESULT_HOLD_MS, combatDurationMs } from '../data/combatTimeline';
 import { useRunsAI } from '../online/useControl';
 
@@ -181,6 +181,14 @@ export function useAIPlayer() {
           ui.addLog(`${me.name} sposta ${count} truppe da ${TERRITORY_DEFINITIONS[fromId].name} a ${TERRITORY_DEFINITIONS[toId].name}.`);
         });
       }
+      later((t += DELAY_MOVE), () => {
+        const g = useGameStore.getState().game;
+        const bar = g && aiChooseBarricade(g, me.id);
+        if (!bar) return;
+        focusOn([bar], 15);
+        useGameStore.getState().buildBarricade(bar);
+        ui.addLog(`${me.name} alza una barricata a ${TERRITORY_DEFINITIONS[bar].name}.`);
+      });
       later((t += DELAY_ENDPHASE), () => {
         ui.showNotification(`Fine turno CPU: ${me.name}`);
         ui.setCameraFocus(null);

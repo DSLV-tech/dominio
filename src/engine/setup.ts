@@ -158,6 +158,7 @@ export function createInitialGameState(config: GameConfig): GameState {
     setsCashedCount: 0,
     piazzaHoldCount,
     conqueredThisTurn: false,
+    barricadeBuiltThisTurn: false,
     pendingAttack: null,
     pendingOccupation: null,
     lastEvent: null,

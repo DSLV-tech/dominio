@@ -1,9 +1,9 @@
-// ─── La Notte Lunga di Novarata ───────────────────────────────────────────────
+// ─── La Notte Lunga di Castelmora ───────────────────────────────────────────────
 // Trama: il sindaco Augusto Venier muore nell'incendio di Palazzo del Potere.
 // Il Prefetto commissaria la città: tra trenta notti arriverà il commissario,
-// e tratterà con chi tiene Novarata. Quattro fazioni scendono in strada.
+// e tratterà con chi tiene Castelmora. Quattro fazioni scendono in strada.
 // Sotto la guerra corre un mistero: chi ha appiccato il fuoco, e perché?
-// La voce narrante è Livia Sarti, cronista della Gazzetta di Novarata.
+// La voce narrante è Livia Sarti, cronista della Gazzetta di Castelmora.
 // Chi vince la partita decide quale verità finisce in prima pagina.
 
 import type {
@@ -11,14 +11,14 @@ import type {
   FactionId, TerritoryId, ZoneId, EventCardId,
 } from '../types';
 
-export const NEWSPAPER = 'La Gazzetta di Novarata';
+export const NEWSPAPER = 'La Gazzetta di Castelmora';
 export const CHRONICLER = 'Livia Sarti';
 
 // ─── Prologo ──────────────────────────────────────────────────────────────────
 
 export const PROLOGUE: readonly StoryPage[] = [
   {
-    kicker: 'Novarata · 3 novembre · ore 23:40',
+    kicker: 'Castelmora · 3 novembre · ore 23:40',
     title: 'Il palazzo brucia',
     paragraphs: [
       'Le fiamme si vedono dal porto. Palazzo del Potere, sede del Comune da duecento anni, arde come una torcia sopra Piazza Grande.',
@@ -31,7 +31,7 @@ export const PROLOGUE: readonly StoryPage[] = [
     paragraphs: [
       'Il Consiglio comunale è sciolto. Tra trenta notti arriverà da Roma un commissario straordinario.',
       'Tutti in città sanno cosa significa: il commissario non governerà contro chi tiene le strade. Tratterà con lui.',
-      'Novarata ha trenta notti per scegliersi un padrone.',
+      'Castelmora ha trenta notti per scegliersi un padrone.',
     ],
   },
   {
@@ -82,7 +82,7 @@ export const STORY_ACTS: readonly StoryAct[] = [
     round: 7,
     title: 'Prima dell\'alba',
     paragraphs: [
-      'Il commissario ha anticipato l\'arrivo. Le ultime notti decidono tutto: chi tiene Piazza Grande parlerà a nome di Novarata.',
+      'Il commissario ha anticipato l\'arrivo. Le ultime notti decidono tutto: chi tiene Piazza Grande parlerà a nome di Castelmora.',
       'In redazione arriva una telefonata anonima: «Venier ha aperto lui la porta dell\'archivio. Conosceva chi è entrato».',
     ],
     clue: 'Il sindaco conosceva il suo assassino. Lo aspettava.',
@@ -129,7 +129,7 @@ export const FACTION_LORE: Readonly<Record<FactionId, FactionLore>> = {
     grammar: { plural: false, to: "all'Ordine Civico", of: "dell'Ordine Civico" },
     leaderRole: 'Colonnello in congedo',
     motto: 'Prima l\'ordine. Poi la legge.',
-    motive: 'Le ronde sono nate per proteggere le Colline. Ventura ora pensa che solo una mano ferma possa salvare Novarata da se stessa.',
+    motive: 'Le ronde sono nate per proteggere le Colline. Ventura ora pensa che solo una mano ferma possa salvare Castelmora da se stessa.',
     secret: 'Le sue ronde avevano le chiavi di servizio del Palazzo.',
   },
 };
@@ -173,7 +173,7 @@ export const EPILOGUES: Epilogues = {
   BIANCHI: {
     TOTAL_DOMINATION: 'Il commissario trova un\'unica firma su ogni porta della città: quella di Ettore Malaspina. La Gazzetta titola «Venier vittima di un corto circuito». Il piano Aurora viene approvato in una seduta di dieci minuti.',
     POLITICAL_CONTROL: 'Malaspina riceve il commissario sulle macerie di Piazza Grande, con le mani pulite e un sorriso stanco. L\'inchiesta sull\'incendio si chiude per «mancanza di elementi». Le iniziali E.M. non compaiono in nessun verbale.',
-    ELIMINATION: 'Uno dopo l\'altro, i rivali di Malaspina sono finiti in tribunale, in esilio o nel silenzio. Novarata ha un nuovo sindaco prima ancora che si voti. Livia Sarti viene trasferita alla pagina dello sport.',
+    ELIMINATION: 'Uno dopo l\'altro, i rivali di Malaspina sono finiti in tribunale, in esilio o nel silenzio. Castelmora ha un nuovo sindaco prima ancora che si voti. Livia Sarti viene trasferita alla pagina dello sport.',
   },
   MANO_NERA: {
     TOTAL_DOMINATION: 'Le navi tornano ad attraccare senza luci, ma adesso lo fanno in tutta la città. Il piano Aurora brucia in un bidone sul molo. Nessuno chiede più chi abbia appiccato il primo fuoco.',
@@ -183,7 +183,7 @@ export const EPILOGUES: Epilogues = {
   STRADA: {
     TOTAL_DOMINATION: 'Per la prima volta i palazzoni guardano il Centro dall\'alto. Ruggine non vuole la fascia da sindaco: vuole che nessuno venga più sgomberato. La Gazzetta pubblica il piano Aurora per intero, in prima pagina.',
     POLITICAL_CONTROL: 'I ragazzi della Suburbia montano la guardia attorno a Piazza Grande. Il commissario firma la sospensione degli sgomberi davanti alle telecamere. La morte di Venier diventa «una vendetta della speculazione».',
-    ELIMINATION: 'Le altre fazioni hanno sottovalutato chi non aveva niente da perdere. Novarata si sveglia con i murales al posto dei manifesti elettorali. Dei due ragazzi in piazza quella notte non parla più nessuno.',
+    ELIMINATION: 'Le altre fazioni hanno sottovalutato chi non aveva niente da perdere. Castelmora si sveglia con i murales al posto dei manifesti elettorali. Dei due ragazzi in piazza quella notte non parla più nessuno.',
   },
   ORDINE: {
     TOTAL_DOMINATION: 'Coprifuoco alle dieci, posti di blocco a ogni incrocio. La città è sicura come non lo è mai stata, e silenziosa come un cimitero. La Gazzetta esce con una sola colonna, approvata in anticipo.',
@@ -204,7 +204,7 @@ export const EVENT_ARTICLES: Readonly<Record<EventCardId, (a: EventActor, t: Eve
     body: `${a.leader} manda la gente in strada: per tutta la notte nessuno tocca il Centro Storico.`,
   }),
   BLACKOUT: a => ({
-    headline: 'Blackout su Novarata',
+    headline: 'Blackout su Castelmora',
     body: `Salta la corrente in mezza città. ${a.leader} giura di non c'entrare, ma solo il Porto Vecchio resta illuminato.`,
   }),
   OPERAZIONE: (a, t, place) => ({

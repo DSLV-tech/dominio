@@ -64,6 +64,7 @@ export function resolveCombatRoll(
   defenderFaction: FactionId | null,
   defenderTerritoryId: TerritoryId,
   rng: Rng = Math.random,
+  barricade = false,
 ): CombatRoll {
   const attackerDice = rollDice(attackDiceCount, rng);
   let defenderDice   = rollDice(defendDiceCount, rng);
@@ -74,6 +75,11 @@ export function resolveCombatRoll(
     if (zone === 'SE' || zone === 'PN') {
       defenderDice = defenderDice.map(d => Math.min(6, d + 1)).sort((a, b) => b - a);
     }
+  }
+
+  // Barricata dell'Ordine: +1 ai dadi di difesa su quel territorio (GDD)
+  if (barricade) {
+    defenderDice = defenderDice.map(d => Math.min(6, d + 1)).sort((a, b) => b - a);
   }
 
   const comparisons = Math.min(attackerDice.length, defenderDice.length);
@@ -178,11 +184,11 @@ export function resolveAttack(
   defenderTroops: number,
   rng: Rng = Math.random,
 ): PendingAttack {
-  // La barricata concede un terzo dado in difesa (D7: da confermare col GDD).
-  const defendCap = defenderTerritoryBarricade ? 3 : 2;
-  const actualDefendDice = Math.max(1, Math.min(defendCap, defenderTroops));
+  const actualDefendDice = Math.max(1, Math.min(2, defenderTroops));
 
-  const roll = resolveCombatRoll(attackDiceCount, actualDefendDice, defenderFaction, toId, rng);
+  const roll = resolveCombatRoll(
+    attackDiceCount, actualDefendDice, defenderFaction, toId, rng, defenderTerritoryBarricade,
+  );
 
   // Suppress TS unused — attackerFaction used for dice calc only, kept for future
   void attackerFaction;

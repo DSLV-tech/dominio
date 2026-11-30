@@ -502,3 +502,13 @@
   .btn--sm { min-height: 44px; }
   .seg__btn { min-height: 44px; }
 }
+
+/* Transenna della Barricata (common/BarricadeIcon): mappa 2D e gettoni 3D */
+.barricade-glyph__bar { fill: var(--sodium); }
+.barricade-glyph__stripes { stroke: var(--ink-0); stroke-width: 1.3; stroke-linecap: round; }
+.barricade-glyph__legs { fill: none; stroke: var(--sodium); stroke-width: 1.2; stroke-linecap: round; }
+
+/* Pulsante Barricata (PhaseBar): transenna + etichetta; sul telefono solo icona e costo */
+.btn--barricade { gap: 6px; white-space: nowrap; }
+.btn--barricade__icon { display: inline-block; width: 18px; height: 18px; flex-shrink: 0; }
+.btn--barricade:disabled .btn--barricade__icon { opacity: 0.5; }

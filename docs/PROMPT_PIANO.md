@@ -29,7 +29,7 @@ di scelta. Anche la CPU (`engine/ai.ts`, `useAIPlayer`) deve saper giocare quest
 (`engine/narrative.ts`) raccontarli.
 
 ### 2. La notte che avanza
-La scena 3D è illuminata di giorno ma il gioco è "La Notte Lunga di Novarata". Voglio un ciclo crepuscolo →
+La scena 3D è illuminata di giorno ma il gioco è "La Notte Lunga di Castelmora". Voglio un ciclo crepuscolo →
 notte fonda → alba legato ai turni (`round`, atti in `data/story.ts`), con transizioni morbide: luci e cielo
 (`BoardEnvironment`), materiale `VC_Glow` di finestre e lampioni (`useBoardModels`), fari delle auto e faro
 (`board3d/ambient/`). Valuta se basta three.js o serve rigenerare materiali in Blender (`blender/`).

@@ -4,7 +4,7 @@
 // Uso: npx tsx scripts/story-check.ts [partite] [giocatori]
 import { useGameStore } from '../src/store/gameStore';
 import {
-  planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, AI_MAX_ATTACKS_PER_TURN,
+  planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN,
   detectStoryBeats, filterNewsworthy, beatToDispatch,
 } from '../src/engine';
 import { ALL_FACTION_IDS, EPILOGUES } from '../src/data';
@@ -64,6 +64,8 @@ for (let g = 0; g < GAMES; g++) {
     s.endAttackPhase();
     const mv = aiChooseMovement(useGameStore.getState().game!, me.id);
     if (mv.shouldMove && mv.fromId && mv.toId && mv.count) s.moveTroops(mv.fromId, mv.toId, mv.count);
+    const bar = aiChooseBarricade(useGameStore.getState().game!, me.id);
+    if (bar) s.buildBarricade(bar);
     s.endMovementPhase();
   }
   const end = useGameStore.getState().game!;

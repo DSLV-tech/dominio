@@ -78,6 +78,7 @@ export function BoardScene() {
             variant={getVariant(id)}
             isHovered={hoveredId === id}
             isBottleneck={def.isBottleneck}
+            barricade={!!(state.ownerId && game.players.find(p => p.id === state.ownerId)?.barricades[id])}
             interactive={isHumanTurn}
             landmark={models.landmarks[id]}
             troopTemplate={faction ? models.troops[faction] : undefined}

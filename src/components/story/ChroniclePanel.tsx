@@ -1,5 +1,5 @@
 // ─── ChroniclePanel ───────────────────────────────────────────────────────────
-// La Gazzetta di Novarata: gli articoli generati dal motore narrativo,
+// La Gazzetta di Castelmora: gli articoli generati dal motore narrativo,
 // dal più recente. Il primo articolo è in formato "apertura".
 
 import { memo, useEffect, useState } from 'react';

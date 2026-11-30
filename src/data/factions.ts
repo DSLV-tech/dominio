@@ -25,7 +25,7 @@ export const FACTION_DEFINITIONS: Record<FactionId, FactionDefinition> = {
     startingZone: 'PV',
     abilityName: 'Racket',
     abilityDescription:
-      '+1 truppa di rinforzo per ogni zona del Porto Vecchio controllata (cumulativo, max +4).',
+      '+1 truppa di rinforzo per ogni territorio del Porto Vecchio oltre il secondo (max +2), in aggiunta al bonus del quartiere.',
   },
   STRADA: {
     id: 'STRADA',
@@ -49,7 +49,7 @@ export const FACTION_DEFINITIONS: Record<FactionId, FactionDefinition> = {
     startingZone: 'CR',
     abilityName: 'Barricata',
     abilityDescription:
-      '1 volta per turno: converti 2 truppe in una Barricata (+1 difesa permanente su quel territorio, max 1 per zona).',
+      'Una volta per turno, nello spostamento: converti 1 truppa in una Barricata (+1 ai dadi di difesa su quel territorio, una per quartiere, cade se lo perdi). Ogni barricata in piedi porta +1 rinforzo.',
   },
 };
 
