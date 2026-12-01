@@ -1,0 +1,161 @@
+# Dominio — migliorie proposte
+
+Raccolte giocando, misurando la UI su 9 dimensioni di schermo (da 320 a 1440 px) e
+leggendo il codice. Ordinate per valore. Ogni voce dice **perché**, **dove** e
+quanto lavoro chiede (S = poche ore, M = una giornata, L = più giorni).
+
+| # | Miglioria | Valore | Lavoro |
+|---|-----------|--------|--------|
+| 1 | ~~Salvataggio automatico e «Continua»~~ — fatto | alto | M |
+| 2 | Probabilità di vittoria nel pannello d'attacco | alto | M |
+| 3 | Colori delle fazioni leggibili per i daltonici | alto | S |
+| 4 | Parametri di bilanciamento in un modulo, non in `process.env` | alto | S |
+| 5 | Lint a zero e controlli automatici a ogni push | medio | S |
+| 6 | Zoom della carta: inquadrare selezione e bersagli | medio | S |
+| 7 | Immagini più leggere e più nitide | medio | S |
+| 8 | Versione del service worker generata dalla build | medio | S |
+| 9 | Ripieghi silenziosi visibili in sviluppo | medio | S |
+| 10 | Test automatici del layout sui telefoni | medio | M |
+| 11 | Online: la partita non si ferma se esce chi ha creato la stanza | medio | L |
+| 12 | Rifiniture (barricata, 320 px, targhe 3D, titolo) | basso | S |
+
+---
+
+## 1. Salvataggio automatico della partita e «Continua» — alto, M
+
+> **Fatto**: `store/savedGame.ts` + `hooks/useAutosave.ts`, pulsante «Continua» nel titolo.
+
+**Perché.** Una partita locale vive solo in memoria (`gameStore` non ha `persist`).
+Basta una ricarica, un crash o il telefono che chiude la scheda in background per
+perdere un'ora di gioco. L'online invece rientra già da solo (`dominio.online`).
+In sviluppo, poi, ogni ricarica a caldo del motore azzera la partita aperta.
+
+**Come.** Middleware `persist` di Zustand su `gameStore` (solo `game` e
+`reinforcementBudget`, con un numero di versione per scartare i salvataggi
+incompatibili) e su `storyStore` (Gazzetta, atti già visti). Nella schermata del
+titolo un pulsante **«Continua — notte N»** se c'è un salvataggio. Si cancella a fine
+partita e con «Abbandona».
+
+## 2. Probabilità di vittoria nel pannello d'attacco — alto, M
+
+**Perché.** Oggi il giocatore sceglie dadi e modalità a sensazione. Un indicatore
+tipo «conquista 72% · perdite attese 2,1» rende le decisioni leggibili, aiuta chi
+impara e mostra davvero l'effetto delle abilità (Lobbying, Radicamento, Barricata).
+È anche uno strumento utile per il lavoro sul bilanciamento.
+
+**Come.** Funzione pura `engine/odds.ts` che calcola la distribuzione esatta degli
+esiti (programmazione dinamica sugli stati truppe-attacco × truppe-difesa) usando
+le stesse regole di `combat.ts`, compresi i bonus di fazione e la barricata. Test
+in `npm run combat` confrontando con una simulazione Monte Carlo. Mostrata in
+`hud/AttackPanel` accanto a «1 lancio / A oltranza».
+
+## 3. Colori delle fazioni leggibili per i daltonici — alto, S
+
+**Perché.** La Mano Nera è rossa (`#cd4a4a`) e l'Ordine Civico è verde (`#4acd4a`):
+è la coppia che chi ha deuteranopia o protanopia (circa 1 uomo su 12) distingue
+peggio. Sulla mappa 2D e sulle pedine 3D la fazione si riconosce soprattutto dal
+colore.
+
+**Come.** Spostare il verde verso il blu-verde e il rosso verso l'arancio-rosso
+mantenendo l'atmosfera (verificare con un simulatore di daltonismo). In più, un
+segno non cromatico: un piccolo stemma o un motivo sul bordo delle targhe 2D e
+sulla base delle pedine.
+
+## 4. Parametri di bilanciamento in un modulo — alto, S
+
+**Perché.** Durante le prove di bilanciamento il motore ha letto `process.env.K_*`.
+In Node (simulazioni) funziona, ma nel browser `process` non esiste e la partita non
+partiva più. Il motore gira in entrambi i posti, quindi non deve dipendere da
+variabili d'ambiente.
+
+**Come.** `src/data/balance.ts` con le costanti regolabili (bonus di quartiere,
+Racket, Lobbying, Barricata…). `scripts/simulate.ts` le può sovrascrivere da riga
+di comando (`--racket 3`) prima di lanciare le partite. Il motore importa sempre e
+solo `balance.ts`.
+
+## 5. Lint a zero e controlli a ogni push — medio, S
+
+**Perché.** `npm run lint` ha 4 errori vecchi (`BoardEnvironment.tsx` ×2: valore
+modificato in un hook; `OwnershipDecal.tsx`: argomento di `useMemo`;
+`scripts/story-check.ts`: variabile inutilizzata). Finché il lint non è pulito, gli
+errori nuovi si confondono con i vecchi.
+
+**Come.** Correggere i 4 errori. Poi una GitHub Action che a ogni push esegue
+`tsc -b`, `lint`, `npm run combat`, `npm run simulate -- 50 4` e `npm run story -- 10 3`.
+Avrebbe fermato il caso `process.env` del punto 4 prima del browser.
+
+## 6. Zoom della carta: inquadrare selezione e bersagli — medio, S
+
+**Perché.** Con la carta ingrandita, dopo aver scelto un territorio i bersagli
+possono stare fuori dallo schermo e vanno cercati trascinando.
+
+**Come.** In `map/useMapZoom` una funzione `focus(ids)`: quando si seleziona un
+territorio ed è attivo lo zoom, la vista scorre in modo morbido per includere il
+territorio e i suoi bersagli (rispettando `prefersReducedMotion`). Da provare su un
+telefono vero: finora il pizzico è stato verificato con eventi pointer simulati.
+
+## 7. Immagini più leggere e più nitide — medio, S
+
+**Perché.**
+- I 4 stemmi PNG pesano circa 93 KB ciascuno (372 KB in tutto) e compaiono in
+  quasi ogni schermata. In WebP scenderebbero a circa 15–25 KB l'uno.
+- `titolo.jpg` è largo 1376 px: sugli schermi oltre 1440 px viene ingrandito e si
+  sgrana.
+
+**Come.** Esportare gli stemmi in WebP (fondo trasparente) con PNG di riserva.
+Rigenerare lo sfondo del titolo a 2K con Gemini e servirlo in AVIF/WebP con
+`image-set()`. Il precaricamento del titolo andrebbe in `index.html`.
+
+## 8. Versione del service worker generata dalla build — medio, S
+
+**Perché.** Oggi per svuotare le cache bisogna ricordarsi di cambiare a mano
+`VERSION` in `public/sw.js`. Se ci si dimentica, chi ha installato la PWA continua a
+vedere stemmi e file vecchi.
+
+**Come.** Un piccolo plugin Vite (o uno script dopo la build) che scrive in `sw.js`
+l'hash della build come `VERSION`.
+
+## 9. Ripieghi silenziosi visibili in sviluppo — medio, S
+
+**Perché.** L'arena 3D dello scontro andava in errore dal secondo scontro in poi
+(«Modello mancante: Arena») e l'`ErrorBoundary` ripiegava sui dadi 2D senza dire
+niente. Il bug è rimasto nascosto a lungo proprio perché il ripiego funzionava bene.
+
+**Come.** In sviluppo (`import.meta.env.DEV`) ogni ripiego (scontro 2D, scena 3D,
+vita della città) mostra un avviso visibile, oltre al log in console. In
+produzione resta silenzioso.
+
+## 10. Test automatici del layout sui telefoni — medio, M
+
+**Perché.** I problemi di layout trovati finora (testi tagliati, intestazione dello
+scontro fuori schermo, scheda sopra il cassetto) sono emersi solo misurando a mano.
+Ricompaiono facilmente a ogni modifica del CSS.
+
+**Come.** Playwright con 6 dimensioni (320×568, 375×667, 375×812, 667×375,
+812×375, 768×1024) e le schermate chiave (titolo, lobby, rinforzi, attacco,
+spostamento, scontro, occupazione, cassetto aperto). Lo script di misura usato
+durante il controllo responsive (elementi fuori dallo schermo, testi tagliati,
+riquadri sovrapposti) diventa l'asserzione: deve restituire una lista vuota.
+
+## 11. Online: la partita non si ferma se esce chi ha creato la stanza — medio, L
+
+**Perché.** I turni delle CPU li esegue il dispositivo di chi ha creato la stanza.
+Se quella persona chiude l'app, la partita si ferma al primo turno di una CPU.
+
+**Come.** Passare il ruolo di «chi muove le CPU» al primo membro ancora connesso
+(presenza su Firestore con un battito ogni N secondi). Va pensato insieme alla
+regola «scrive chi ha il turno» di `onlineStore.ts`.
+
+## 12. Rifiniture — basso, S
+
+- **Barricata**: oggi il pulsante avvisa se il territorio non confina con
+  avversari. Si potrebbero anche evidenziare, nella fase di spostamento
+  dell'Ordine, i territori di fronte dove conviene alzarla.
+- **Schermi 320×568**: anche con lo zoom la carta parte piccola. Sui pannelli molto
+  bassi si potrebbe aprirla già un po' ingrandita (circa ×1,4) sul Centro Storico.
+- **Targhe dei quartieri in 3D (telefono in verticale)**: la scelta del bordo est o
+  ovest è una piccola tabella fissa (`PORTRAIT_EDGE` in `board3d/ZoneOutline.tsx`).
+  Se la città cambia in Blender va ricontrollata; in futuro, posizionamento
+  automatico che eviti le sovrapposizioni.
+- **Titolo**: musica d'atmosfera dopo il primo tocco, e il pulsante «Continua» del
+  punto 1.

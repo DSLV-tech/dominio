@@ -11,6 +11,14 @@ import type { Dispatch, StoryAct } from '../types';
 
 const MAX_DISPATCHES = 60;
 
+/** Parte della storia che si salva con la partita. */
+export interface StorySnapshot {
+  readonly gameId: string;
+  readonly dispatches: readonly Dispatch[];
+  readonly seen: readonly string[];
+  readonly nextSerial: number;
+}
+
 interface StoryStore {
   /** Schermata del titolo superata in questa sessione. */
   titleDone: boolean;
@@ -20,6 +28,17 @@ interface StoryStore {
   prologueDone: boolean;
   finishPrologue: () => void;
   replayPrologue: () => void;
+
+  /** Partita a cui appartiene la Gazzetta (riconosce una partita ripresa). */
+  gameId: string | null;
+  /** Memoria anti-ripetizione del motore narrativo (filterNewsworthy). */
+  seen: readonly string[];
+  /** Prossimo numero d'articolo: non riparte da 0 dopo una ricarica (id unici). */
+  nextSerial: number;
+  beginGame: (gameId: string) => void;
+  remember: (seen: readonly string[]) => void;
+  /** Ripristina la Gazzetta di una partita salvata (vedi store/savedGame). */
+  restore: (snapshot: StorySnapshot) => void;
 
   /** Articoli, dal più recente. */
   dispatches: readonly Dispatch[];
@@ -43,6 +62,15 @@ export const useStoryStore = create<StoryStore>((set) => ({
   finishPrologue: () => set({ prologueDone: true }),
   replayPrologue: () => set({ prologueDone: false }),
 
+  gameId: null,
+  seen: [],
+  nextSerial: 0,
+  beginGame: (gameId) => set({ gameId, seen: [], dispatches: [], unread: 0, interlude: null }),
+  remember: (seen) => set({ seen }),
+  restore: ({ gameId, dispatches, seen, nextSerial }) => set(s => ({
+    gameId, dispatches, seen, nextSerial: Math.max(s.nextSerial, nextSerial), unread: 0, interlude: null,
+  })),
+
   dispatches: [],
   unread: 0,
   publish: (items) => {
@@ -51,6 +79,7 @@ export const useStoryStore = create<StoryStore>((set) => ({
       // dentro un lotto l'ordine è già narrativo (es. apertura prima dell'atto)
       dispatches: [...items, ...s.dispatches].slice(0, MAX_DISPATCHES),
       unread: s.unread + items.length,
+      nextSerial: s.nextSerial + items.length,
     }));
   },
   markRead: () => set({ unread: 0 }),
@@ -59,5 +88,5 @@ export const useStoryStore = create<StoryStore>((set) => ({
   openInterlude: (act) => set({ interlude: act }),
   closeInterlude: () => set({ interlude: null }),
 
-  reset: () => set({ dispatches: [], unread: 0, interlude: null }),
+  reset: () => set({ gameId: null, seen: [], dispatches: [], unread: 0, interlude: null }),
 }));

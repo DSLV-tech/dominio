@@ -34,6 +34,7 @@ import { ConfirmDialog } from './components/common/ConfirmDialog';
 import { useAIPlayer } from './hooks/useAIPlayer';
 import { useStoryDirector } from './hooks/useStoryDirector';
 import { useAudioUnlock, useGameAudio } from './hooks/useGameAudio';
+import { useAutosave } from './hooks/useAutosave';
 import { AudioControls } from './components/hud/AudioControls';
 import { useIsNarrow } from './hooks/useIsNarrow';
 import type { MapMode } from './types';
@@ -178,6 +179,7 @@ export default function App() {
   useStoryDirector();
   useAudioUnlock();
   useGameAudio();
+  useAutosave();
 
   return (
     <ErrorBoundary fallback={(error, reset) => <AppCrash error={error} reset={reset} />}>

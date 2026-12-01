@@ -111,6 +111,8 @@
   animation: fade-in-up 600ms 1600ms ease-out both;
 }
 .title__start { min-width: 220px; min-height: 48px; font-size: 16px; }
+.title__continue { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.1; }
+.title__continue-meta { font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 .title__actions .btn { min-height: 48px; }
 .title__actions .btn--ghost { background: rgba(8, 10, 14, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .title__sub, .title__kicker { text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.85); }
