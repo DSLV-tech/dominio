@@ -33,6 +33,7 @@ Preferenze in `uiStore.attackPrefs` (localStorage `dominio.attack`), pannello `h
 
 ## Eventi, CPU, grafica, guida
 - Barricata (Ordine Civico): regole in `engine/barricade.ts` (costo 1, una per turno nello spostamento, una per quartiere, +1 ai dadi di difesa in `combat.ts`, +1 rinforzo ciascuna in `reinforcements.ts`); CPU `ai.ts → aiChooseBarricade`; pulsante in `hud/PhaseBar`, suggerimento in `phaseMeta.phaseHint`; segno sulla mappa con `common/BarricadeIcon` (2D `TerritoryNode`, 3D `TerritoryBadge`). Bilanciamento verificato con `npm run simulate -- 600 4`.
+- Bilanciamento fazioni (~25% di vittorie ciascuna a 4 CPU): `reinforcements.ts → factionBonus` (Racket solo col Porto completo; Roccaforte +1 a Bianchi/Ordine con ≥2 territori di casa) e Radicamento della Strada in `combat.ts` (Suburbia Est + PN4). I risultati di `simulate` sono per fazione e posto: sommare per fazione, servono migliaia di partite (±1%).
 - Eventi con bersaglio: `engine/events.ts → getEventTargets`, `uiStore.eventTargeting`, `cards/EventTargetBar`; la CPU gioca via `ai.ts → aiChooseEvent`; Gazzetta: `GameState.lastEvent` → beat `EVENT`.
 - Turno CPU: `store/settingsStore` (velocità, camera), `uiStore.cameraFocus/traces/turnRecap`, `engine/recap.ts`, `hud/TurnRecap`.
 - Possesso: `engine/reinforcements.ts → controlledZones`, `board3d/OwnershipDecal`, `board3d/ZoneOutline`.

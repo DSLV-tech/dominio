@@ -69,10 +69,10 @@ export function resolveCombatRoll(
   const attackerDice = rollDice(attackDiceCount, rng);
   let defenderDice   = rollDice(defendDiceCount, rng);
 
-  // Figli della Strada: +1 to all defense dice in SE or PN zones
+  // Figli della Strada: +1 ai dadi di difesa in Suburbia Est e al Raccordo Nord
+  // (con tutta la Periferia Nord vincevano il 28% delle partite a 4)
   if (defenderFaction === 'STRADA') {
-    const zone = TERRITORY_DEFINITIONS[defenderTerritoryId].zone;
-    if (zone === 'SE' || zone === 'PN') {
+    if (TERRITORY_DEFINITIONS[defenderTerritoryId].zone === 'SE' || defenderTerritoryId === 'PN4') {
       defenderDice = defenderDice.map(d => Math.min(6, d + 1)).sort((a, b) => b - a);
     }
   }
