@@ -13,7 +13,7 @@ import { useUIStore } from '../../store/uiStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { prefersReducedMotion } from '../common/motion';
 import {
-  CAMERA_FOV, CAMERA_OFFSET, CAMERA_REF_ASPECT, CAMERA_TARGET, INTRO_DISTANCE, INTRO_DURATION, INTRO_ORBIT, PAN_LIMIT,
+  CAMERA_FOV, CAMERA_OFFSET, CAMERA_REF_ASPECT, CAMERA_TARGET, INTRO_DISTANCE, INTRO_DURATION, INTRO_ORBIT, PAN_LIMIT, isPortraitView,
 } from './constants';
 
 const UP = new Vector3(0, 1, 0);
@@ -81,7 +81,7 @@ function cameraView(aspect: number): CameraView {
     const fit = Math.max(linear, fitDistance(CITY_HALF_X, CITY_HALF_Z, aspect) / OFFSET_LENGTH);
     return { fit, yaw: 0, target: CITY_CENTER };
   }
-  if (aspect >= 1) return { fit: linear, yaw: 0, target: CAMERA_TARGET };
+  if (!isPortraitView(aspect)) return { fit: linear, yaw: 0, target: CAMERA_TARGET };
   // ruotata: in orizzontale sullo schermo va l'asse z, lungo lo sguardo l'asse x
   return { fit: fitDistance(CITY_HALF_Z, CITY_HALF_X, aspect) / OFFSET_LENGTH, yaw: PORTRAIT_YAW, target: PORTRAIT_TARGET };
 }

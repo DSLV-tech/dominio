@@ -82,6 +82,12 @@
 /* zona controllata: targhetta piena, filo nel colore della fazione */
 .zonetag.is-owned { opacity: 1; background: rgba(11, 13, 16, 0.88); border-color: currentColor !important; box-shadow: 0 0 10px color-mix(in srgb, currentColor 40%, transparent), 0 2px 8px rgba(0, 0, 0, 0.5); }
 .zonetag__bonus { opacity: 0.85; }
+/* telefono in verticale (camera ruotata, città stretta): targhe compatte, il
+   Centro Storico è più stretto del suo nome e le pedine devono restare leggibili */
+@media (max-width: 768px) and (orientation: portrait) {
+  .zonetag { padding: 1px 6px; font-size: 9px; letter-spacing: 0.06em; }
+  .zonetag__bonus { display: none; }   /* il bonus resta nella carta 2D e nel pannello */
+}
 .prow__zones { margin: 4px 0 0; font-size: 11px; color: var(--sodium); }
 
 /* ─── Riepilogo del turno CPU ────────────────────────────────────────────── */

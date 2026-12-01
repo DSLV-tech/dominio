@@ -72,12 +72,6 @@
   .combat__card { max-height: calc(100dvh - 16px); }
 }
 
-/* Telefono in verticale: la carta 2D resta leggibile (altezza piena) e si
-   scorre in orizzontale col dito; GameMap la centra all'apertura. */
-@media (max-width: 768px) and (orientation: portrait) {
-  .map2d { overflow: auto hidden; justify-content: flex-start; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  .map2d__svg { flex: none; width: auto; height: 100%; max-height: 520px; aspect-ratio: 800 / 560; }
-}
 /* Telefoni bassi in verticale (es. 320×568): ogni pixel va alla mappa */
 @media (max-width: 768px) and (orientation: portrait) and (max-height: 600px) {
   .game { gap: 6px; }
@@ -87,12 +81,6 @@
   .sheet__handle { min-height: 39px; padding: 4px 0 3px; }   /* + 1 px di bordo del pannello */
   .game { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 }
-/* Tablet piccoli in verticale: a tutta altezza la carta sforerebbe di pochi
-   pixel tagliando le cornici dei quartieri; c'è spazio per mostrarla intera. */
-@media (min-width: 640px) and (max-width: 768px) and (orientation: portrait) {
-  .map2d { overflow: hidden; justify-content: center; }
-  .map2d__svg { width: 100%; height: auto; max-height: 100%; }
-}
 
 
 /* ─── Fascia sotto la mappa (MapDock) ─────────────────────────────────────────
@@ -101,7 +89,9 @@
    solo il primo riquadro presente (ordine in MapDock.tsx). */
 @media (max-width: 768px), (max-height: 520px) and (max-width: 1024px) {
   .game__main { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
-  .dock { position: relative; height: 96px; min-height: 0; display: flex; flex-direction: column; }
+  /* isolation: i riquadri ospitati portano lo z-index da desktop (galleggiano sulla
+     mappa); qui restano dentro la fascia e non salgono sopra il cassetto aperto */
+  .dock { position: relative; height: 96px; min-height: 0; display: flex; flex-direction: column; isolation: isolate; }
   .dock > * + * { display: none !important; }
   .dock > * {
     position: static; inset: auto; transform: none; translate: none;
@@ -227,11 +217,6 @@
   .combat__actions .btn { flex: 1; min-width: 0; }
 }
 
-/* Carta 2D in orizzontale: più larga del pannello, si scorre in tutte le direzioni */
-@media (max-height: 520px) and (max-width: 1024px) and (orientation: landscape) {
-  .map2d { overflow: auto; display: block; overscroll-behavior: contain; }
-  .map2d__svg { width: max(100%, 760px); height: auto; aspect-ratio: 800 / 560; }
-}
 
 /* ─── Lobby e prologo ─────────────────────────────────────────────────────── */
 @media (max-width: 560px) {

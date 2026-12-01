@@ -8,6 +8,8 @@
 
 import { memo, useMemo } from 'react';
 import { Line } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import { isPortraitView } from './constants';
 import { StableHtml } from './StableHtml';
 import { ZONE_DEFINITIONS } from '../../data';
 import type { BoardMeta, TerritoryId, ZoneId } from '../../types';
@@ -46,7 +48,11 @@ function roundedRect(cx: number, cz: number, w: number, d: number, r: number, y:
 
 interface ZoneGeometry {
   readonly points: [number, number, number][];
+  /** Metà del bordo nord: in alto sullo schermo con la camera normale. */
   readonly label: readonly [number, number, number];
+  /** Metà dei bordi est/ovest: in alto/in basso sullo schermo con la camera ruotata. */
+  readonly labelEast: readonly [number, number, number];
+  readonly labelWest: readonly [number, number, number];
 }
 
 function useZoneGeometry(zoneId: ZoneId, meta: BoardMeta): ZoneGeometry | null {
@@ -59,7 +65,12 @@ function useZoneGeometry(zoneId: ZoneId, meta: BoardMeta): ZoneGeometry | null {
     const cz = (y + height / 2 - meta.svgOrigin[1]) * u;
     const ground = Math.max(...zone.territories.map(t => meta.territories[t as TerritoryId].y));
     const yy = ground + LIFT;
-    return { points: roundedRect(cx, cz, width * u, height * u, CORNER, yy), label: [cx, yy, cz - (height * u) / 2] as const };
+    return {
+      points: roundedRect(cx, cz, width * u, height * u, CORNER, yy),
+      label: [cx, yy, cz - (height * u) / 2] as const,
+      labelEast: [cx + (width * u) / 2, yy, cz] as const,
+      labelWest: [cx - (width * u) / 2, yy, cz] as const,
+    };
   }, [zone, meta]);
 }
 
@@ -78,13 +89,24 @@ interface ZoneLabelProps {
 
 const LABEL_Z: [number, number] = [6, 1];
 
+/** Camera ruotata (telefono in verticale): bordo su cui sta la targa, scelto
+ *  misurando le sovrapposizioni. Il Centro Storico è stretto fra le pedine
+ *  delle Colline (est) e le sue: in basso (ovest) resta libero; il Porto
+ *  Vecchio va in basso anche lui, altrimenti tocca la targa del Centro. */
+const PORTRAIT_EDGE: Readonly<Partial<Record<ZoneId, 'east' | 'west'>>> = { CS: 'west', PV: 'west' };
+
 export const ZoneLabel = memo(function ZoneLabel({ zoneId, ownerColor, meta }: ZoneLabelProps) {
   const zone = ZONE_DEFINITIONS[zoneId];
   const geometry = useZoneGeometry(zoneId, meta);
+  // la targa sta su un bordo orizzontale sullo schermo: scavalca la cornice di
+  // mezza altezza invece di entrare nella zona di mezza larghezza (sotto le pedine)
+  const portrait = useThree(s => isPortraitView(s.size.width / Math.max(1, s.size.height)));
   if (!zone || !geometry) return null;
   const color = ownerColor ?? zone.color;
+  const [lx, ly, lz] = !portrait ? geometry.label
+    : PORTRAIT_EDGE[zoneId] === 'west' ? geometry.labelWest : geometry.labelEast;
   return (
-    <StableHtml position={[geometry.label[0], geometry.label[1], geometry.label[2]]} center zIndexRange={LABEL_Z} style={{ pointerEvents: 'none' }}>
+    <StableHtml position={[lx, ly, lz]} center zIndexRange={LABEL_Z} style={{ pointerEvents: 'none' }}>
       <span className={ownerColor ? 'zonetag is-owned' : 'zonetag'} style={{ borderColor: color, color }}>
         {zone.name}
         {zone.troopBonus > 0 && <span className="zonetag__bonus"> · +{zone.troopBonus}</span>}

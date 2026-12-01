@@ -5,7 +5,7 @@
 // e legenda. La logica dei click vive in useTerritoryInteraction, condivisa
 // con la mappa 3D. Le geometrie statiche sono in layout2d.ts.
 
-import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { controlledZones } from '../../engine';
 import { FACTION_DEFINITIONS, TERRITORY_DEFINITIONS, ZONE_DEFINITIONS, isTerritoryId } from '../../data';
@@ -16,6 +16,8 @@ import { ConnectionLines } from './ConnectionLines';
 import { TerritoryNode } from './TerritoryNode';
 import { MAP_H, MAP_W, ZONE_FRAMES, type ZoneFrame } from './layout2d';
 import { BarricadeGlyph } from '../common/BarricadeIcon';
+import { useIsNarrow } from '../../hooks/useIsNarrow';
+import { useMapZoom } from './useMapZoom';
 
 // ─── Decorazioni statiche ─────────────────────────────────────────────────────
 
@@ -200,49 +202,29 @@ const Legend = memo(function Legend() {
 
 export function GameMap() {
   const game = useGameStore(s => s.game);
-  // Sui telefoni la carta è più grande del pannello e si scorre col dito
-  // (styles/mobile.css): parte centrata, e si ricentra quando il pannello
-  // cambia forma (rotazione del telefono).
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const center = () => {
-      el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
-      el.scrollTop = Math.max(0, (el.scrollHeight - el.clientHeight) / 2);
-    };
-    // Safari iOS a volte non ridisegna parte dei testi SVG (nomi e truppe di
-    // alcune targhe) quando i font arrivano o la carta scorre: un ritocco
-    // invisibile dell'opacità forza il ridisegno di tutta la carta.
-    let raf = 0;
-    const repaint = () => {
-      const svg = el.firstElementChild as SVGSVGElement | null;
-      if (!svg) return;
-      svg.style.opacity = '0.999';
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { svg.style.opacity = ''; });
-    };
-    let scrollTimer = 0;
-    const onScroll = () => { window.clearTimeout(scrollTimer); scrollTimer = window.setTimeout(repaint, 120); };
+  // Sui telefoni la carta si apre intera e si ingrandisce con le dita
+  // (useMapZoom); su desktop entra già tutta nel pannello.
+  const narrow = useIsNarrow();
+  const svgRef = useRef<SVGSVGElement>(null);
 
-    center();
+  // Safari iOS a volte non ridisegna parte dei testi SVG (nomi e truppe di
+  // alcune targhe) quando i font arrivano o la carta si sposta: un ritocco
+  // invisibile dell'opacità forza il ridisegno di tutta la carta.
+  const rafRef = useRef(0);
+  const repaint = useCallback(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    svg.style.opacity = '0.999';
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => { svg.style.opacity = ''; });
+  }, []);
+  useEffect(() => {
     let alive = true;
     void document.fonts?.ready.then(() => { if (alive) repaint(); });
-    let last = `${el.clientWidth}x${el.clientHeight}`;
-    const ro = new ResizeObserver(() => {
-      const size = `${el.clientWidth}x${el.clientHeight}`;
-      if (size !== last) { last = size; center(); repaint(); }
-    });
-    ro.observe(el);
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      alive = false;
-      ro.disconnect();
-      el.removeEventListener('scroll', onScroll);
-      window.clearTimeout(scrollTimer);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+    return () => { alive = false; cancelAnimationFrame(rafRef.current); };
+  }, [repaint]);
+
+  const zoom = useMapZoom(svgRef, narrow, repaint);
   const { highlightPairs, getVariant, handleClick, handleHover } = useTerritoryInteraction();
 
   const onNodeClick = useCallback((id: string) => {
@@ -266,8 +248,9 @@ export function GameMap() {
   };
 
   return (
-    <div className="map2d" ref={scrollerRef}>
+    <div className={`map2d${narrow ? ' map2d--zoom' : ''}`}>
       <svg
+        ref={svgRef}
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
         className="map2d__svg"
         role="group"
@@ -307,6 +290,15 @@ export function GameMap() {
         <Legend />
         <rect className="map2d__vignette" width={MAP_W} height={MAP_H} fill="url(#map2d-vignette)" />
       </svg>
+      {narrow && (
+        <div className="map2d__zoom" role="group" aria-label="Zoom della carta">
+          <button type="button" className="map2d__zoom-btn" onClick={() => zoom.zoomBy(1.6)} aria-label="Ingrandisci">+</button>
+          <button type="button" className="map2d__zoom-btn" onClick={() => zoom.zoomBy(1 / 1.6)} aria-label="Rimpicciolisci">−</button>
+          <button type="button" className="map2d__zoom-btn" onClick={zoom.reset} aria-label="Tutta la città" title="Tutta la città">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

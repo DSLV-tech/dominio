@@ -42,3 +42,8 @@ export const EMBER_FIELD = {
 export const INTRO_DURATION = 2.2;   // secondi
 export const INTRO_DISTANCE = 1.9;   // moltiplicatore dell'offset finale
 export const INTRO_ORBIT    = 0.55;  // radianti di rotazione attorno al target
+
+/** Pannello verticale: la camera ruota di 90° (porto in basso, est in alto). */
+export function isPortraitView(aspect: number): boolean {
+  return Number.isFinite(aspect) && aspect > 0 && aspect < 1;
+}

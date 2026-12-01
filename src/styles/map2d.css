@@ -6,6 +6,27 @@
 
 .map2d__svg { font-kerning: normal; }
 
+/* Zoom sui telefoni (useMapZoom): la carta riempie il pannello e i gesti
+   sono della carta, non della pagina */
+.map2d--zoom { position: relative; overflow: hidden; }
+.map2d--zoom .map2d__svg { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.map2d__zoom {
+  position: absolute; right: 8px; bottom: 8px; z-index: 2;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.map2d__zoom-btn {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--ink-2) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--bevel), var(--shadow-s);
+  color: var(--text-strong); font: 600 20px/1 var(--font-ui); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.map2d__zoom-btn:active { box-shadow: var(--sunken); transform: translateY(1px); }
+.map2d__zoom-btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* schermi bassi (orizzontale, 320×568): pulsanti in riga, coprono meno carta */
+@media (max-height: 600px) { .map2d__zoom { flex-direction: row; } .map2d__zoom-btn { width: 36px; height: 36px; } }
+
 /* Fondo */
 .map2d__grid { fill: none; stroke: rgba(255, 255, 255, 0.022); stroke-width: 1; }
 .map2d__grid--major { stroke: rgba(255, 255, 255, 0.045); }
