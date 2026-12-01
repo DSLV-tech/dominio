@@ -1,8 +1,8 @@
 // Verifica del motore di combattimento con RNG deterministico.
 // Uso: npm run combat
-import { resolveAttackOrder, maxAttackDice, hasTruce, validateAttack, reachableFriendly } from '../src/engine';
+import { resolveAttackOrder, maxAttackDice, hasTruce, validateAttack, reachableFriendly, attackOdds, rollOutcomes } from '../src/engine';
 import type { Rng } from '../src/engine';
-import type { AttackOrder, TerritoryId, TerritoryState, ActiveEffect } from '../src/types';
+import type { AttackOrder, TerritoryId, TerritoryState, ActiveEffect, FactionId } from '../src/types';
 import { TERRITORY_DEFINITIONS } from '../src/data';
 
 function mulberry32(seed: number): Rng {
@@ -66,6 +66,50 @@ check(!validateAttack(fromId, toId, st('a'), st('b'), 'a', effects, 3).valid, 'a
   check(adj.size === TERRITORY_DEFINITIONS[fromId].connections.length, 'adjacent: vicini attesi');
   check(chain.size === ids.length - 1, 'chain: tutta la mappa connessa attesa');
   check(reachableFriendly({ territories: allMine, movementRule: 'chain' }, fromId, 'q').size === 0, 'chain: nulla per un altro giocatore');
+}
+
+// Probabilità (engine/odds.ts): valori classici e confronto con la simulazione
+{
+  const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
+  // 3 contro 2, un lancio: 2890 / 2611 / 2275 su 7776 combinazioni
+  const o = rollOutcomes(3, 2, 0);
+  const p = (la: number, ld: number) => o.find(([a, d]) => a === la && d === ld)?.[2] ?? 0;
+  check(near(p(0, 2), 2890 / 7776, 1e-12), '3v2: attacco vince entrambi');
+  check(near(p(1, 1), 2611 / 7776, 1e-12), '3v2: uno a testa');
+  check(near(p(2, 0), 2275 / 7776, 1e-12), '3v2: difesa vince entrambi');
+  check(near(o.reduce((n, x) => n + x[2], 0), 1, 1e-12), 'somma delle probabilità = 1');
+
+  interface Case { from: TerritoryId; to: TerritoryId; f: number; t: number; dice: number; mode: 'single' | 'blitz'; stopAt: number; att: FactionId; def: FactionId | null; barricade: boolean }
+  const cases: Case[] = [
+    { from: fromId, to: toId, f: 10, t: 4, dice: 3, mode: 'blitz', stopAt: 2, att: 'ORDINE', def: 'MANO_NERA', barricade: false },
+    { from: fromId, to: toId, f: 6, t: 6, dice: 3, mode: 'blitz', stopAt: 3, att: 'ORDINE', def: 'MANO_NERA', barricade: true },
+    { from: fromId, to: toId, f: 4, t: 1, dice: 3, mode: 'single', stopAt: 2, att: 'ORDINE', def: null, barricade: false },
+    { from: 'CS4', to: 'SE1', f: 9, t: 5, dice: 3, mode: 'blitz', stopAt: 2, att: 'ORDINE', def: 'STRADA', barricade: true },
+    { from: 'CS1', to: 'CS2', f: 12, t: 7, dice: 4, mode: 'blitz', stopAt: 2, att: 'BIANCHI', def: 'MANO_NERA', barricade: false },
+    { from: fromId, to: toId, f: 3, t: 2, dice: 2, mode: 'single', stopAt: 2, att: 'STRADA', def: 'ORDINE', barricade: false },
+  ];
+  const N = 20000;
+  for (const [i, c] of cases.entries()) {
+    const order: AttackOrder = { fromId: c.from, toId: c.to, dice: c.dice, mode: c.mode, stopAt: c.stopAt };
+    const ctx = { fromTroops: c.f, toTroops: c.t, attackerFaction: c.att, defenderFaction: c.def, barricade: c.barricade };
+    const exact = attackOdds(order, ctx);
+    const rng = mulberry32(1000 + i);
+    let won = 0, la = 0, ld = 0;
+    for (let k = 0; k < N; k++) {
+      const r = resolveAttackOrder(order, ctx, rng);
+      if (r.conquered) won++;
+      la += r.attackerLosses;
+      ld += r.defenderLosses;
+    }
+    const tag = `odds #${i} (${c.mode} ${c.f}v${c.t})`;
+    check(near(won / N, exact.conquer, 0.015), `${tag}: conquista ${(won / N).toFixed(3)} vs ${exact.conquer.toFixed(3)}`);
+    check(near(la / N, exact.attackerLosses, 0.08), `${tag}: perdite attacco ${(la / N).toFixed(2)} vs ${exact.attackerLosses.toFixed(2)}`);
+    check(near(ld / N, exact.defenderLosses, 0.08), `${tag}: perdite difesa ${(ld / N).toFixed(2)} vs ${exact.defenderLosses.toFixed(2)}`);
+  }
+  // Rappresaglia: un lancio senza perdite per l'attaccante
+  const free = attackOdds({ fromId, toId, dice: 3, mode: 'blitz', stopAt: 2 },
+    { fromTroops: 8, toTroops: 2, attackerFaction: 'ORDINE', defenderFaction: null, barricade: false, lossless: true });
+  check(free.attackerLosses === 0 && near(free.conquer, 2890 / 7776, 1e-12), 'rappresaglia: un lancio senza perdite');
 }
 
 if (failures > 0) { console.error(`${failures} controlli falliti`); process.exit(1); }

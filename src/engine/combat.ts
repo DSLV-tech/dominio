@@ -58,6 +58,20 @@ export interface CombatRoll {
   readonly defenderLosses: number;
 }
 
+/**
+ * Punti aggiunti a ogni dado di difesa (massimo 6). Condiviso con engine/odds.ts.
+ * - Figli della Strada: +1 in Suburbia Est e al Raccordo Nord (con tutta la
+ *   Periferia Nord vincevano il 28% delle partite a 4).
+ * - Barricata dell'Ordine: +1 su quel territorio (GDD).
+ */
+export function defenseBonus(defenderFaction: FactionId | null, defenderTerritoryId: TerritoryId, barricade: boolean): number {
+  let bonus = 0;
+  if (defenderFaction === 'STRADA'
+    && (TERRITORY_DEFINITIONS[defenderTerritoryId].zone === 'SE' || defenderTerritoryId === 'PN4')) bonus++;
+  if (barricade) bonus++;
+  return bonus;
+}
+
 export function resolveCombatRoll(
   attackDiceCount: number,
   defendDiceCount: number,
@@ -67,20 +81,8 @@ export function resolveCombatRoll(
   barricade = false,
 ): CombatRoll {
   const attackerDice = rollDice(attackDiceCount, rng);
-  let defenderDice   = rollDice(defendDiceCount, rng);
-
-  // Figli della Strada: +1 ai dadi di difesa in Suburbia Est e al Raccordo Nord
-  // (con tutta la Periferia Nord vincevano il 28% delle partite a 4)
-  if (defenderFaction === 'STRADA') {
-    if (TERRITORY_DEFINITIONS[defenderTerritoryId].zone === 'SE' || defenderTerritoryId === 'PN4') {
-      defenderDice = defenderDice.map(d => Math.min(6, d + 1)).sort((a, b) => b - a);
-    }
-  }
-
-  // Barricata dell'Ordine: +1 ai dadi di difesa su quel territorio (GDD)
-  if (barricade) {
-    defenderDice = defenderDice.map(d => Math.min(6, d + 1)).sort((a, b) => b - a);
-  }
+  const bonus = defenseBonus(defenderFaction, defenderTerritoryId, barricade);
+  const defenderDice = rollDice(defendDiceCount, rng).map(d => Math.min(6, d + bonus)).sort((a, b) => b - a);
 
   const comparisons = Math.min(attackerDice.length, defenderDice.length);
   let attackerLosses = 0;

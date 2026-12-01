@@ -15,6 +15,28 @@
 }
 .attackpanel__note { font-size: 12px; color: var(--muted); }
 .attackpanel__check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); cursor: pointer; }
+
+/* Probabilità di conquista per bersaglio (engine/odds.ts) */
+.attackpanel__row--odds { align-items: flex-start; }
+.attackpanel__row--odds .attackpanel__label { padding-top: 7px; }
+.odds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 0; min-width: 0; }
+.odds__chip {
+  --tone: var(--muted);
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 12%, var(--ink-1)); font-size: 12px; white-space: nowrap;
+}
+.odds__chip--good { --tone: var(--ok); }
+.odds__chip--even { --tone: var(--sodium); }
+.odds__chip--bad  { --tone: var(--danger); }
+.odds__chip.is-selected { border-color: var(--tone); box-shadow: 0 0 0 1px var(--tone); }
+.odds__name { color: var(--text); }
+.odds__pct { font: 600 13px/1 var(--font-mono); color: var(--tone); }
+.attackpanel__odds { margin: 0; font-size: 12px; color: var(--muted); }
+.attackpanel__odds strong { font-family: var(--font-mono); }
+.odds__pct--good { color: var(--ok); }
+.odds__pct--even { color: var(--sodium); }
+.odds__pct--bad  { color: var(--danger); }
 .attackpanel__check input { accent-color: var(--sodium); }
 
 .occupy {

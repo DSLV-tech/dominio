@@ -7,7 +7,7 @@ quanto lavoro chiede (S = poche ore, M = una giornata, L = più giorni).
 | # | Miglioria | Valore | Lavoro |
 |---|-----------|--------|--------|
 | 1 | ~~Salvataggio automatico e «Continua»~~ — fatto | alto | M |
-| 2 | Probabilità di vittoria nel pannello d'attacco | alto | M |
+| 2 | ~~Probabilità di vittoria nel pannello d'attacco~~ — fatto | alto | M |
 | 3 | Colori delle fazioni leggibili per i daltonici | alto | S |
 | 4 | Parametri di bilanciamento in un modulo, non in `process.env` | alto | S |
 | 5 | Lint a zero e controlli automatici a ogni push | medio | S |
@@ -37,6 +37,8 @@ titolo un pulsante **«Continua — notte N»** se c'è un salvataggio. Si cance
 partita e con «Abbandona».
 
 ## 2. Probabilità di vittoria nel pannello d'attacco — alto, M
+
+> **Fatto**: `engine/odds.ts` (esatto, verificato in `npm run combat`), chip per bersaglio in `hud/AttackPanel`.
 
 **Perché.** Oggi il giocatore sceglie dadi e modalità a sensazione. Un indicatore
 tipo «conquista 72% · perdite attese 2,1» rende le decisioni leggibili, aiuta chi

@@ -28,7 +28,7 @@ Dopo modifiche al codice aggiorna il grafo: `./scripts/graph.sh` (nessuna API ke
 
 ## Attacco
 `gameStore.attackTerritory(order: AttackOrder)`: dadi scelti, modalità `single`/`blitz` (`engine/combat.ts → resolveAttackOrder`).
-Preferenze in `uiStore.attackPrefs` (localStorage `dominio.attack`), pannello `hud/AttackPanel`. Dopo una conquista umana
+Preferenze in `uiStore.attackPrefs` (localStorage `dominio.attack`), pannello `hud/AttackPanel`. Il pannello mostra per ogni bersaglio la probabilità esatta di conquista con le scelte attuali (`engine/odds.ts → attackOdds`, stesse regole di `combat.ts`: bonus di difesa condiviso in `defenseBonus`; verificata contro Monte Carlo in `npm run combat`); con un lancio che non può conquistare mostra lo scambio atteso (perdite tue / loro). Dopo una conquista umana
 `pendingOccupation` + `occupy(n)` (`modals/OccupyDialog`). La tregua è verificata in `validateAttack`. Rappresaglia: `RAPPRESAGLIA_READY` → `RAPPRESAGLIA_TARGET` (primo lancio senza perdite). Spostamento: `GameState.movementRule` (`adjacent`/`chain`, scelto in lobby), `engine/movement.ts`.
 
 ## Eventi, CPU, grafica, guida
