@@ -45,6 +45,9 @@
   .turnbar__controls .btn { flex: 1 1 auto; min-width: 0; padding: 0 10px; }
   .turnbar__hint { display: none; }   /* il suggerimento sta nella fascia sotto la mappa */
   .turnbar__controls .btn { white-space: nowrap; }
+  /* "Chiudi la notte →" e simili: se non entrano vanno su due righe, mai tagliati */
+  .turnbar__controls .btn--phase { white-space: normal; line-height: 1.1; text-wrap: balance; }
+  .turnbar__controls .btn__arrow { display: none; }   /* il verbo basta, lo spazio no */
   .turnbar__controls .btn--barricade { flex: 0 0 auto; padding: 0 9px; }
   .turnbar__controls .btn--barricade__label { display: none; }
 
@@ -74,6 +77,21 @@
 @media (max-width: 768px) and (orientation: portrait) {
   .map2d { overflow: auto hidden; justify-content: flex-start; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .map2d__svg { flex: none; width: auto; height: 100%; max-height: 520px; aspect-ratio: 800 / 560; }
+}
+/* Telefoni bassi in verticale (es. 320×568): ogni pixel va alla mappa */
+@media (max-width: 768px) and (orientation: portrait) and (max-height: 600px) {
+  .game { gap: 6px; }
+  .topbar .btn--sm, .topbar .seg__btn { min-height: 32px; }
+  .turnbar { padding-top: 5px; padding-bottom: 5px; row-gap: 6px; }
+  .sheet--peek { height: calc(40px + env(safe-area-inset-bottom)); }
+  .sheet__handle { min-height: 39px; padding: 4px 0 3px; }   /* + 1 px di bordo del pannello */
+  .game { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+}
+/* Tablet piccoli in verticale: a tutta altezza la carta sforerebbe di pochi
+   pixel tagliando le cornici dei quartieri; c'è spazio per mostrarla intera. */
+@media (min-width: 640px) and (max-width: 768px) and (orientation: portrait) {
+  .map2d { overflow: hidden; justify-content: center; }
+  .map2d__svg { width: 100%; height: auto; max-height: 100%; }
 }
 
 
@@ -148,6 +166,21 @@
   .turnbar__controls .troops__all { display: none; }
   .brand-mark { font-size: 16px; letter-spacing: 0.12em; }
 }
+/* Telefono piccolo in orizzontale (es. 667×375): barra del turno e topbar
+   dividono la riga; lo stepper mostra solo i numeri, la fase la dice il pulsante */
+@media (max-height: 520px) and (max-width: 720px) and (orientation: landscape) {
+  .stepper__step.is-active .stepper__label { display: none; }
+  .stepper__step.is-active { padding-right: 3px; }
+  /* resta il numero; "da piazzare" lo leggono comunque i lettori di schermo */
+  .turnbar .budget { font-size: 0; }
+  .turnbar .budget strong { margin: 0; font-size: 20px; }
+  .turnbar__controls .btn--phase { padding: 0 6px; letter-spacing: 0; font-size: 12px; }
+}
+/* 320 px: "All'attacco" (una parola sola, non può andare a capo) deve entrare */
+@media (max-width: 340px) {
+  .turnbar__controls .btn--phase { padding: 0 6px; letter-spacing: 0; font-size: 12px; }
+  .turn-id__night { display: none; }   /* la notte resta nell'intestazione della carta */
+}
 
 /* Telefono in orizzontale: tutto il turno su una riga, la mappa guadagna altezza */
 @media (max-height: 520px) and (max-width: 1024px) and (min-width: 569px) {
@@ -178,10 +211,14 @@
   /* Scontro su due colonne: piazza 3D a sinistra, esito e comandi a destra */
   .combat__card {
     width: min(900px, 100%); max-height: calc(100dvh - 16px);
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-content: center; gap: 8px 14px; padding: 12px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-content: safe center; gap: 8px 14px; padding: 12px;
+    /* righe esplicite (voci della colonna destra + riga elastica): la piazza le
+       copre tutte senza creare righe vuote, i cui spazi spingevano l'intestazione
+       fuori dalla scheda */
+    grid-template-rows: repeat(4, auto) minmax(0, 1fr);
   }
   .combat__card > * { grid-column: 2; }
-  .combat__card > .combat__stage { grid-column: 1; grid-row: 1 / span 6; height: calc(100dvh - 40px); max-height: 340px; align-self: center; }
+  .combat__card > .combat__stage { grid-column: 1; grid-row: 1 / -1; height: calc(100dvh - 44px); max-height: 340px; align-self: center; }
   .combat__head { grid-template-columns: 1fr; gap: 4px; }
   .combat__side--end { flex-direction: row; text-align: left; }
   .combat__vs { display: none; }

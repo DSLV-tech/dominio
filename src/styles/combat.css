@@ -205,17 +205,21 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
+  gap: 12px;
   padding: 16px;
+  /* dadi fluidi: 4 contro 2 (Colletti Bianchi) entrano anche a 320 px */
+  container-type: inline-size;
+  --die: clamp(30px, 12cqw, 52px);
 }
-.die2d-row { display: flex; gap: 8px; }
-.die2d-vs { font: 700 16px/1 var(--font-display); color: var(--faint); letter-spacing: 0.1em; }
+.die2d-row { display: flex; gap: min(8px, 2cqw); }
+.die2d-vs { flex: none; font: 700 16px/1 var(--font-display); color: var(--faint); letter-spacing: 0.1em; }
 .die2d {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  font: 800 24px/1 var(--font-mono);
+  width: var(--die);
+  height: var(--die);
+  border-radius: calc(var(--die) * 0.23);
+  font: 800 calc(var(--die) * 0.46)/1 var(--font-mono);
   user-select: none;
   transition: background 200ms, border-color 200ms, color 200ms, box-shadow 200ms;
   border: 2px solid transparent;

@@ -33,8 +33,8 @@ function OccupyBody({ occupation }: { readonly occupation: PendingOccupation }) 
           ; ne restano {max - value + 1} lì.
         </p>
         <div className="occupy__stepper">
-          <TroopStepper value={value - min + 1} max={max - min + 1} onChange={n => setCount(min + n - 1)} />
-          <span className="occupy__total">{value} nel nuovo territorio</span>
+          <TroopStepper value={value} min={min} max={max} onChange={setCount} label="Truppe che entrano" />
+          <span className="occupy__total">{min > 1 ? `almeno ${min}` : 'truppe che entrano'}</span>
         </div>
         <button type="button" className="btn btn--sodium" autoFocus onClick={() => occupy(value)}>Occupa</button>
       </div>

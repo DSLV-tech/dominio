@@ -63,16 +63,24 @@ const BarricadeButton = memo(function BarricadeButton() {
     const me = g.players[g.currentPlayerIndex]!;
     return target ? barricadeBlocker(g, me.id, target) : 'Scegli prima un tuo territorio.';
   });
+  // lontano dal fronte la barricata si può alzare, ma non difende niente
+  const sheltered = useGameStore(s => {
+    const g = s.game;
+    if (!g || !target) return false;
+    const me = g.players[g.currentPlayerIndex]!.id;
+    return TERRITORY_DEFINITIONS[target].connections.every(n => g.territories[n].ownerId === me);
+  });
   const build      = useGameStore(s => s.buildBarricade);
   const setMoveFrom = useUIStore(s => s.setMoveFrom);
   const name = target ? TERRITORY_DEFINITIONS[target].name : null;
   const label = name
     ? `Alza una barricata a ${name}: −${BARRICADE_COST} ${BARRICADE_COST === 1 ? 'truppa' : 'truppe'}, +1 ai dadi in difesa`
+      + (sheltered ? '. Attenzione: nessun avversario confina, qui non difende niente' : '')
     : 'Barricata: scegli prima un tuo territorio';
   return (
     <button
       type="button"
-      className="btn btn--ghost btn--barricade"
+      className={`btn btn--ghost btn--barricade${sheltered && !blocker ? ' is-sheltered' : ''}`}
       disabled={!!blocker}
       title={blocker ?? label}
       aria-label={blocker ? `Barricata non disponibile: ${blocker}` : label}
@@ -141,18 +149,18 @@ export const PhaseBar = memo(function PhaseBar() {
                   onClick={handleNextPhase}
                   disabled={reinforcementBudget > 0}
                 >
-                  All'attacco →
+                  All'attacco<span className="btn__arrow" aria-hidden="true"> →</span>
                 </button>
               </>
             )}
             {phase === 'ATTACK' && (
-              <button type="button" className="btn btn--phase" onClick={handleNextPhase}>Basta attacchi →</button>
+              <button type="button" className="btn btn--phase" onClick={handleNextPhase}>Basta attacchi<span className="btn__arrow" aria-hidden="true"> →</span></button>
             )}
             {phase === 'MOVEMENT' && (
               <>
                 <TroopStepper value={stagingTroops} onChange={setStagingTroops} />
                 {barricadeReady && <BarricadeButton />}
-                <button type="button" className="btn btn--phase" onClick={handleNextPhase}>Chiudi la notte →</button>
+                <button type="button" className="btn btn--phase" onClick={handleNextPhase}>Chiudi la notte<span className="btn__arrow" aria-hidden="true"> →</span></button>
               </>
             )}
           </>

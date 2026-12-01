@@ -248,7 +248,7 @@
 }
 .turn-id__emblem img { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
 .turn-id__text { display: grid; line-height: 1.2; min-width: 0; }
-.turn-id__night { font: 600 10px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sodium); }
+.turn-id__night { font: 600 10px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sodium); white-space: nowrap; }
 .turn-id__name { font: 600 16px/1.2 var(--font-display); letter-spacing: 0.04em; color: var(--text-strong); white-space: nowrap; }
 .turn-id__leader { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -512,3 +512,5 @@
 .btn--barricade { gap: 6px; white-space: nowrap; }
 .btn--barricade__icon { display: inline-block; width: 18px; height: 18px; flex-shrink: 0; }
 .btn--barricade:disabled .btn--barricade__icon { opacity: 0.5; }
+/* territorio senza avversari confinanti: si può, ma non serve */
+.btn--barricade.is-sheltered { opacity: 0.6; border-style: dashed; }
