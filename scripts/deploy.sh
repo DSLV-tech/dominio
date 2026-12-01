@@ -13,6 +13,7 @@ fi
 npm run build
 npx --yes firebase-tools@14 deploy --only firestore:rules,hosting
 
-PROJECT_ID=$(node -e "console.log(require('./.firebaserc').projects.default)")
+# .firebaserc non ha estensione .json: require() lo leggerebbe come JavaScript
+PROJECT_ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.firebaserc', 'utf8')).projects.default)")
 echo
 echo "Pubblicato: https://$PROJECT_ID.web.app"
