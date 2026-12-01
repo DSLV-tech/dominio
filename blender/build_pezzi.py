@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# DOMINIO — pezzi di gioco v2: truppe dettagliate, bandiere al vento, dadi,
-# arena dello scontro e stemmi delle fazioni (UI).
+# DOMINIO — pezzi di gioco v3: truppe in posa da scontro, bandiere al vento, dadi,
+# arena dello scontro.
 # Blender 4.5+ / 5.x (anche headless:  blender -b -P build_pezzi.py
 #                                      oppure  python3 build_pezzi.py  con il modulo bpy)
 #
@@ -8,9 +8,8 @@
 #   ../public/models/truppe.glb   4× "Truppa_<F>" + 4× "Bandiera_<F>"  (stessi nomi/scala di prima)
 #   ../public/models/dadi.glb     "Dado_Attacco", "Dado_Difesa"  (lato 1, centrati)
 #   ../public/models/arena.glb    "Arena" (piazza dello scontro, origine al centro del piano)
-#                                 + 4× "Stemma_<F>" (insegne 3D sopra gli schieramenti)
-#   ../public/ui/stemma_<f>.png   stemmi renderizzati per l'interfaccia HTML (256 px, sfondo trasparente)
-#   renders/truppe_v2.png         vetrina delle nuove pedine
+#   (gli stemmi delle fazioni, UI e arena, sono illustrazioni Gemini in public/ui/stemma_<f>.png)
+#   renders/truppe_v2.png         vetrina delle pedine (v3: pose da scontro, ombreggiatura morbida)
 #
 # Facce dei dadi (coordinate Blender → three.js):
 #   1:+Z→+Y   6:-Z→-Y   2:-Y→+Z   5:+Y→-Z   3:+X→+X   4:-X→-X
@@ -73,9 +72,29 @@ class MB2(MB):
                     f = self.bm.faces.new(q if side > 0 else tuple(reversed(q)))
                     f.material_index = mi
 
+    def limb(self, a, b, r1, r2, m, seg=10):
+        """Tronco di cono da a a b (braccia, gambe, armi in posa)."""
+        d = b - a
+        M = Matrix.Translation(a) @ Vector((0, 0, 1)).rotation_difference(d).to_matrix().to_4x4() \
+            @ Matrix.Translation((0, 0, d.length / 2))
+        r = bmesh.ops.create_cone(self.bm, cap_ends=True, cap_tris=False, segments=seg,
+                                  radius1=r1, radius2=r2, depth=d.length, matrix=M)
+        self._tag(r['verts'], m)
+
+    def ball(self, p, r, m, sub=2, s=(1, 1, 1)):
+        self.sph(p.x, p.y, p.z, r, m, sub=sub, sx=s[0], sy=s[1], sz=s[2])
+
     def mesh(self, name):
         me = super().mesh(name)
         return me
+
+
+def smooth(me, angle=50):
+    """Ombreggiatura morbida, spigoli vivi oltre `angle` gradi (finiture in vertex color)."""
+    me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+    me.set_sharp_from_angle(angle=math.radians(angle))
+    me.update()
+    return me
 
 
 # ── Materiali condivisi ─────────────────────────────────────────────────────
@@ -91,88 +110,213 @@ def materials():
         'iron': mat('Ghisa', '#1d2125', .5, .5), 'felt': mat('Panno', '#5b1a1c', .95),
         'pip_dark': mat('Punto_Scuro', '#16233f', .4), 'pip_light': mat('Punto_Chiaro', '#f4efe6', .4),
         'die_atk': mat('Dado_Rosso', '#b0221c', .25), 'die_def': mat('Dado_Avorio', '#ece4d2', .3),
+        'mouth': mat('Bocca', '#5a2420', .6),
     }
     FM = {f: mat('Fazione_' + f, FACTIONS[f][1], .5) for f in FACTIONS}
     FD = {f: mat('FazioneScuro_' + f, tuple(c * .2 for c in hexc(FACTIONS[f][1])[:3]) + (1,), .6) for f in FACTIONS}
     return M, FM, FD
 
 
-# ── Truppe v2 ───────────────────────────────────────────────────────────────
+# ── Truppe v3: figurine in posa da scontro ─────────────────────────────────
+# Fronte del personaggio verso -Y (→ +Z in three.js). Testa grande e mani a
+# pugno per leggersi anche piccole sulla plancia; arti costruiti tra giunture
+# (spalla → gomito → polso) così ogni fazione ha la sua posa e la sua arma.
+G = .067                                    # piano della basetta
+TORSO_Z0, TORSO_Z1, TORSO_R0, TORSO_R1, TORSO_SY = .46, .77, .125, .172, .64
+HEAD = Vector((0, 0, .955))
+
+
+def V(x, y, z): return Vector((x, y, z))
+
+
+def torso_front(x, z):
+    """y della superficie frontale del busto (cilindro ellittico rastremato)."""
+    t = min(1, max(0, (z - TORSO_Z0) / (TORSO_Z1 - TORSO_Z0)))
+    r = TORSO_R0 + (TORSO_R1 - TORSO_R0) * t
+    return -TORSO_SY * math.sqrt(max(r * r - x * x, 0))
+
+
+TORSO_TILT = math.atan((TORSO_R1 - TORSO_R0) / (TORSO_Z1 - TORSO_Z0) * TORSO_SY)
+
+
 def figure(fid, M, FM, FD):
     m = MB2(); fc = FM[fid]; fd = FD[fid]; sk = M['skin']
-    # basetta: ottagono scuro, anello d'oro, piano in pietra, targhetta frontale
+    # basetta: ottagono scuro, anello d'oro, piano nel colore di fazione, targhetta
     m.cyl(0, 0, 0, .31, .3, .045, fd, seg=16)
     m.cyl(0, 0, .045, .3, .3, .012, M['gold'], seg=16)
     m.cyl(0, 0, .057, .275, .275, .01, fc, seg=16)
     m.bbox(0, -.3, .012, .12, .02, .03, M['gold'], r=.006)
 
-    def body(legs, shoes, torso, arms, hands=sk, torso_h=.34, sleeve_r=.048, skin=sk, pose=0.0):
+    def plate(pts, x, z, mm, depth=.012, rz=0.0):
+        """Pannello sottile appoggiato sul fronte del busto (cravatte, baveri, tasche)."""
+        R = Matrix.Translation(V(x, torso_front(x, z) + .004, z)) @ Matrix.Rotation(rz, 4, 'Y') \
+            @ Matrix.Rotation(PI / 2 + TORSO_TILT, 4, 'X')
+        m.prism(pts, 0, depth, mm, R)
+
+    def arm(sx, elbow, wrist, sleeve, hand, r=.05, cuff=None):
+        sh = V(sx * .185, 0, .755)
+        m.ball(sh, r * 1.3, sleeve, sub=2, s=(1, 1, .9))
+        m.limb(sh, elbow, r, r * .9, sleeve)
+        m.ball(elbow, r * .9, sleeve, sub=1)
+        m.limb(elbow, wrist, r * .9, r * .8, sleeve)
+        d = (wrist - elbow).normalized()
+        if cuff: m.limb(wrist - d * .025, wrist + d * .005, r * .88, r * .88, cuff)
+        fist = wrist + d * .035
+        m.ball(fist, .047, hand, sub=2, s=(.9, 1, 1.05))
+        return fist
+
+    def legs(pants, shoes, sole=None):
         for sx in (-1, 1):
-            m.cyl(sx * .07, 0, .1, .052, .062, .34, legs, seg=8)
-            m.bbox(sx * .07, -.025, .067, .1, .17, .055, shoes, r=.02)
-        m.bbox(0, 0, .40, .27, .17, .09, legs, r=.03)
-        m.cyl(0, 0, .47, .145, .165, torso_h, torso, seg=12, sy=.62)
+            hip, knee, ank = V(sx * .075, 0, .43), V(sx * .086, -.012, .25), V(sx * .094, 0, .1)
+            m.limb(hip, knee, .064, .055, pants)
+            m.ball(knee, .055, pants, sub=1)
+            m.limb(knee, ank, .055, .047, pants)
+            m.bbox(sx * .094, -.025, G, .1, .18, .062, shoes, r=.025)
+            m.ball(V(sx * .094, -.1, G + .03), .05, shoes, s=(1, .95, .7))      # punta arrotondata
+            if sole: m.bbox(sx * .094, -.03, G, .104, .23, .014, sole, r=.005)
+        m.bbox(0, 0, .37, .25, .16, .11, pants, r=.04)                          # bacino
+
+    def trunk(top, belt=None, buckle=None):
+        m.cyl(0, 0, TORSO_Z0, TORSO_R0, TORSO_R1, TORSO_Z1 - TORSO_Z0, top, seg=16, sy=TORSO_SY)
+        m.ball(V(0, 0, TORSO_Z1), TORSO_R1, top, sub=2, s=(1.02, TORSO_SY, .32))   # spalle tonde
+        if belt:
+            m.cyl(0, 0, .44, .132, .132, .045, belt, seg=16, sy=.67)
+            m.bbox(0, -.09, .44, .045, .012, .045, buckle or M['gold'], r=.006)
+
+    def head(skin=sk, hair=None, brows=None, mouth=True, ears=True, face=True):
+        m.cyl(0, 0, .76, .05, .048, .1, skin, seg=10)                           # collo
+        if not face: return
+        m.ball(HEAD, .128, skin, sub=3, s=(.95, 1, 1.02))
+        m.ball(V(0, -.03, .895), .095, skin, sub=2, s=(.95, .92, .72))           # mandibola
+        m.ball(V(0, -.127, .935), .022, skin, sub=1, s=(.8, 1, 1.25))           # naso
+        if ears:
+            for sx in (-1, 1): m.ball(V(sx * .121, .008, .945), .03, skin, sub=1, s=(.45, .8, 1))
         for sx in (-1, 1):
-            m.sph(sx * .17, 0, .775, .052, arms, sub=2)
-            m.cyl(sx * .2, 0, .5, sleeve_r * .9, sleeve_r, .29, arms, seg=8, ry=-sx * .1, rx=pose * sx)
-            m.sph(sx * .215, 0, .485, .043, hands, sub=1)
-        m.cyl(0, 0, .8, .045, .045, .06, skin, seg=8)
-        m.sph(0, 0, .945, .112, skin, sub=2, sx=.95)
-        for sx in (-1, 1): m.sph(sx * .038, -.1, .955, .014, M['eye'], sub=1)
-        m.bbox(0, -.108, .91, .022, .02, .04, skin, r=.008)
+            m.ball(V(sx * .045, -.111, .968), .023, M['white'], sub=2, s=(1, .5, 1.05))
+            m.ball(V(sx * .043, -.122, .966), .012, M['eye'], sub=1, s=(1, .55, 1.1))
+            if brows: m.bbox(sx * .047, -.121, .993, .052, .016, .014, brows, r=.005, ry=sx * .18)
+        if mouth: m.bbox(0, -.117, .878, .048, .012, .011, M['mouth'], r=.004)
+
+    def tie(x, z0, z1, w, mm, depth=.012):
+        plate([(-w / 2, z1 - z0), (w / 2, z1 - z0), (w * .7, 0), (0, -.025), (-w * .7, 0)], x, z0, mm, depth)
+
+    def lapels(mm, z=.66, depth=.016):
+        for sx in (-1, 1):                                                       # baveri lungo la V
+            plate([(sx * .022, .1), (sx * .052, .1), (sx * -.02, -.1), (sx * -.045, -.1)], sx * .048, z, mm, depth)
 
     if fid == 'BIANCHI':
+        # il politico: completo blu, cravatta rossa, valigetta, indica la piazza
         suit = mat('Abito_Blu', '#1f2f55', .55); hair = mat('Capelli', '#2a1e16', .6)
-        body(suit, M['black'], suit, suit)
-        m.prism([(-.06, 0), (0, -.02), (.06, 0), (0, .02)], .62, .79, M['white'], Matrix.Translation((0, -.078, 0)))
-        m.bbox(0, -.1, .58, .032, .012, .2, M['red'], r=.004)                      # cravatta
-        m.bbox(0, -.1, .76, .045, .014, .03, M['red'], r=.006)                     # nodo
-        for sx in (-1, 1): m.bbox(sx * .06, -.092, .66, .045, .012, .13, suit, r=.004, ry=sx * .25)  # risvolti
-        m.sph(0, .02, 1.0, .118, hair, sub=2, sz=.55)                              # capelli pettinati
-        m.bbox(.27, -.02, .22, .055, .25, .18, M['leather'], r=.015)              # valigetta
-        m.bbox(.27, -.02, .40, .02, .08, .03, M['gold'], r=.006)
-        for sx in (-1, 1): m.bbox(sx * .04, -.112, .943, .045, .008, .03, M['eye'], r=.004)   # occhiali
-        m.bbox(0, -.112, .955, .04, .006, .008, M['gold'], r=.002)
+        legs(suit, M['black'])
+        trunk(suit)
+        m.cyl(0, 0, .35, .168, .14, .13, suit, seg=16, sy=.72)                   # falde della giacca
+        plate([(-.075, .1), (.075, .1), (0, -.1)], 0, .66, M['white'], .006)     # camicia
+        tie(0, .5, .74, .034, M['red'], .016)
+        m.bbox(0, torso_front(0, .745) - .008, .725, .042, .02, .032, M['red'], r=.008)   # nodo
+        lapels(mat('Bavero_Blu', '#2a3d6b', .5))
+        for z in (.49, .55): m.ball(V(0, torso_front(0, z) - .006, z), .011, M['gold'], sub=1)
+        plate([(-.022, .012), (.022, .012), (.022, -.012), (-.022, -.012)], .095, .7, M['gold'], .016)  # pochette
+        head(hair=hair, brows=hair)
+        m.ball(V(0, .035, 1.0), .134, hair, sub=2, s=(1, .95, .76))              # capelli
+        m.ball(V(-.04, -.055, 1.045), .07, hair, sub=2, s=(1.35, .8, .45))       # ciuffo con la riga
+        for sx in (-1, 1):                                                       # occhiali d'oro
+            for dz in (-.017, .017):
+                m.bbox(sx * .045, -.128, .966 + dz - .003, .056, .007, .006, M['gold'], r=.002)
+            m.bbox(sx * .073, -.128, .949, .006, .007, .036, M['gold'], r=.002)
+        m.bbox(0, -.13, .975, .03, .006, .006, M['gold'], r=.002)
+        p = arm(-1, V(-.25, -.1, .64), V(-.25, -.24, .73), suit, sk, cuff=M['white'])   # indica avanti
+        m.limb(p + V(0, -.02, .01), p + V(0, -.085, .022), .013, .011, sk, seg=6)
+        h = arm(1, V(.225, .02, .6), V(.245, 0, .47), suit, sk, cuff=M['white'])
+        m.bbox(h.x + .005, h.y, .2, .06, .25, .19, M['leather'], r=.018)          # valigetta
+        m.bbox(h.x + .005, h.y, .39, .018, .08, .04, M['gold'], r=.006)
+        m.bbox(h.x + .005, h.y - .126, .3, .012, .03, .03, M['gold'], r=.004)
+
     elif fid == 'MANO_NERA':
-        coat = mat('Cappotto_Nero', '#17171a', .5)
-        body(mat('Pantaloni_Grigi', '#3a3a40', .6), M['black'], coat, coat)
-        m.cyl(0, 0, .2, .2, .16, .5, coat, seg=12, sy=.7)                          # falde del cappotto
-        m.bbox(0, -.098, .62, .1, .012, .14, mat('Gilet', '#3b0f0f', .6), r=.004)
-        m.bbox(.08, -.1, .7, .04, .01, .03, M['red'], r=.004)                      # fazzoletto
-        m.cyl(0, 0, .79, .075, .085, .05, M['red'], seg=10)                         # sciarpa
-        m.cyl(0, 0, 1.0, .175, .17, .015, coat, seg=18)                             # fedora: tesa
-        m.cyl(0, 0, 1.012, .108, .085, .075, coat, seg=14)                          # cupola
-        m.sph(0, 0, 1.085, .085, coat, sub=2, sz=.3)
-        m.cyl(0, 0, 1.015, .11, .106, .026, M['red'], seg=14)                       # fascia rossa
-        m.cyl(.13, -.11, .87, .006, .006, .06, M['white'], seg=5, rx=PI / 2.4)     # sigaro
-        m.sph(.13, -.165, .89, .009, M['lamp'], sub=1)
-    elif fid == 'STRADA':
-        hood = mat('Felpa', '#c0561a', .85); jeans = mat('Jeans', '#2d4a7a', .8)
-        body(jeans, M['white'], hood, hood, skin=M['skin2'], hands=M['skin2'])
-        m.bbox(0, -.094, .5, .19, .014, .1, mat('Felpa_Tasca', '#a8481a', .85), r=.01)
-        for sx in (-1, 1): m.cyl(sx * .03, -.095, .62, .006, .006, .14, M['white'], seg=5)   # lacci
-        m.sph(0, .075, .965, .128, hood, sub=2, sy=.9)                              # cappuccio (sulla nuca)
-        m.cyl(0, -.02, 1.02, .118, .12, .045, mat('Cappellino', '#1a1a1a', .7), seg=12)
-        m.bbox(0, -.12, 1.03, .13, .1, .015, mat('Cappellino', '#1a1a1a', .7), r=.006)  # visiera
-        m.cyl(0, 0, .865, .1, .095, .045, FD['STRADA'], seg=10)                     # bandana
-        m.cyl(.25, -.04, .05, .05, .022, .48, M['wood'], seg=8, rx=.12)           # mazza
-        m.cyl(.25, -.035, .44, .024, .024, .06, M['black'], seg=8, rx=.12)
-    elif fid == 'ORDINE':
-        arm = mat('Armatura_Verde', '#2f5a32', .45, .2); dk = mat('Tuta_Scura', '#1c1f22', .6)
-        visor = mat('Visiera', '#101820', .05, .3, emit='#60ff90', estr=0.6, night=False)
-        body(dk, M['black'], arm, dk, hands=dk, torso_h=.35, sleeve_r=.055)
+        # il boss: cappotto lungo, fedora, baffi, sigaro, pistola puntata
+        coat = mat('Cappotto_Nero', '#17171a', .5); lapel = mat('Bavero', '#2a2a30', .45)
+        legs(mat('Pantaloni_Grigi', '#3a3a40', .6), M['black'])
+        trunk(coat)
+        m.cyl(0, 0, .23, .19, .145, .25, coat, seg=16, sy=.74)                   # falde del cappotto
+        m.bbox(0, -.118, .23, .012, .02, .24, M['black'], r=.004, rx=-.12)       # spacco davanti
+        plate([(-.07, .1), (.07, .1), (0, -.1)], 0, .66, M['black'], .006)        # camicia nera
+        tie(0, .55, .74, .03, M['white'], .014)                                 # cravatta bianca
+        lapels(lapel)
         for sx in (-1, 1):
-            m.sph(sx * .19, 0, .79, .08, arm, sub=2, sz=.7)                        # spallacci
-            m.bbox(sx * .07, -.06, .22, .09, .03, .12, arm, r=.01)                 # ginocchiere
-        m.bbox(0, -.09, .55, .22, .04, .22, arm, r=.02)                            # pettorale
-        m.bbox(0, -.11, .63, .07, .01, .05, M['gold'], r=.004)                     # distintivo
-        m.sph(0, 0, .955, .135, arm, sub=2, sz=.95)                                 # casco
-        m.bbox(0, -.118, .905, .18, .035, .08, visor, r=.01)
-        sh = mat('Scudo', '#8ea3b0', .2, .4)                                        # scudo di lato
-        m.bbox(-.3, -.05, .12, .045, .26, .52, sh, r=.015, rz=-.35)
-        m.bbox(-.325, -.06, .55, .01, .26, .05, fc, r=.004, rz=-.35)
-        m.bbox(-.325, -.06, .32, .01, .12, .04, M['white'], r=.004, rz=-.35)
-        m.cyl(.23, -.02, .3, .016, .016, .32, M['black'], seg=6, rx=.25)          # manganello
+            for z in (.5, .57): m.ball(V(sx * .06, torso_front(.06, z) - .006, z), .01, M['gold'], sub=1)
+        plate([(-.02, .01), (.02, .01), (.025, -.012), (-.025, -.012)], .095, .7, M['red'], .016)
+        m.cyl(0, 0, .775, .075, .07, .045, M['red'], seg=12)                     # sciarpa
+        plate([(-.02, .0), (.02, .0), (.024, -.16), (-.024, -.16)], -.06, .76, M['red'], .016)
+        head(brows=M['black'])
+        m.ball(V(0, -.121, .9), .05, M['black'], sub=2, s=(1, .35, .28))         # baffi
+        m.limb(V(.03, -.12, .88), V(.07, -.19, .87), .008, .008, M['leather'], seg=6)   # sigaro
+        m.ball(V(.07, -.19, .87), .009, M['lamp'], sub=1)
+        m.cyl(0, .005, 1.005, .2, .2, .014, coat, seg=20, rx=.06)                # fedora: tesa
+        m.cyl(0, .01, 1.015, .115, .09, .085, coat, seg=16, rx=.06)              # cupola
+        m.ball(V(0, .015, 1.1), .09, coat, sub=2, s=(1, 1, .3))
+        m.cyl(0, .01, 1.018, .117, .112, .028, M['red'], seg=16, rx=.06)         # fascia rossa
+        p = arm(-1, V(-.24, -.1, .6), V(-.2, -.24, .62), coat, sk, cuff=M['white'])   # pistola puntata
+        m.bbox(p.x, p.y - .005, p.z - .07, .03, .04, .07, M['iron'], r=.008, rx=-.25)  # calcio
+        m.limb(p + V(0, -.01, .02), p + V(0, -.15, .025), .016, .014, M['iron'], seg=8)
+        m.bbox(p.x, p.y - .06, p.z + .022, .025, .1, .02, M['iron'], r=.006)
+        arm(1, V(.245, .03, .6), V(.19, -.035, .47), coat, coat)                 # mano in tasca
+
+    elif fid == 'STRADA':
+        # il capobanda: felpa, bandana sul viso, cappellino al contrario, mazza in spalla
+        hood = mat('Felpa', '#c0561a', .85); jeans = mat('Jeans', '#2d4a7a', .8)
+        cap = mat('Cappellino', '#1a1a1a', .7); sk2 = M['skin2']
+        legs(jeans, M['white'], sole=fc)
+        for sx in (-1, 1): m.cyl(sx * .094, -.005, .1, .052, .05, .03, jeans, seg=10)   # risvolti
+        trunk(hood)
+        m.cyl(0, 0, .36, .168, .14, .13, hood, seg=16, sy=.72)                   # orlo della felpa
+        plate([(-.085, .05), (.085, .05), (.07, -.05), (-.07, -.05)], 0, .52, mat('Felpa_Tasca', '#a8481a', .85), .016)
+        for sx in (-1, 1):
+            plate([(-.005, 0), (.005, 0), (.005, -.12), (-.005, -.12)], sx * .03, .75, M['white'], .014)  # lacci
+        m.ball(V(0, .07, .79), .11, hood, sub=2, s=(1.35, .75, .55))            # cappuccio abbassato
+        head(skin=sk2, brows=M['black'], mouth=False)
+        beard = mat('Barba', '#1c140e', .8)
+        m.ball(V(0, -.012, .885), .112, beard, sub=2, s=(1.02, 1.08, .55))       # barba
+        m.bbox(0, -.123, .9, .05, .012, .01, M['mouth'], r=.004)
+        m.ball(V(0, .012, 1.01), .136, cap, sub=2, s=(.98, 1, .64))               # cappellino
+        m.bbox(0, .13, 1.0, .13, .1, .014, cap, r=.006, rx=-.2)                  # visiera dietro
+        m.bbox(0, -.12, 1.01, .05, .02, .02, fc, r=.005)                        # toppa
+        arm(-1, V(-.245, -.02, .6), V(-.265, -.05, .47), hood, sk2, cuff=fd)   # pugno chiuso
+        h = arm(1, V(.29, -.06, .64), V(.23, -.12, .78), hood, sk2, cuff=fd)   # mazza in spalla
+        d = V(.12, .62, .78).normalized()
+        m.limb(h - d * .09, h + d * .12, .017, .022, M['wood'], seg=8)
+        m.limb(h + d * .12, h + d * .47, .022, .043, M['wood'], seg=10)
+        m.ball(h + d * .47, .043, M['wood'], sub=1, s=(1, 1, 1))
+        m.limb(h - d * .1, h - d * .08, .024, .024, M['black'], seg=8)          # pomolo
+        m.limb(h + d * .02, h + d * .1, .02, .021, M['black'], seg=8)           # nastro
+
+    elif fid == 'ORDINE':
+        # l'agente antisommossa: armatura, casco con visiera, scudo e manganello alzato
+        arm_m = mat('Armatura_Verde', '#2f5a32', .45, .2); dk = mat('Tuta_Scura', '#1c1f22', .6)
+        visor = mat('Visiera', '#101820', .05, .3, emit='#60ff90', estr=0.6, night=False)
+        legs(dk, M['black'])
+        trunk(dk, belt=M['black'], buckle=M['metal'])
+        for sx in (-1, 1):
+            m.bbox(sx * .086, -.06, .2, .09, .03, .12, arm_m, r=.012, rx=-.06)   # ginocchiere
+            m.bbox(sx * .086, -.035, .3, .1, .05, .1, arm_m, r=.015)              # cosciali
+            m.bbox(sx * .12, -.075, .41, .04, .03, .05, dk, r=.008)               # tasche del cinturone
+        m.bbox(0, -.05, .5, .27, .12, .26, arm_m, r=.035)                        # pettorale
+        m.bbox(0, -.11, .66, .08, .012, .05, M['gold'], r=.006)                  # distintivo
+        m.bbox(0, -.112, .55, .2, .012, .018, fc, r=.005)                        # banda di fazione
+        for sx in (-1, 1): m.ball(V(sx * .2, 0, .78), .085, arm_m, sub=2, s=(1, 1, .7))   # spallacci
+        head(face=False)
+        m.ball(V(0, .005, .965), .143, arm_m, sub=3, s=(1, 1.02, .95))           # casco
+        m.cyl(0, .02, .85, .13, .14, .07, arm_m, seg=16, sy=.95)                 # paranuca
+        m.bbox(0, 0, 1.08, .03, .22, .025, arm_m, r=.01)                         # cresta
+        m.bbox(0, -.115, .905, .2, .06, .095, visor, r=.02)                      # visiera
+        p = arm(-1, V(-.25, -.08, .6), V(-.22, -.2, .58), dk, dk)              # scudo
+        sh = mat('Scudo', '#8ea3b0', .2, .4)
+        Rs = .55
+        m.bbox(p.x - .03, p.y - .05, .18, .3, .03, .56, sh, r=.015, rz=Rs)
+        m.bbox(p.x - .03 - .009, p.y - .065, .62, .3, .012, .045, fc, r=.004, rz=Rs)
+        m.bbox(p.x - .03 - .009, p.y - .065, .4, .3, .012, .05, M['white'], r=.004, rz=Rs)
+        h = arm(1, V(.28, -.02, .7), V(.27, -.08, .87), dk, dk)               # manganello alzato
+        d = V(.06, .3, 1).normalized()
+        m.limb(h - d * .06, h + d * .33, .016, .019, M['black'], seg=8)
+        m.limb(h + d * .04, h + d * .055, .03, .03, M['black'], seg=8)          # impugnatura a T
     return m.mesh(f'Truppa_{fid}')
 
 
@@ -240,43 +384,6 @@ def arena(M, FD):
     return m.mesh('Arena')
 
 
-def emblem(fid, M, FM, FD):
-    """Scudo con simbolo della fazione; piano XZ, fronte verso -Y, base all'origine."""
-    m = MB2(); fc, fd, g = FM[fid], FD[fid], M['gold']
-    R = Matrix.Rotation(PI / 2, 4, 'X')      # (x, y) del profilo → (x, z) del mondo
-    def shield(s):
-        pts = [(-.5 * s, .62 * s), (.5 * s, .62 * s), (.5 * s, .05 * s)]
-        for k in range(1, 8):
-            t = k / 8; pts.append((.5 * s * (1 - t) ** 1.2, .05 * s - .62 * s * math.sin(t * PI / 2)))
-        pts.append((0, -.57 * s))
-        for k in range(7, 0, -1):
-            t = k / 8; pts.append((-.5 * s * (1 - t) ** 1.2, .05 * s - .62 * s * math.sin(t * PI / 2)))
-        pts.append((-.5 * s, .05 * s))
-        return [(x, y + .6) for x, y in pts]
-    m.prism(shield(1.0), -.04, .04, g, R)
-    m.prism(shield(.88), -.05, .06, fd, R)
-    def sym(pts, mm=g, z0=.055, z1=.08): m.prism(pts, z0, z1, mm, R)   # z+ del profilo = fronte (-Y)
-    def rect(cx, cy, w, h, mm=g): sym([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)], mm)
-    if fid == 'BIANCHI':        # palazzo a colonne
-        rect(0, .98, .56, .06); sym([(-.3, 1.0), (.3, 1.0), (0, 1.15)])
-        for x in (-.2, -.067, .067, .2): rect(x, .72, .07, .44)
-        rect(0, .47, .6, .06)
-    elif fid == 'MANO_NERA':    # mano aperta
-        rect(0, .62, .3, .3, M['black'])
-        for i, x in enumerate((-.11, -.037, .037, .11)): rect(x, .92 + (.03 if i in (1, 2) else 0), .06, .3 - (.0 if i in (1, 2) else .05), M['black'])
-        sym([(-.15, .55), (-.27, .7), (-.22, .76), (-.12, .66)], M['black'])
-        rect(0, .62, .07, .07, M['red'])
-    elif fid == 'STRADA':       # fulmine
-        sym([(.06, 1.17), (-.2, .78), (-.02, .78), (-.1, .4), (.2, .86), (.02, .86), (.13, 1.17)])
-    elif fid == 'ORDINE':       # stella-distintivo
-        pts = []
-        for k in range(10):
-            r = .27 if k % 2 == 0 else .11; a = PI / 2 + k * PI / 5
-            pts.append((r * math.cos(a), .76 + r * math.sin(a)))
-        sym(pts)
-    return m.mesh(f'Stemma_{fid}')
-
-
 # ── Export (stesso formato di export_gltf.py: vertex color + VC/VC_Glow) ────
 def bake_to(me_src, name, ns):
     sc = bpy.context.scene
@@ -289,33 +396,6 @@ def bake_to(me_src, name, ns):
 def export(objs, path, ns):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ns['export_glb'](objs, path)
-
-
-def render_emblems(meshes, out_dir):
-    """Stemmi PNG per l'interfaccia (Cycles CPU, sfondo trasparente)."""
-    os.makedirs(out_dir, exist_ok=True)
-    sc = bpy.data.scenes.new('Dominio_Stemmi'); bpy.context.window.scene = sc if bpy.context.window else sc
-    r = sc.render; r.engine = 'CYCLES'; r.resolution_x = r.resolution_y = 256
-    r.film_transparent = True; sc.cycles.samples = 48; sc.cycles.device = 'CPU'
-    try: sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
-    except Exception: pass
-    w = bpy.data.worlds.new('Stemmi_W'); sc.world = w
-    try:
-        bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.05, 0.05, 0.07, 1); bg.inputs[1].default_value = .6
-    except Exception: pass
-    cd = bpy.data.cameras.new('Cam_Stemma'); cd.type = 'ORTHO'; cd.ortho_scale = 1.42
-    co = bpy.data.objects.new('Cam_Stemma', cd); sc.collection.objects.link(co)
-    co.location = (0, -5, .6); co.rotation_euler = (PI / 2, 0, 0); sc.camera = co
-    for nm, loc, en, size in (('K', (-2, -3, 2.5), 450, 2.5), ('F', (2.5, -3, .5), 160, 3), ('Rm', (0, 2, 2), 250, 2)):
-        ld = bpy.data.lights.new(nm, 'AREA'); ld.energy = en; ld.size = size
-        lo = bpy.data.objects.new(nm, ld); sc.collection.objects.link(lo); lo.location = loc
-        lo.rotation_euler = (Vector((0, 0, .6)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    for f, me in meshes.items():
-        o = bpy.data.objects.new('S_' + f, me); sc.collection.objects.link(o)
-        o.rotation_euler = (0, 0, .18)
-        r.filepath = os.path.join(out_dir, f'stemma_{f.lower()}.png')
-        bpy.ops.render.render(write_still=True, scene=sc.name)
-        sc.collection.objects.unlink(o)
 
 
 def render_lineup(figs, flags, path):
@@ -347,29 +427,28 @@ def run(render=True):
     ens = {'__file__': os.path.join(HERE, 'export_gltf.py')}
     exec(open(os.path.join(HERE, 'export_gltf.py')).read(), ens)
     M, FM, FD = materials()
-    figs = {f: figure(f, M, FM, FD) for f in FACTION_ORDER}
-    flags = {f: flag(f, M, FM, FD) for f in FACTION_ORDER}
+    figs = {f: smooth(figure(f, M, FM, FD)) for f in FACTION_ORDER}
+    flags = {f: smooth(flag(f, M, FM, FD)) for f in FACTION_ORDER}
     dice = {'Dado_Attacco': die('Dado_Attacco_src', M['die_atk'], M['pip_light']),
             'Dado_Difesa': die('Dado_Difesa_src', M['die_def'], M['pip_dark'])}
     arena_me = arena(M, FD)
-    emblems = {f: emblem(f, M, FM, FD) for f in FACTION_ORDER}
 
     sc = bpy.context.scene
     made = []
-    def obj_of(me, name, loc=(0, 0, 0)):
-        o = bpy.data.objects.new(name, bake_to(me, name, ens)); sc.collection.objects.link(o); o.location = loc
+    def obj_of(me, name, loc=(0, 0, 0), soft=False):
+        baked = bake_to(me, name, ens)
+        if soft: smooth(baked)
+        o = bpy.data.objects.new(name, baked); sc.collection.objects.link(o); o.location = loc
         made.append(o); return o
 
     models = os.path.join(GAME, 'public', 'models')
-    export([obj_of(figs[f], f'Truppa_{f}') for f in FACTION_ORDER] +
-           [obj_of(flags[f], f'Bandiera_{f}') for f in FACTION_ORDER], os.path.join(models, 'truppe.glb'), ens)
+    export([obj_of(figs[f], f'Truppa_{f}', soft=True) for f in FACTION_ORDER] +
+           [obj_of(flags[f], f'Bandiera_{f}', soft=True) for f in FACTION_ORDER], os.path.join(models, 'truppe.glb'), ens)
     export([obj_of(me, n) for n, me in dice.items()], os.path.join(models, 'dadi.glb'), ens)
-    export([obj_of(arena_me, 'Arena')] + [obj_of(emblems[f], f'Stemma_{f}') for f in FACTION_ORDER],
-           os.path.join(models, 'arena.glb'), ens)
+    export([obj_of(arena_me, 'Arena')], os.path.join(models, 'arena.glb'), ens)
 
     stats = {n: (len(o.data.polygons)) for n, o in ((o.name, o) for o in made)}
     if render:
-        render_emblems(emblems, os.path.join(GAME, 'public', 'ui'))
         render_lineup(figs, flags, os.path.join(HERE, 'renders', 'truppe_v2.png'))
     return stats
 
