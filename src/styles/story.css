@@ -126,6 +126,12 @@
   .title__start { min-width: 0; }
   .title__faction .emblem { width: 44px; height: 44px; }
 }
+/* telefoni da 320 px: occhiello su una riga, nomi delle fazioni distanziati */
+@media (max-width: 360px) {
+  .title__kicker { font-size: 10px; letter-spacing: 0.08em; }
+  .title__factions { gap: 12px; }
+  .title__faction { font-size: 10px; letter-spacing: 0.06em; }
+}
 /* telefono in orizzontale: tutto in uno schermo */
 @media (max-height: 520px) {
   .title__content { gap: 6px; }

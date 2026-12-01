@@ -3,7 +3,7 @@
 Gioco web di strategia territoriale tipo Risiko ambientato a Castelmora (città immaginaria).
 Stack: React 19 + TypeScript strict, Zustand, Vite, three.js (@react-three/fiber) per la vista 3D.
 Modelli 3D generati da Blender (`blender/`): città/monumenti da `build_dominio.py` + `export_gltf.py`;
-truppe, bandiere, dadi, arena e stemmi (PNG in `public/ui/`) da `build_pezzi.py` → `./scripts/models.sh`. Dopo ogni export comprimere con `./scripts/compress-models.sh` (Draco + weld, stessa quantizzazione di Blender; `models.sh` lo fa già). Game design completo in `../GDD_Dominio.md`.
+truppe, bandiere, dadi e arena da `build_pezzi.py` → `./scripts/models.sh`. Gli stemmi (`public/ui/stemma_*.png`, usati sia nella UI sia nell'arena tramite `combat/ArenaEmblem`) e lo sfondo del titolo sono illustrazioni Gemini (fondo magenta scontornato con ffmpeg). Dopo ogni export comprimere con `./scripts/compress-models.sh` (Draco + weld, stessa quantizzazione di Blender; `models.sh` lo fa già). Game design completo in `../GDD_Dominio.md`.
 
 ## Parti da qui: grafo Graphify
 Prima di esplorare i file, leggi `graphify-out/GRAPH_REPORT.md` (nodi centrali, comunità, struttura).
@@ -51,7 +51,7 @@ Partita con amici via link. Una stanza = un documento (`rooms/{CODICE}` su Fires
 - Firebase: `firebase.json` (hosting di `dist/` + regole), `firestore.rules`, `.env.example`. Prima volta `./scripts/firebase-setup.sh` (progetto, app web, `.env.local`, Firestore, accesso anonimo, pubblicazione); poi `npm run deploy`.
 
 ## Storia: "La Notte Lunga di Castelmora"
-Apertura: `story/TitleScreen` (titolo, skyline SVG, stemmi; `storyStore.titleDone`) → prologo → lobby; «Salta il racconto» va dritto in lobby.
+Apertura: `story/TitleScreen` (titolo su `public/ui/titolo.jpg` generata con Gemini, stemmi; `storyStore.titleDone`) → prologo → lobby; «Salta il racconto» va dritto in lobby.
 Contenuti in `src/data/story.ts`: prologo (3 pagine), 4 atti per turno (1, 3, 5, 7) con indizi sul mistero
 dell'incendio, dossier delle fazioni (leader, motto, movente, segreto, forme grammaticali), riga di racconto
 per ogni territorio, 12 epiloghi (fazione × condizione di vittoria).

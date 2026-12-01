@@ -15,7 +15,6 @@ export interface CombatModels {
   readonly dieAttack: Object3D;
   readonly dieDefense: Object3D;
   readonly troops: Readonly<Partial<Record<FactionId, Object3D>>>;
-  readonly emblems: Readonly<Partial<Record<FactionId, Object3D>>>;
 }
 
 function byName(root: Object3D, name: string): Object3D {
@@ -34,19 +33,18 @@ export function useCombatModels(): CombatModels {
     prepareModel(dice.scene, { cast: true, receive: false });
     prepareModel(troops.scene, { cast: true, receive: false });
     const figs: Partial<Record<FactionId, Object3D>> = {};
-    const emblems: Partial<Record<FactionId, Object3D>> = {};
     for (const f of ALL_FACTION_IDS) {
       const t = troops.scene.getObjectByName(`Truppa_${f}`);
-      const e = arena.scene.getObjectByName(`Stemma_${f}`);
       if (t) figs[f] = t;
-      if (e) emblems[f] = e;
     }
     return {
-      arena: byName(arena.scene, 'Arena'),
+      // clone: <primitive> sposta l'oggetto nella scena dello scontro e lo
+      // toglie dal GLTF in cache; senza clone dal secondo scontro "Arena"
+      // non si trova più e si ripiegava sui dadi 2D
+      arena: byName(arena.scene, 'Arena').clone(),
       dieAttack: byName(dice.scene, 'Dado_Attacco'),
       dieDefense: byName(dice.scene, 'Dado_Difesa'),
       troops: figs,
-      emblems,
     };
   }, [arena.scene, dice.scene, troops.scene]);
 }

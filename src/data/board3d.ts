@@ -18,7 +18,7 @@ export const MODEL_URLS = {
   arena:     `${base}models/arena.glb`,
 } as const;
 
-/** Stemmi delle fazioni renderizzati da Blender (blender/build_pezzi.py). */
+/** Stemmi delle fazioni (illustrazioni Gemini scontornate, 256 px). */
 export const EMBLEM_URLS = {
   BIANCHI:   `${base}ui/stemma_bianchi.png`,
   MANO_NERA: `${base}ui/stemma_mano_nera.png`,

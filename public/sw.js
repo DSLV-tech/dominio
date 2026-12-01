@@ -6,7 +6,7 @@
 //   aggiornati in sottofondo
 // Cambiare VERSION per buttare le cache vecchie.
 
-const VERSION = 'dominio-v1';
+const VERSION = 'dominio-v2';
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const RUNTIME = `${VERSION}-runtime`;

@@ -1,5 +1,5 @@
 // ─── FactionEmblem ────────────────────────────────────────────────────────────
-// Stemma della fazione renderizzato in Blender (public/ui/stemma_*.png).
+// Stemma della fazione (public/ui/stemma_*.png, illustrazione Gemini scontornata).
 // Se l'immagine non si carica ripiega su un tondo nel colore della fazione;
 // per i territori neutrali mostra uno scudo grigio vuoto.
 

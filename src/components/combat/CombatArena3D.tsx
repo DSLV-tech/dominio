@@ -18,6 +18,7 @@ import { CombatDie } from './CombatDie';
 import { CombatSquad } from './CombatSquad';
 import { ImpactBurst } from './ImpactBurst';
 import { useCombatModels } from './useCombatModels';
+import { ArenaEmblem } from './ArenaEmblem';
 import { BOUNCES, seeded } from './dieMath';
 import { PLINTH_X, dieRestPosition, sideSign, type CombatClock, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
 
@@ -162,15 +163,13 @@ function ArenaScene({ view, seed, clockRef }: SceneProps) {
   const fallback = models.troops.BIANCHI;
   const atkTpl = (view.attacker.faction && models.troops[view.attacker.faction]) || fallback;
   const defTpl = (view.defender.faction && models.troops[view.defender.faction]) || fallback;
-  const atkEmblem = view.attacker.faction ? models.emblems[view.attacker.faction] : undefined;
-  const defEmblem = view.defender.faction ? models.emblems[view.defender.faction] : undefined;
   const sparkColor = view.conquered ? '#ffcf6b' : '#ff9a5c';
 
   return (
     <>
       <primitive object={models.arena} />
-      {atkEmblem && <primitive object={atkEmblem} position={[-1.05, 0.1, -2.05]} scale={0.62} />}
-      {defEmblem && <primitive object={defEmblem} position={[1.05, 0.1, -2.05]} scale={0.62} />}
+      {view.attacker.faction && <ArenaEmblem faction={view.attacker.faction} position={[-1.05, 0.1, -2.05]} />}
+      {view.defender.faction && <ArenaEmblem faction={view.defender.faction} position={[1.05, 0.1, -2.05]} />}
 
       {throws.map(t => (
         <CombatDie
