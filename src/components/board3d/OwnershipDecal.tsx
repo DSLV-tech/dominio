@@ -47,7 +47,7 @@ interface OwnershipDecalProps {
 
 export const OwnershipDecal = memo(function OwnershipDecal({ lift, color }: OwnershipDecalProps) {
   const matRef = useRef<MeshBasicMaterial>(null);
-  const texture = useMemo(getFalloffTexture, []);
+  const texture = useMemo(() => getFalloffTexture(), []);
   const target = useMemo(() => new Color(color ?? '#000000'), [color]);
   const opacityRef = useRef(color ? DECAL_OPACITY : 0);
   const still = prefersReducedMotion();

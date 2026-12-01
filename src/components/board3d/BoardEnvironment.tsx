@@ -5,8 +5,8 @@
 // tramonto e la luna di notte. Finestre e fari ricevono il livello in skyRuntime.
 // Braci e bagliore caldo restano, scalati dal budget grafico.
 
-import { memo, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { memo, useMemo, useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Sparkles, Stars } from '@react-three/drei';
 import { Color, Fog, type DirectionalLight, type Group, type HemisphereLight, type PointLight } from 'three';
 import { useGameStore } from '../../store/gameStore';
@@ -40,15 +40,16 @@ const SkyDirector = memo(function SkyDirector({ starsRef, sunRef, hemiRef }: {
 }) {
   const key = useGameStore(s => (s.game ? skyKeyForRound(s.game.round, s.game.phase) : 'dusk'));
   const sky = SKY_STATES[key];
-  const scene = useThree(s => s.scene);
   const still = prefersReducedMotion();
   const targets = useMemo(() => ({
     bg: new Color(sky.background), sun: new Color(sky.sun.color),
     hemiSky: new Color(sky.hemi.sky), hemiGround: new Color(sky.hemi.ground),
   }), [sky]);
-  const tmpBg = useMemo(() => new Color(sky.background), []);   // eslint-disable-line react-hooks/exhaustive-deps
+  // colore di lavoro creato una volta sola: parte dal cielo iniziale e sfuma verso i successivi
+  const [tmpBg] = useState(() => new Color(sky.background));
 
-  useFrame((_, dt) => {
+  // la scena si modifica dallo stato del frame: quella presa con useThree è immutabile per il compilatore React
+  useFrame(({ scene }, dt) => {
     const k = still ? 1 : 1 - Math.exp(-SKY_LAMBDA * dt);
     tmpBg.lerp(targets.bg, k);
     scene.background = tmpBg;

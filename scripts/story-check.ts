@@ -78,7 +78,7 @@ for (let g = 0; g < GAMES; g++) {
 }
 
 const perGame = Math.round(Object.values(kinds).reduce((a, b) => a + b, 0) / GAMES);
-console.log({ games: GAMES, players: PLAYERS, published: kinds, perGame, problems });
+console.log({ games: GAMES, players: PLAYERS, eventsPlayed, published: kinds, perGame, problems });
 console.log('\n— Ultima partita, articoli:', lastChronicle.length);
 for (const d of lastChronicle.slice(0, 40)) console.log(`[N${d.round}] ${d.headline} — ${d.body}`);
 console.log('\n— Epilogo:', lastEpilogue);
