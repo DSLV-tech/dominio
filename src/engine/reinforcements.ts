@@ -1,12 +1,12 @@
 // ─── Reinforcement Engine ─────────────────────────────────────────────────────
 
 import type { GameState, PlayerId, TerritoryId, ZoneId } from '../types';
-import { FACTION_DEFINITIONS, ZONE_DEFINITIONS } from '../data';
+import { BALANCE, FACTION_DEFINITIONS, ZONE_DEFINITIONS } from '../data';
 
 // ─── Base troops ──────────────────────────────────────────────────────────────
 
 export function baseReinforcements(territoriesControlled: number): number {
-  return Math.max(3, Math.floor(territoriesControlled / 3));
+  return Math.max(BALANCE.minReinforcements, Math.floor(territoriesControlled / BALANCE.territoriesPerReinforcement));
 }
 
 // ─── Controlled zones ─────────────────────────────────────────────────────────
@@ -65,23 +65,22 @@ export function factionBonus(
     tid => state.territories[tid as TerritoryId].ownerId === playerId
   ).length;
 
-  // Bilanciamento tarato con `npm run simulate` (4 CPU, 30.000 partite: ogni
-  // fazione fra il 24% e il 26,5%). Il Porto è un angolo con tre ingressi e la
+  // Valori in data/balance.ts. Il Porto è un angolo con tre ingressi e la
   // Mano Nera vince il 28% anche senza abilità; Centro e Colline sono esposti.
 
   if (player.factionId === 'MANO_NERA') {
     // Racket: +1 solo con tutto il Porto Vecchio, oltre al bonus di zona
-    if (homeHeld === home.territories.length) bonus += 1;
+    if (homeHeld === home.territories.length) bonus += BALANCE.racket;
   }
 
   if (player.factionId === 'BIANCHI' || player.factionId === 'ORDINE') {
     // Roccaforte: +1 finché tengono almeno 2 territori del quartiere d'origine
-    if (homeHeld >= 2) bonus += 1;
+    if (homeHeld >= BALANCE.strongholdMinTerritories) bonus += BALANCE.stronghold;
   }
 
   if (player.factionId === 'ORDINE') {
     // Presidio: ogni barricata in piedi tiene il quartiere e porta 1 rinforzo
-    bonus += Object.keys(player.barricades).length;
+    bonus += Object.keys(player.barricades).length * BALANCE.barricadeReinforcement;
   }
 
   return bonus;

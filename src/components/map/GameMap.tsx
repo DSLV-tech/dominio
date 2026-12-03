@@ -7,6 +7,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useGameStore } from '../../store/gameStore';
+import { useUIStore } from '../../store/uiStore';
 import { controlledZones } from '../../engine';
 import { FACTION_DEFINITIONS, TERRITORY_DEFINITIONS, ZONE_DEFINITIONS, isTerritoryId } from '../../data';
 import { useTerritoryInteraction } from '../../hooks/useTerritoryInteraction';
@@ -225,6 +226,15 @@ export function GameMap() {
   }, [repaint]);
 
   const zoom = useMapZoom(svgRef, narrow, repaint);
+  // scelto da dove attaccare o spostare: se la carta è ingrandita, porta in
+  // vista il territorio e i suoi vicini (bersagli e destinazioni)
+  const actionFrom = useUIStore(s => s.attackFromId ?? s.moveFromId);
+  const { focus } = zoom;
+  useEffect(() => {
+    if (!actionFrom) return;
+    const def = TERRITORY_DEFINITIONS[actionFrom];
+    focus([def, ...def.connections.map(c => TERRITORY_DEFINITIONS[c])].map(d => d.svgPosition));
+  }, [actionFrom, focus]);
   const { highlightPairs, getVariant, handleClick, handleHover } = useTerritoryInteraction();
 
   const onNodeClick = useCallback((id: string) => {

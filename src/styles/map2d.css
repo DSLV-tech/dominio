@@ -123,6 +123,9 @@
 .tnode__star { fill: var(--sodium); pointer-events: none; }
 .tnode__barricade { pointer-events: none; }
 .tnode__barricade-bg { fill: var(--ink-0); stroke: color-mix(in srgb, var(--sodium) 80%, transparent); stroke-width: 1.2; }
+.tnode__mark { pointer-events: none; }
+.tnode__mark-bg { fill: var(--faction-bg); stroke: var(--faction); stroke-width: 1.4; }
+.tnode__mark-glyph { fill: var(--text-strong); }
 .tnode__coin { fill: url(#tnode-coin); stroke: var(--faction); stroke-width: 1.8; transition: stroke 250ms; }
 .tnode__coin-ring { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
 .tnode__badge text { fill: var(--text-strong); font: 700 11px var(--font-mono); user-select: none; pointer-events: none; }

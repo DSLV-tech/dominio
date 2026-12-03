@@ -140,3 +140,11 @@
 @media (prefers-reduced-motion: reduce) {
   .b3d-badge, .b3d-name, .b3d-loader-bar > div { animation: none; }
 }
+
+/* Simbolo della fazione attaccato al gettone (in basso a sinistra): la fazione
+   si riconosce anche senza distinguere i colori */
+.b3d-glyph {
+  position: absolute; left: -6px; bottom: -5px; width: 15px; height: 15px; pointer-events: none;
+}
+.b3d-glyph circle { fill: #0b0e13; stroke: currentColor; stroke-width: 1.6; }
+.b3d-glyph path { fill: #fbf8f1; }

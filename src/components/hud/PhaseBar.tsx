@@ -6,8 +6,8 @@
 import { memo } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { useUIStore } from '../../store/uiStore';
-import { FACTION_DEFINITIONS, FACTION_LORE, TERRITORY_DEFINITIONS } from '../../data';
-import { BARRICADE_COST, barricadeBlocker } from '../../engine';
+import { BALANCE, FACTION_DEFINITIONS, FACTION_LORE, TERRITORY_DEFINITIONS } from '../../data';
+import { barricadeBlocker } from '../../engine';
 import type { GamePhase, Player } from '../../types';
 import { PHASES, PHASE_INDEX, canStillBarricade, phaseHint } from './phaseMeta';
 import { cssVars } from '../common/cssVars';
@@ -73,8 +73,9 @@ const BarricadeButton = memo(function BarricadeButton() {
   const build      = useGameStore(s => s.buildBarricade);
   const setMoveFrom = useUIStore(s => s.setMoveFrom);
   const name = target ? TERRITORY_DEFINITIONS[target].name : null;
+  const cost = BALANCE.barricadeCost;
   const label = name
-    ? `Alza una barricata a ${name}: −${BARRICADE_COST} ${BARRICADE_COST === 1 ? 'truppa' : 'truppe'}, +1 ai dadi in difesa`
+    ? `Alza una barricata a ${name}: −${cost} ${cost === 1 ? 'truppa' : 'truppe'}, +${BALANCE.barricadeDefense} ai dadi in difesa`
       + (sheltered ? '. Attenzione: nessun avversario confina, qui non difende niente' : '')
     : 'Barricata: scegli prima un tuo territorio';
   return (
@@ -88,7 +89,7 @@ const BarricadeButton = memo(function BarricadeButton() {
     >
       <BarricadeIcon className="btn--barricade__icon" />
       <span className="btn--barricade__label">Barricata</span>
-      <span>−{BARRICADE_COST}</span>
+      <span>−{cost}</span>
     </button>
   );
 });

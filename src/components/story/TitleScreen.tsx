@@ -12,7 +12,11 @@ import { continueSavedGame, loadSavedGame, type SavedGame } from '../../store/sa
 import { FactionEmblem } from '../common/FactionEmblem';
 import { cssVars } from '../common/cssVars';
 
-const ART_URL = `${import.meta.env.BASE_URL}ui/titolo.jpg`;
+const ART_BASE = `${import.meta.env.BASE_URL}ui/titolo`;
+// AVIF (~50 KB) dove c'è, JPEG (~190 KB) altrimenti: la prima dichiarazione è la riserva
+const ART_STYLE = {
+  backgroundImage: `image-set(url(${ART_BASE}.avif) type('image/avif'), url(${ART_BASE}.jpg) type('image/jpeg'))`,
+} as const;
 
 export function TitleScreen() {
   const leaveTitle     = useStoryStore(s => s.leaveTitle);
@@ -40,7 +44,7 @@ export function TitleScreen() {
   return (
     <main className="title">
       {/* Castelmora in fiamme (illustrazione generata con Gemini) */}
-      <div className="title__art" style={{ backgroundImage: `url(${ART_URL})` }} aria-hidden="true" />
+      <div className="title__art" style={ART_STYLE} aria-hidden="true" />
       <div className="title__fire" aria-hidden="true" />
 
       <div className="title__content">

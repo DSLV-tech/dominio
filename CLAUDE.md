@@ -39,7 +39,7 @@ Preferenze in `uiStore.attackPrefs` (localStorage `dominio.attack`), pannello `h
 - Possesso: `engine/reinforcements.ts → controlledZones`, `board3d/OwnershipDecal`, `board3d/ZoneOutline`.
 - Cielo: `data/sky.ts` + `BoardEnvironment` (SkyDirector); valori condivisi per frame in `board3d/skyRuntime.ts`. Qualità: `board3d/graphics.ts` (`useGraphicsBudget`).
 - Mobile: `hud/BottomSheet` sotto i 768 px o con telefono in orizzontale (`hooks/useIsNarrow`, stessa condizione in `styles/mobile.css`). `styles/mobile.css` (importato per ultimo) tiene la partita a schermo intero senza scroll di pagina, compatta topbar/barra del turno e i pannelli sulla mappa, scontro su due colonne in orizzontale, carta 2D con zoom (`map/useMapZoom`: si apre intera, pizzico/trascina/doppio tocco su zona vuota, pulsanti + − e «tutta la città»; tocco su una targa = selezione, il click dopo un trascinamento è annullato). La camera 3D (`CameraRig.cameraView`) nei pannelli verticali gira di 90° (porto in basso), guarda il centro dei territori e si allontana quanto basta a inquadrarli con le targhe; in orizzontale (pannello molto largo) conta anche l'altezza; si reinquadra quando cambia la distanza necessaria (rotazione del telefono). Nei nomi della mappa 2D il colore è inline (`TerritoryNode`, Safari iOS). `board3d.css` arriva dopo `mobile.css` (chunk a richiesta): per sovrascriverlo serve più specificità (`.stage .b3d-root`). Sui telefoni i riquadri che su desktop galleggiano sulla mappa (scheda territorio, pannello d'attacco compatto, carte evento, riepilogo CPU, guida, suggerimento di fase) stanno in `hud/MapDock`, fascia ad altezza fissa sotto la mappa (a destra in orizzontale) che mostra un riquadro alla volta: non coprono mai i territori e la mappa non si sposta. Schermi bassi (telefono in orizzontale): blocco in fondo a `mobile.css` che compatta prologo, interludi, prima pagina finale, lobby e mette il cassetto su due colonne. Lobby sul telefono (`setup/SetupScreen`, `useIsNarrow` → `.lobby--compact`): tutta in uno schermo senza scorrere; righe giocatore compatte (`PlayerRow`), un solo `FactionPicker` e un solo `Dossier` per la riga selezionata; il dossier mostra fazione e abilità e apre il resto a richiesta, ed è l'unica parte che scorre se manca spazio. Toccare la fazione di un altro giocatore la scambia (`applyPatch`).
-- PWA: `public/manifest.webmanifest`, icone in `public/icons/` (sorgente `public/favicon.svg`), service worker `public/sw.js` (cambiare `VERSION` per svuotare le cache), registrazione e prompt d'installazione in `src/pwa/install.ts`, invito in lobby `setup/InstallHint`. Il service worker è attivo solo nella build (`npm run build && npm run preview`).
+- PWA: `public/manifest.webmanifest`, icone in `public/icons/` (sorgente `public/favicon.svg`), service worker `public/sw.js` (`VERSION` la scrive la build: hash del contenuto, plugin `swVersion` in `vite.config.ts`), registrazione e prompt d'installazione in `src/pwa/install.ts`, invito in lobby `setup/InstallHint`. Il service worker è attivo solo nella build (`npm run build && npm run preview`).
 - Guida del primo turno: `store/tutorialStore`, `data/coach.ts`, `hud/CoachMark`.
 - Salvataggio della partita locale: `store/savedGame.ts` (localStorage `dominio.partita`, `VERSION` da alzare se `GameState` cambia forma) scritto da `hooks/useAutosave` (ritardo 400 ms + subito su `pagehide`/scheda nascosta; mai online; cancellato a fine partita o con «Abbandona»). «Continua» nel titolo → `continueSavedGame` ripristina prima la Gazzetta (`storyStore.restore`) e poi il gioco: `useStoryDirector` riconosce la partita ripresa (`storyStore.gameId`) e non la riracconta. Memoria anti-ripetizione (`seen`) e numerazione articoli (`nextSerial`) stanno in `storyStore`.
 
@@ -58,11 +58,18 @@ dell'incendio, dossier delle fazioni (leader, motto, movente, segreto, forme gra
 per ogni territorio, 12 epiloghi (fazione × condizione di vittoria).
 `engine/narrative.ts`: `detectStoryBeats(prev, next)` → `filterNewsworthy` (anti-ripetizione) → `beatToDispatch`.
 
+## Bilanciamento, controlli, ripieghi
+- Numeri regolabili delle regole in `src/data/balance.ts` (`BALANCE`); prove senza toccare il motore: `npm run simulate -- 2000 4 --set racket=2`.
+- `npm run check`: tipi, lint, combattimento (con probabilità), simulazione, narrativa; lo esegue `.github/workflows/check.yml` a ogni push.
+- `ErrorBoundary` con `name`: in sviluppo ogni ripiego compare come avviso rosso in basso a sinistra (`common/devFallbacks.ts`).
+- Fazione riconoscibile senza colori: `common/FactionGlyph` (palazzo, mano, fulmine, stella) sulle targhe 2D (`TerritoryNode`) e sui gettoni 3D (`TerritoryBadge`). Stemmi dell'interfaccia in AVIF con PNG di riserva (`EMBLEM_AVIF_URLS`, `FactionEmblem` con `<picture>`); l'arena 3D usa i PNG.
+
 ## Comandi
 - `npm run dev` · `npm run build` · `npm run lint`
 - `npm run simulate -- 20 4` partite CPU vs CPU (verifica che finiscano)
 - `npm run story -- 30 3` verifica narrativa (articoli generati, grammatica, epiloghi)
-- `npm run combat` verifica deterministica del motore di combattimento (blitz, tregua)
+- `npm run combat` verifica deterministica del motore di combattimento (blitz, tregua) e delle probabilità
+- `npm run check` tutti i controlli insieme (come la CI)
 - `npm run traffic` rigenera i tracciati delle auto da `citta.glb` (dopo modifiche alla mappa in Blender)
 - `npm run deploy` ricompila e pubblica su Firebase Hosting (dopo `./scripts/firebase-setup.sh`)
 - Prova online senza Firebase: `npm run dev`, due schede su `http://localhost:5173/?rete=locale`, «Online» nella prima e link d'invito nella seconda

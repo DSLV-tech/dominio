@@ -5,9 +5,10 @@
 // Massimo una Barricata per quartiere; sparisce quando il territorio cade.
 
 import type { GameState, PlayerId, TerritoryId } from '../types';
-import { TERRITORY_DEFINITIONS } from '../data';
+import { BALANCE, TERRITORY_DEFINITIONS } from '../data';
 
-export const BARRICADE_COST = 1;
+/** Truppe spese per una barricata (data/balance.ts); getter perché le prove la possono cambiare. */
+export const barricadeCost = (): number => BALANCE.barricadeCost;
 
 /** Motivo per cui non si può costruire, oppure null se si può. */
 export function barricadeBlocker(state: GameState, playerId: PlayerId, tid: TerritoryId): string | null {
@@ -18,7 +19,7 @@ export function barricadeBlocker(state: GameState, playerId: PlayerId, tid: Terr
   const territory = state.territories[tid];
   if (territory.ownerId !== playerId) return 'Il territorio non è tuo.';
   if (player.barricades[tid]) return 'C\'è già una barricata.';
-  if (territory.troops < BARRICADE_COST + 1) return `Servono almeno ${BARRICADE_COST + 1} truppe.`;
+  if (territory.troops < barricadeCost() + 1) return `Servono almeno ${barricadeCost() + 1} truppe.`;
   const zone = TERRITORY_DEFINITIONS[tid].zone;
   const zoneTaken = (Object.keys(player.barricades) as TerritoryId[])
     .some(b => TERRITORY_DEFINITIONS[b].zone === zone);
@@ -32,7 +33,7 @@ export function buildBarricade(state: GameState, playerId: PlayerId, tid: Territ
   return {
     ...state,
     barricadeBuiltThisTurn: true,
-    territories: { ...state.territories, [tid]: { ...territory, troops: territory.troops - BARRICADE_COST } },
+    territories: { ...state.territories, [tid]: { ...territory, troops: territory.troops - barricadeCost() } },
     players: state.players.map(p =>
       p.id === playerId ? { ...p, barricades: { ...p.barricades, [tid]: 1 } } : p,
     ),

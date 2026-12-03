@@ -12,6 +12,7 @@
     "story": "tsx scripts/story-check.ts",
     "traffic": "tsx scripts/traffic.ts",
     "combat": "tsx scripts/combat-check.ts",
+    "check": "tsc -b && eslint . && npm run combat && npm run simulate -- 30 4 && npm run story -- 10 3",
     "deploy": "./scripts/deploy.sh"
   },
   "dependencies": {

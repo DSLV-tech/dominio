@@ -125,6 +125,7 @@ export const Territory3D = memo(function Territory3D(props: Territory3DProps) {
           id={id}
           troops={troops}
           color={color}
+          faction={ownerFaction}
           name={name}
           showName={isHovered || isSelected}
           isBottleneck={isBottleneck}

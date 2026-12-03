@@ -10,8 +10,9 @@
 // nativo: il nome e i dettagli li mostra la scheda TerritoryInfoCard.
 
 import { memo, useCallback, useState, type KeyboardEvent } from 'react';
-import type { TerritoryDefinition, TerritoryState, Player, TerritoryVariant } from '../../types';
+import type { FactionId, TerritoryDefinition, TerritoryState, Player, TerritoryVariant } from '../../types';
 import { FACTION_DEFINITIONS } from '../../data';
+import { FactionGlyph } from '../common/FactionGlyph';
 import { cssVars } from '../common/cssVars';
 import { BarricadeGlyph } from '../common/BarricadeIcon';
 import { NODE_H, NODE_W } from './layout2d';
@@ -49,6 +50,17 @@ const VARIANT_TEXT: Readonly<Partial<Record<NodeVariant, string>>> = {
 const STAR_PATH = 'M 0 -5.5 L 1.6 -1.8 5.4 -1.6 2.5 0.9 3.4 4.8 0 2.7 -3.4 4.8 -2.5 0.9 -5.4 -1.6 -1.6 -1.8 Z';
 const BAND_X = 7;
 const TEXT_X = NODE_W / 2 + 4;
+
+/** Simbolo del proprietario nell'angolo in basso a sinistra: chi distingue male
+ *  i colori riconosce la fazione dalla forma (palazzo, mano, fulmine, stella). */
+const FactionMark = memo(function FactionMark({ faction }: { readonly faction: FactionId }) {
+  return (
+    <g className="tnode__mark" transform={`translate(4, ${NODE_H - 3})`} aria-hidden="true">
+      <circle r={9.5} className="tnode__mark-bg" />
+      <FactionGlyph faction={faction} size={11} className="tnode__mark-glyph" />
+    </g>
+  );
+});
 
 export const TerritoryNode = memo(function TerritoryNode({
   definition, state, owner, variant, isJustConquered = false, onClick, onHover,
@@ -118,6 +130,8 @@ export const TerritoryNode = memo(function TerritoryNode({
             <path className="tnode__star" d={STAR_PATH} />
           </g>
         )}
+
+        {owner && <FactionMark faction={owner.factionId} />}
 
         {barricade && (
           <g className="tnode__barricade" transform={`translate(${NODE_W - 4}, ${NODE_H - 3})`}>

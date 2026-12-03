@@ -4,9 +4,9 @@
 // - /assets/ (file con hash di Vite): cache prima, non cambiano mai
 // - modelli 3D, decoder, immagini, icone, font: subito dalla cache e
 //   aggiornati in sottofondo
-// Cambiare VERSION per buttare le cache vecchie.
+// VERSION la scrive la build (vite.config.ts → swVersion): hash del contenuto.
 
-const VERSION = 'dominio-v2';
+const VERSION = 'dominio-dev'; // sostituita dalla build
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const RUNTIME = `${VERSION}-runtime`;

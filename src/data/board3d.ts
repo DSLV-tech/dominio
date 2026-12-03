@@ -18,12 +18,21 @@ export const MODEL_URLS = {
   arena:     `${base}models/arena.glb`,
 } as const;
 
-/** Stemmi delle fazioni (illustrazioni Gemini scontornate, 256 px). */
+/** Stemmi delle fazioni (illustrazioni Gemini scontornate, 256 px), PNG: riserva
+ *  per i browser senza AVIF e texture dell'arena 3D. */
 export const EMBLEM_URLS = {
   BIANCHI:   `${base}ui/stemma_bianchi.png`,
   MANO_NERA: `${base}ui/stemma_mano_nera.png`,
   STRADA:    `${base}ui/stemma_strada.png`,
   ORDINE:    `${base}ui/stemma_ordine.png`,
+} as const;
+
+/** Stessi stemmi in AVIF (~7 KB invece di ~93 KB) per l'interfaccia. */
+export const EMBLEM_AVIF_URLS = {
+  BIANCHI:   `${base}ui/stemma_bianchi.avif`,
+  MANO_NERA: `${base}ui/stemma_mano_nera.avif`,
+  STRADA:    `${base}ui/stemma_strada.avif`,
+  ORDINE:    `${base}ui/stemma_ordine.avif`,
 } as const;
 
 export const DRACO_DECODER_PATH = `${base}draco/`;

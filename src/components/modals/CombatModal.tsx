@@ -148,7 +148,7 @@ function CombatSequence({ game, attack, onContinue }: CombatSequenceProps) {
 
         <div className="combat__stage">
           {use3D ? (
-            <ErrorBoundary fallback={() => null} onError={() => setUse3D(false)}>
+            <ErrorBoundary name="scontro 3D → dadi 2D" fallback={() => null} onError={() => setUse3D(false)}>
               <Suspense fallback={<ArenaLoading />}>
                 <CombatArena3D view={view} seed={seed} skipToken={skipToken} onStage={onStage} />
               </Suspense>

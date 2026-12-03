@@ -156,6 +156,7 @@ const CardHand = memo(function CardHand() {
 export const CardHandPanel = memo(function CardHandPanel() {
   return (
     <ErrorBoundary
+      name="mano di carte"
       fallback={(error, reset) => (
         <div className="hand-error" role="alert">
           <p>Impossibile mostrare le carte: {error.message}</p>

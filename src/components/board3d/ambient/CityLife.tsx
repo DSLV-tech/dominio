@@ -32,6 +32,7 @@ const CityLifeContent = memo(function CityLifeContent({ waterLevel }: CityLifePr
 export const CityLife = memo(function CityLife(props: CityLifeProps) {
   return (
     <ErrorBoundary
+      name="vita della città"
       fallback={() => null}
       onError={error => console.warn('[CityLife] animazioni ambientali disattivate:', error.message)}
     >

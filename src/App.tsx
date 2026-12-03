@@ -182,7 +182,7 @@ export default function App() {
   useAutosave();
 
   return (
-    <ErrorBoundary fallback={(error, reset) => <AppCrash error={error} reset={reset} />}>
+    <ErrorBoundary name="app" fallback={(error, reset) => <AppCrash error={error} reset={reset} />}>
       {hasGame ? <GameScreen />
         : inRoom ? <RoomScreen />
         : invited ? <JoinScreen />

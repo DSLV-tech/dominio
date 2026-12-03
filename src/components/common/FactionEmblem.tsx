@@ -4,7 +4,7 @@
 // per i territori neutrali mostra uno scudo grigio vuoto.
 
 import { memo, useState } from 'react';
-import { EMBLEM_URLS, FACTION_DEFINITIONS } from '../../data';
+import { EMBLEM_AVIF_URLS, EMBLEM_URLS, FACTION_DEFINITIONS } from '../../data';
 import type { FactionId } from '../../types';
 import { cssVars } from './cssVars';
 
@@ -22,17 +22,21 @@ export const FactionEmblem = memo(function FactionEmblem({ faction, size = 28, c
   if (!faction || failed) {
     return <span className={`${cls} emblem--fallback`} style={cssVars({ '--emblem': color, '--emblem-size': `${size}px` })} aria-hidden="true" />;
   }
+  // AVIF leggero dove c'è, PNG altrimenti; `display: contents` lascia lo stile all'<img>
   return (
-    <img
-      className={cls}
-      src={EMBLEM_URLS[faction]}
-      width={size}
-      height={size}
-      alt=""
-      aria-hidden="true"
-      decoding="async"
-      draggable={false}
-      onError={() => setFailed(true)}
-    />
+    <picture style={{ display: 'contents' }}>
+      <source srcSet={EMBLEM_AVIF_URLS[faction]} type="image/avif" />
+      <img
+        className={cls}
+        src={EMBLEM_URLS[faction]}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        draggable={false}
+        onError={() => setFailed(true)}
+      />
+    </picture>
   );
 });

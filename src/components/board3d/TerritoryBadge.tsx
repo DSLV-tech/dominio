@@ -9,12 +9,15 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { StableHtml } from './StableHtml';
 import { BarricadeIcon } from '../common/BarricadeIcon';
-import type { TerritoryId } from '../../types';
+import { FactionGlyph } from '../common/FactionGlyph';
+import type { FactionId, TerritoryId } from '../../types';
 
 interface TerritoryBadgeProps {
   readonly id: TerritoryId;
   readonly troops: number;
   readonly color: string;
+  /** Proprietario (null = neutrale): simbolo accanto al numero, leggibile senza colori. */
+  readonly faction: FactionId | null;
   readonly name: string;
   readonly showName: boolean;
   readonly isBottleneck: boolean;
@@ -86,7 +89,7 @@ const Z_IDLE: [number, number] = [20, 0];
 const Z_NAMED: [number, number] = [40, 21];
 
 export const TerritoryBadge = memo(function TerritoryBadge({
-  id, troops, color, name, showName, isBottleneck, barricade, interactive, onSelect, onHover,
+  id, troops, color, faction, name, showName, isBottleneck, barricade, interactive, onSelect, onHover,
 }: TerritoryBadgeProps) {
   return (
     <StableHtml position={[0, 0.55, 0.95]} center zIndexRange={showName ? Z_NAMED : Z_IDLE}>
@@ -105,6 +108,12 @@ export const TerritoryBadge = memo(function TerritoryBadge({
         {showName && <NamePlate name={name} isBottleneck={isBottleneck} />}
         <div key={troops} className="b3d-badge" style={{ borderColor: color, color }}>
           {troops}
+          {faction && (
+            <svg className="b3d-glyph" viewBox="-10 -10 20 20" aria-hidden="true">
+              <circle r={9.2} />
+              <FactionGlyph faction={faction} size={11} />
+            </svg>
+          )}
         </div>
         {barricade && <BarricadeIcon className="b3d-barricade" />}
       </div>

@@ -8,13 +8,13 @@ quanto lavoro chiede (S = poche ore, M = una giornata, L = più giorni).
 |---|-----------|--------|--------|
 | 1 | ~~Salvataggio automatico e «Continua»~~ — fatto | alto | M |
 | 2 | ~~Probabilità di vittoria nel pannello d'attacco~~ — fatto | alto | M |
-| 3 | Colori delle fazioni leggibili per i daltonici | alto | S |
-| 4 | Parametri di bilanciamento in un modulo, non in `process.env` | alto | S |
-| 5 | Lint a zero e controlli automatici a ogni push | medio | S |
-| 6 | Zoom della carta: inquadrare selezione e bersagli | medio | S |
-| 7 | Immagini più leggere e più nitide | medio | S |
-| 8 | Versione del service worker generata dalla build | medio | S |
-| 9 | Ripieghi silenziosi visibili in sviluppo | medio | S |
+| 3 | Colori delle fazioni leggibili per i daltonici — ✓ fatto | alto | S |
+| 4 | ~~Parametri di bilanciamento in un modulo~~ — fatto | alto | S |
+| 5 | ~~Lint a zero e controlli automatici a ogni push~~ — fatto | medio | S |
+| 6 | ~~Zoom della carta: inquadrare selezione e bersagli~~ — fatto | medio | S |
+| 7 | Immagini più leggere e più nitide — AVIF fatto, titolo 2K da rigenerare | medio | S |
+| 8 | ~~Versione del service worker generata dalla build~~ — fatto | medio | S |
+| 9 | ~~Ripieghi silenziosi visibili in sviluppo~~ — fatto | medio | S |
 | 10 | Test automatici del layout sui telefoni | medio | M |
 | 11 | Online: la partita non si ferma se esce chi ha creato la stanza | medio | L |
 | 12 | Rifiniture (barricata, 320 px, targhe 3D, titolo) | basso | S |
@@ -53,6 +53,8 @@ in `npm run combat` confrontando con una simulazione Monte Carlo. Mostrata in
 
 ## 3. Colori delle fazioni leggibili per i daltonici — alto, S
 
+> **Fatto**: simbolo della fazione (palazzo, mano, fulmine, stella) sulle targhe 2D e sui gettoni 3D (`common/FactionGlyph`) e nuova tavolozza a croma uguale (OKLCH C 0,14), tinte legate agli stemmi e distinte soprattutto per luminosità: Bianchi `#1987cd`, Mano Nera `#cd5f62`, Strada `#f79559`, Ordine `#40dab2` (`data/factions.ts` con sfondi e testi ricavati dalla stessa tinta, `blender/build_dominio.py`, `truppe.glb` rigenerato). Scelta con ricerca esaustiva: ΔE2000 minimo fra fazioni da 15,7/6,9/12,2/2,6 (normale/deuteranopia/protanopia/tritanopia) a 23,7/16,6/16,8/13,1; contrasto ≥ 4,6:1 sui pannelli; Strada lontana dall'accento `--sodium`.
+
 **Perché.** La Mano Nera è rossa (`#cd4a4a`) e l'Ordine Civico è verde (`#4acd4a`):
 è la coppia che chi ha deuteranopia o protanopia (circa 1 uomo su 12) distingue
 peggio. Sulla mappa 2D e sulle pedine 3D la fazione si riconosce soprattutto dal
@@ -64,6 +66,8 @@ segno non cromatico: un piccolo stemma o un motivo sul bordo delle targhe 2D e
 sulla base delle pedine.
 
 ## 4. Parametri di bilanciamento in un modulo — alto, S
+
+> **Fatto**: `src/data/balance.ts`; `npm run simulate -- N P --set chiave=valore`.
 
 **Perché.** Durante le prove di bilanciamento il motore ha letto `process.env.K_*`.
 In Node (simulazioni) funziona, ma nel browser `process` non esiste e la partita non
@@ -77,6 +81,8 @@ solo `balance.ts`.
 
 ## 5. Lint a zero e controlli a ogni push — medio, S
 
+> **Fatto**: lint pulito (altra sessione), `npm run check` e `.github/workflows/check.yml` (attivo dopo il push).
+
 **Perché.** `npm run lint` ha 4 errori vecchi (`BoardEnvironment.tsx` ×2: valore
 modificato in un hook; `OwnershipDecal.tsx`: argomento di `useMemo`;
 `scripts/story-check.ts`: variabile inutilizzata). Finché il lint non è pulito, gli
@@ -88,6 +94,8 @@ Avrebbe fermato il caso `process.env` del punto 4 prima del browser.
 
 ## 6. Zoom della carta: inquadrare selezione e bersagli — medio, S
 
+> **Fatto**: `useMapZoom.focus`, chiamato da `GameMap` alla scelta del territorio d'attacco o spostamento. Corretto anche un tocco «mangiato» dopo un trascinamento senza click.
+
 **Perché.** Con la carta ingrandita, dopo aver scelto un territorio i bersagli
 possono stare fuori dallo schermo e vanno cercati trascinando.
 
@@ -97,6 +105,8 @@ territorio e i suoi bersagli (rispettando `prefersReducedMotion`). Da provare su
 telefono vero: finora il pizzico è stato verificato con eventi pointer simulati.
 
 ## 7. Immagini più leggere e più nitide — medio, S
+
+> **Fatto in parte**: stemmi AVIF ~7 KB (prima 93 KB) e titolo AVIF 51 KB (prima 194 KB), con riserve PNG/JPEG. **Resta**: rigenerare lo sfondo del titolo a 2K.
 
 **Perché.**
 - I 4 stemmi PNG pesano circa 93 KB ciascuno (372 KB in tutto) e compaiono in
@@ -110,6 +120,8 @@ Rigenerare lo sfondo del titolo a 2K con Gemini e servirlo in AVIF/WebP con
 
 ## 8. Versione del service worker generata dalla build — medio, S
 
+> **Fatto**: plugin `swVersion` in `vite.config.ts`.
+
 **Perché.** Oggi per svuotare le cache bisogna ricordarsi di cambiare a mano
 `VERSION` in `public/sw.js`. Se ci si dimentica, chi ha installato la PWA continua a
 vedere stemmi e file vecchi.
@@ -118,6 +130,8 @@ vedere stemmi e file vecchi.
 l'hash della build come `VERSION`.
 
 ## 9. Ripieghi silenziosi visibili in sviluppo — medio, S
+
+> **Fatto**: `ErrorBoundary name=…` + `common/devFallbacks.ts`.
 
 **Perché.** L'arena 3D dello scontro andava in errore dal secondo scontro in poi
 («Modello mancante: Arena») e l'`ErrorBoundary` ripiegava sui dadi 2D senza dire

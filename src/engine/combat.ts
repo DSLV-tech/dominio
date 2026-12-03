@@ -5,7 +5,7 @@ import type {
   TerritoryId, FactionId, PendingAttack, TerritoryState, ActiveEffect, PlayerId,
   AttackOrder, CombatRoundLog, AttackPreferences,
 } from '../types';
-import { TERRITORY_DEFINITIONS } from '../data';
+import { BALANCE, TERRITORY_DEFINITIONS } from '../data';
 
 // ─── Dice ─────────────────────────────────────────────────────────────────────
 
@@ -38,7 +38,7 @@ export function maxAttackDice(
     const targetAdjacentCS = targetDef.zone === 'CS' ||
       targetDef.connections.some(c => TERRITORY_DEFINITIONS[c].zone === 'CS');
     if (targetAdjacentCS || fromDef.zone === 'CS') {
-      return Math.min(4, troops - 1);
+      return Math.min(BALANCE.lobbyingMaxDice, troops - 1);
     }
   }
 
@@ -67,8 +67,8 @@ export interface CombatRoll {
 export function defenseBonus(defenderFaction: FactionId | null, defenderTerritoryId: TerritoryId, barricade: boolean): number {
   let bonus = 0;
   if (defenderFaction === 'STRADA'
-    && (TERRITORY_DEFINITIONS[defenderTerritoryId].zone === 'SE' || defenderTerritoryId === 'PN4')) bonus++;
-  if (barricade) bonus++;
+    && (TERRITORY_DEFINITIONS[defenderTerritoryId].zone === 'SE' || defenderTerritoryId === 'PN4')) bonus += BALANCE.streetDefense;
+  if (barricade) bonus += BALANCE.barricadeDefense;
   return bonus;
 }
 

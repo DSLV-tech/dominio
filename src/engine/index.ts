@@ -5,7 +5,7 @@ export { calculateReinforcements, baseReinforcements, zoneBonus, factionBonus, c
 export { checkVictory, checkElimination, checkPoliticalControl, checkTotalDomination, updatePiazzaHold, getEliminatedPlayerIds } from './victory';
 export { createInitialGameState } from './setup';
 export { reachableFriendly } from './movement';
-export { barricadeBlocker, buildBarricade, dropBarricade, BARRICADE_COST } from './barricade';
+export { barricadeBlocker, buildBarricade, dropBarricade, barricadeCost } from './barricade';
 export { summarizeTurn } from './recap';
 export { resolveEventCard, canPlayEventCard, getEventTargets } from './events';
 export { planAITurn, aiChooseAttack, aiChooseEvent, aiChooseMovement, aiChooseReinforcement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from './ai';

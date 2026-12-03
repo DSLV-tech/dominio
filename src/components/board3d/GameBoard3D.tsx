@@ -37,7 +37,7 @@ export function GameBoard3D() {
   if (!supported) return <Board3DFallback reason="WebGL non supportato" />;
 
   return (
-    <ErrorBoundary fallback={(error, reset) => <Board3DFallback reason={error.message} onRetry={reset} />}>
+    <ErrorBoundary name="plancia 3D" fallback={(error, reset) => <Board3DFallback reason={error.message} onRetry={reset} />}>
       <div className="b3d-root" ref={rootRef}>
         <HtmlPortalContext.Provider value={rootRef}>
           <Canvas

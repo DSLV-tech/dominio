@@ -10,7 +10,8 @@
 // cattura), così non si seleziona un territorio per sbaglio.
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
-import { MAP_H, MAP_W } from './layout2d';
+import { MAP_H, MAP_W, NODE_H, NODE_W } from './layout2d';
+import { prefersReducedMotion } from '../common/motion';
 
 const MAX_ZOOM = 4;
 const DRAG_PX = 8;
@@ -23,7 +24,12 @@ interface Point { x: number; y: number }
 export interface MapZoomControls {
   readonly zoomBy: (factor: number) => void;
   readonly reset: () => void;
+  /** Se la carta è ingrandita, porta in vista questi punti (centri delle targhe). */
+  readonly focus: (points: ReadonlyArray<{ readonly x: number; readonly y: number }>) => void;
 }
+
+const FOCUS_MS = 280;
+const FOCUS_PAD = 16;
 
 const FULL: View = { cx: MAP_W / 2, cy: MAP_H / 2, k: 1 };
 
@@ -34,6 +40,7 @@ export function useMapZoom(
 ): MapZoomControls {
   const view = useRef<View>({ ...FULL });
   const apply = useRef<() => void>(() => undefined);
+  const anim = useRef(0);
 
   // unità SVG per pixel alla vista corrente (a k = 1 la carta entra tutta)
   const unitsPerPx = (svg: SVGSVGElement, k: number) =>
@@ -92,10 +99,13 @@ export function useMapZoom(
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      cancelAnimationFrame(anim.current);   // il dito vince sull'inquadratura automatica
       const p = local(e);
       pointers.set(e.pointerId, p);
       if (pointers.size === 1) {
-        start = p; moved = false;
+        // gesto nuovo: un trascinamento precedente senza click (sul touch capita
+        // spesso) non deve mangiare questo tocco
+        start = p; moved = false; suppressClick = false;
         downOnNode = e.target instanceof Element && !!e.target.closest('.tnode');
       }
       if (pointers.size === 2) { const [a, b] = pair(); pinchDist = dist(a, b); moved = true; }
@@ -184,5 +194,41 @@ export function useMapZoom(
     onGestureEnd?.();
   }, [onGestureEnd]);
 
-  return { zoomBy, reset };
+  const focus = useCallback((points: ReadonlyArray<{ readonly x: number; readonly y: number }>) => {
+    const svg = svgRef.current;
+    const from = view.current;
+    if (!enabled || !svg || points.length === 0 || from.k <= 1.01 || !svg.clientWidth) return;
+    // riquadro delle targhe, con un margine
+    const xs = points.map(p => p.x), ys = points.map(p => p.y);
+    const x0 = Math.min(...xs) - NODE_W / 2 - FOCUS_PAD, x1 = Math.max(...xs) + NODE_W / 2 + FOCUS_PAD;
+    const y0 = Math.min(...ys) - NODE_H / 2 - FOCUS_PAD, y1 = Math.max(...ys) + NODE_H / 2 + FOCUS_PAD;
+    const u = unitsPerPx(svg, from.k);
+    const vw = svg.clientWidth * u, vh = svg.clientHeight * u;
+    const inView = x0 >= from.cx - vw / 2 && x1 <= from.cx + vw / 2 && y0 >= from.cy - vh / 2 && y1 <= from.cy + vh / 2;
+    if (inView) return;
+    // zoom massimo che contiene il riquadro (mai più vicino di adesso)
+    const fitK = Math.max(MAP_W / svg.clientWidth, MAP_H / svg.clientHeight)
+      / Math.max((x1 - x0) / svg.clientWidth, (y1 - y0) / svg.clientHeight);
+    const to: View = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, k: Math.max(1, Math.min(from.k, fitK)) };
+
+    cancelAnimationFrame(anim.current);
+    if (prefersReducedMotion()) {
+      view.current = to; apply.current(); onGestureEnd?.();
+      return;
+    }
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / FOCUS_MS);
+      const e = 1 - (1 - t) ** 3;
+      view.current = { cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, k: from.k + (to.k - from.k) * e };
+      apply.current();
+      if (t < 1) anim.current = requestAnimationFrame(step);
+      else onGestureEnd?.();
+    };
+    anim.current = requestAnimationFrame(step);
+  }, [svgRef, enabled, onGestureEnd]);
+
+  useEffect(() => () => cancelAnimationFrame(anim.current), []);
+
+  return { zoomBy, reset, focus };
 }

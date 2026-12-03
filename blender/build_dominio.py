@@ -44,8 +44,8 @@ ZONES = {  # svgBounds x,y,w,h + colore
  'PN':(58,28,274,198,'#4acd4a'),'CR':(488,88,224,234,'#cdcd4a'),'SE':(448,338,274,178,'#cd4acd'),
 }
 FACTIONS = {
- 'BIANCHI':('I Colletti Bianchi','#4a7acd','CS'),'MANO_NERA':('La Mano Nera','#cd4a4a','PV'),
- 'STRADA':('I Figli della Strada','#c0561a','SE'),'ORDINE':("L'Ordine Civico",'#4acd4a','CR'),
+ 'BIANCHI':('I Colletti Bianchi','#1987cd','CS'),'MANO_NERA':('La Mano Nera','#cd5f62','PV'),
+ 'STRADA':('I Figli della Strada','#f79559','SE'),'ORDINE':("L'Ordine Civico",'#40dab2','CR'),
 }
 
 def S(x, y): return Vector(((x-360)/20.0, -(y-260)/20.0))

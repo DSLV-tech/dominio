@@ -1,14 +1,29 @@
 // Simulazione headless: N partite CPU vs CPU sul vero gameStore.
 // Riproduce la sequenza di useAIPlayer (senza ritardi) per verificare che
 // le partite arrivino alla fine. Uso: npx tsx scripts/simulate.ts [partite] [giocatori]
-import { TERRITORY_CARDS } from '../src/data';
+// Prove di bilanciamento senza toccare il motore: --set chiave=valore (chiavi in
+// src/data/balance.ts), ripetibile. Es.: npm run simulate -- 2000 4 --set racket=2
+import { TERRITORY_CARDS, BALANCE, overrideBalance, type Balance } from '../src/data';
 import { useGameStore } from '../src/store/gameStore';
 import { planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from '../src/engine';
 import { ALL_FACTION_IDS } from '../src/data';
 import type { GameConfig, PlayerCount } from '../src/types';
 
-const GAMES = Number(process.argv[2] ?? 20);
-const PLAYERS = Number(process.argv[3] ?? 4) as PlayerCount;
+const args = process.argv.slice(2);
+const positional = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--set');
+for (let i = 0; i < args.length; i++) {
+  if (args[i] !== '--set') continue;
+  const [key, raw] = (args[i + 1] ?? '').split('=');
+  if (!key || !(key in BALANCE) || raw === undefined || Number.isNaN(Number(raw))) {
+    console.error(`--set ${args[i + 1] ?? ''}: chiavi valide ${Object.keys(BALANCE).join(', ')}`);
+    process.exit(1);
+  }
+  overrideBalance({ [key]: Number(raw) } as Partial<Balance>);
+}
+if (args.includes('--set')) console.log('bilanciamento:', BALANCE);
+
+const GAMES = Number(positional[0] ?? 20);
+const PLAYERS = Number(positional[1] ?? 4) as PlayerCount;
 const MAX_TURNS = 600;
 
 const results: Record<string, number> = {};
