@@ -16,7 +16,7 @@ import { TerritoryCardView } from './TerritoryCardView';
 import { EventCardView } from './EventCardView';
 import { SetBonusBar } from './SetBonusBar';
 import { evaluateSet } from './cardMeta';
-import { getEventTargets } from '../../engine';
+import { getEventTargets, setCashBonus } from '../../engine';
 import { useLocalTurn, useViewerId } from '../../online/useControl';
 import '../../styles/cards.css';
 
@@ -58,7 +58,8 @@ const CardHand = memo(function CardHand() {
     () => selectedIds.flatMap(id => territoryCards.find(c => c.id === id) ?? []),
     [selectedIds, territoryCards],
   );
-  const evaluation = useMemo(() => evaluateSet(selectedCards, setsCashed), [selectedCards, setsCashed]);
+  const racket = game && viewer ? setCashBonus(viewer, game) : 0;
+  const evaluation = useMemo(() => evaluateSet(selectedCards, setsCashed, racket), [selectedCards, setsCashed, racket]);
 
   const toggleCard = useCallback((id: string) => {
     setSelectedIds(prev =>

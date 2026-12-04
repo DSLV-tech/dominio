@@ -10,6 +10,7 @@ import { memo, useLayoutEffect, useRef } from 'react';
 import { StableHtml } from './StableHtml';
 import { BarricadeIcon } from '../common/BarricadeIcon';
 import { FactionGlyph } from '../common/FactionGlyph';
+import { formatDelta, useTroopDelta } from '../common/useTroopDelta';
 import type { FactionId, TerritoryId } from '../../types';
 
 interface TerritoryBadgeProps {
@@ -86,6 +87,21 @@ function NamePlate({ name, isBottleneck }: { readonly name: string; readonly isB
   );
 }
 
+/**
+ * «+3» / «−2» accanto al gettone. Componente a sé, dentro <Html>: lo stato vive
+ * nella radice DOM dell'etichetta. Tenuto in TerritoryBadge (albero della scena)
+ * l'aggiornamento faceva perdere a quella radice i gettoni vecchi, che si accumulavano.
+ */
+function TroopDeltaChip({ troops, faction }: { readonly troops: number; readonly faction: FactionId | null }) {
+  const delta = useTroopDelta(troops, faction);
+  if (!delta) return null;
+  return (
+    <span key={delta.key} className={`b3d-delta ${delta.amount > 0 ? 'is-up' : 'is-down'}`} aria-hidden="true">
+      {formatDelta(delta.amount)}
+    </span>
+  );
+}
+
 /** Profondità HTML: le targhe aperte stanno sopra a tutti i gettoni. */
 const Z_IDLE: [number, number] = [20, 0];
 const Z_NAMED: [number, number] = [40, 21];
@@ -117,6 +133,7 @@ export const TerritoryBadge = memo(function TerritoryBadge({
             </svg>
           )}
         </div>
+        <TroopDeltaChip troops={troops} faction={faction} />
         {barricade && <BarricadeIcon className="b3d-barricade" />}
         {barricadeHint && !barricade && <BarricadeIcon className="b3d-barricade b3d-barricade--hint" />}
       </div>

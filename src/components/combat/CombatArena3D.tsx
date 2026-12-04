@@ -7,7 +7,7 @@
 // fase (onStage) — una manciata di setState per l'intera sequenza.
 // Gli effetti sonori sono agganciati agli stessi istanti dell'immagine.
 
-import { memo, Suspense, useEffect, useMemo, useRef } from 'react';
+import { memo, Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import { audio } from '../../audio/engine';
@@ -20,7 +20,7 @@ import { ImpactBurst } from './ImpactBurst';
 import { useCombatModels } from './useCombatModels';
 import { ArenaEmblem } from './ArenaEmblem';
 import { BOUNCES, seeded } from './dieMath';
-import { PLINTH_X, dieRestPosition, sideSign, type CombatClock, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
+import { PLINTH_X, dieRestPosition, sideSign, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
 
 // ── Eventi sonori sulla linea del tempo ──────────────────────────────────────
 
@@ -228,22 +228,47 @@ function Lights({ attackColor, defendColor }: { readonly attackColor: string; re
 
 // ── Componente pubblico ──────────────────────────────────────────────────────
 
+// Una «ripresa» per vista: orologio da zero e chiave che rimonta la scena.
+const runs = new WeakMap<CombatView, { readonly clockRef: CombatClockRef; readonly sceneKey: number }>();
+let runCounter = 0;
+function startRun(view: CombatView) {
+  let run = runs.get(view);
+  if (!run) { run = { clockRef: { current: { ms: 0 } }, sceneKey: ++runCounter }; runs.set(view, run); }
+  return run;
+}
+
 export interface CombatArena3DProps {
   readonly view: CombatView;
   readonly seed: number;
   readonly skipToken: number;
   readonly onStage: (stage: CombatStage) => void;
+  /** false tra un attacco e l'altro (dialogo nascosto): niente disegno. */
+  readonly active?: boolean;
+  /** Chiamata dopo il primo fotogramma disegnato di ogni nuova vista. */
+  readonly onReady?: () => void;
 }
 
-export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken, onStage }: CombatArena3DProps) {
-  const clockRef = useRef<CombatClock>({ ms: 0 });
+/** Segnala il primo fotogramma della scena: dentro il gruppo con la chiave della vista. */
+function FirstFrame({ onReady }: { readonly onReady?: () => void }) {
+  const sent = useRef(false);
+  useFrame(() => {
+    if (sent.current || !onReady) return;
+    sent.current = true;
+    // useFrame gira prima del render: si avvisa al fotogramma dopo, a scena già disegnata
+    requestAnimationFrame(() => onReady());
+  });
+  return null;
+}
+
+export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken, onStage, active = true, onReady }: CombatArena3DProps) {
+  // Il canvas (e il suo contesto WebGL) sopravvive agli attacchi; per ogni
+  // nuova vista si rifanno solo orologio e contenuto della scena. Un orologio
+  // nuovo, non azzerato in un effect: niente fotogramma con l'esito vecchio.
+  const { clockRef, sceneKey } = useMemo(() => startRun(view), [view]);
   const throws = useMemo(() => planThrows(view, seed), [view, seed]);
   const sounds = useMemo(() => planSounds(view, throws), [view, throws]);
   const atkColor = view.attacker.faction ? FACTION_DEFINITIONS[view.attacker.faction].color : '#8b9099';
   const defColor = view.defender.faction ? FACTION_DEFINITIONS[view.defender.faction].color : '#8b9099';
-
-  // nuovo attacco → orologio da capo
-  useEffect(() => { clockRef.current.ms = 0; }, [view]);
 
   return (
     <Canvas
@@ -252,14 +277,18 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
       dpr={[1, 1.75]}
       camera={{ position: [CAM_FROM.x, CAM_FROM.y, CAM_FROM.z], fov: 38, near: 0.1, far: 60 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
+      frameloop={active ? 'always' : 'never'}
     >
       <color attach="background" args={['#0b0d10']} />
       <fog attach="fog" args={['#0b0d10', 7, 15]} />
       <Lights attackColor={atkColor} defendColor={defColor} />
       <Suspense fallback={null}>
-        <ArenaScene view={view} seed={seed} clockRef={clockRef} />
-        {/* l'orologio parte solo a modelli caricati */}
-        <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} onStage={onStage} />
+        <group key={sceneKey}>
+          <ArenaScene view={view} seed={seed} clockRef={clockRef} />
+          {/* l'orologio parte solo a modelli caricati */}
+          <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} onStage={onStage} />
+          <FirstFrame onReady={onReady} />
+        </group>
       </Suspense>
       <CombatCamera clockRef={clockRef} />
     </Canvas>

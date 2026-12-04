@@ -178,3 +178,22 @@
   .tnode--targetable .tnode__rim, .tnode__badge-pop, .tnode.is-conquered { animation: none; }
   .tnode__lift { transition: none; }
 }
+
+/* Variazione di truppe sopra il gettone (durata = TROOP_DELTA_MS in common/useTroopDelta.ts) */
+.tnode__delta {
+  font: 700 12px/1 var(--font-display); paint-order: stroke; stroke: rgba(8, 10, 14, 0.85); stroke-width: 3px;
+  pointer-events: none; transform-box: fill-box; transform-origin: center;
+  animation: tnode-delta-rise 1600ms ease-out both;
+}
+.tnode__delta.is-up { fill: #6fe0a6; }
+.tnode__delta.is-down { fill: #ff8f7d; }
+@keyframes tnode-delta-rise {
+  0% { opacity: 0; transform: translateY(4px); }
+  12% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tnode__delta { animation: tnode-delta-fade 1600ms linear both; }
+  @keyframes tnode-delta-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+}

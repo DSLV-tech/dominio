@@ -16,7 +16,7 @@ import { useStoryStore } from '../store/storyStore';
 import { TERRITORY_DEFINITIONS, getBoardMeta } from '../data';
 import { CPU_DELAY_FACTOR, useSettingsStore } from '../store/settingsStore';
 import type { GameState, TerritoryId } from '../types';
-import { AI_MAX_ATTACKS_PER_TURN, aiChooseAttack, aiChooseEvent, aiChooseBarricade, aiChooseMovement, planAITurn, summarizeTurn } from '../engine';
+import { AI_MAX_ATTACKS_PER_TURN, aiChooseAttack, aiChooseEvent, aiChooseBarricade, aiChooseMovement, aiChooseOccupation, planAITurn, summarizeTurn } from '../engine';
 import { AI_COMBAT_SPEED, AI_RESULT_HOLD_MS, combatDurationMs } from '../data/combatTimeline';
 import { useAutopilot } from '../online/useControl';
 
@@ -71,8 +71,9 @@ export function useAIPlayer() {
 
     const timers: ReturnType<typeof setTimeout>[] = [];
     let cancelled = false;
-    const factor = CPU_DELAY_FACTOR[useSettingsStore.getState().cpuSpeed];
+    // velocità letta a ogni azione: «Avanti veloce» vale subito, anche a metà turno
     const later = (delay: number, fn: () => void) => {
+      const factor = CPU_DELAY_FACTOR[useSettingsStore.getState().cpuSpeed];
       timers.push(setTimeout(() => { if (!cancelled) fn(); }, delay * factor));
     };
     // il controllo della scena di combattimento non segue la velocità scelta
@@ -152,8 +153,8 @@ export function useAIPlayer() {
         if (!g || g.phase !== 'ATTACK') { done(); return; }
         // scontro lasciato aperto da chi muoveva le CPU prima di noi (online)
         if (g.pendingAttack) { awaitResult(); return; }
-        // umano assente col pilota automatico: occupa col minimo, come la CPU
-        if (g.pendingOccupation) { s.occupy(g.pendingOccupation.min); later(DELAY_ENDPHASE, step); return; }
+        // umano assente col pilota automatico: occupa come farebbe la CPU
+        if (g.pendingOccupation) { s.occupy(aiChooseOccupation(g, me.id, g.pendingOccupation)); later(DELAY_ENDPHASE, step); return; }
         const d = count < AI_MAX_ATTACKS_PER_TURN ? aiChooseAttack(g, me.id) : null;
         if (!d?.shouldAttack || !d.order) {
           later(DELAY_ENDPHASE, () => {

@@ -22,6 +22,8 @@ import {
   resolveEventCard,
   buildBarricade,
   dropBarricade,
+  aiChooseOccupation,
+  setCashBonus,
 } from '../engine';
 import type { EventCardContext } from '../engine';
 import { getSetBonus } from '../data';
@@ -159,7 +161,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const territoryCards = cards as TerritoryCard[];
     const symbols = territoryCards.map(c => c.symbol) as [import('../types').CardSymbol, import('../types').CardSymbol, import('../types').CardSymbol];
 
-    const troops = getSetBonus(symbols, game.setsCashedCount);
+    const troops = getSetBonus(symbols, game.setsCashedCount) + setCashBonus(currentPlayer.id, game);
     const newHand = hand.filter(c => ![id1, id2, id3].includes(c.id));
     const discard = [...game.decks.discard, ...territoryCards];
 
@@ -236,15 +238,25 @@ export const useGameStore = create<GameStore>((set, get) => ({
     // Apply losses immediately. On conquest the surviving attacking dice MOVE
     // into the new territory: they must leave the source (no troop duplication).
     const movedIn = Math.max(1, result.attackDice - lastLosses);
-    const newFrom = {
+    let newFrom = {
       ...fromState,
       troops: result.conquered
         ? Math.max(1, fromState.troops - result.attackerLosses - movedIn)
         : fromState.troops - result.attackerLosses,
     };
-    const newTo   = result.conquered
+    let newTo   = result.conquered
       ? { ...toState, ownerId: currentPlayer.id, troops: movedIn }
       : { ...toState, troops: toState.troops - result.defenderLosses };
+
+    // Truppe in più da portare avanti: l'umano sceglie con occupy(), la CPU qui.
+    const maxOccupy = newFrom.troops + movedIn - 1;
+    if (result.conquered && currentPlayer.isAI && maxOccupy > movedIn) {
+      const after = { ...game, territories: { ...game.territories, [fromId]: newFrom, [toId]: newTo } };
+      const total = aiChooseOccupation(after, currentPlayer.id, { fromId, toId, min: movedIn, max: maxOccupy });
+      const extra = total - movedIn;
+      newFrom = { ...newFrom, troops: newFrom.troops - extra };
+      newTo = { ...newTo, troops: newTo.troops + extra };
+    }
 
     // Check if defender is eliminated (la barricata cade col territorio)
     let updatedPlayers = result.conquered
@@ -295,7 +307,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }
 
     // Conquista di un umano con truppe in più da scegliere: attende occupy()
-    const maxOccupy = newFrom.troops + movedIn - 1;
     const pendingOccupation = result.conquered && !currentPlayer.isAI && maxOccupy > movedIn
       ? { fromId, toId, min: movedIn, max: maxOccupy }
       : null;

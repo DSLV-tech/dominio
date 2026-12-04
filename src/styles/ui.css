@@ -523,3 +523,8 @@
 .btn--barricade:disabled .btn--barricade__icon { opacity: 0.5; }
 /* territorio senza avversari confinanti: si può, ma non serve */
 .btn--barricade.is-sheltered { opacity: 0.6; border-style: dashed; }
+
+/* Avanti veloce nel turno della CPU */
+.ffwd { gap: 4px; white-space: nowrap; }
+.ffwd.is-on { color: var(--sodium); border-color: color-mix(in srgb, var(--sodium) 55%, transparent); background: color-mix(in srgb, var(--sodium) 12%, transparent); }
+.turnbar__controls .ffwd { flex: none; }

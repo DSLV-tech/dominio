@@ -4,7 +4,7 @@
 // non coprono mai i territori. Ha altezza fissa: quando un riquadro compare o
 // sparisce la mappa non si sposta (i tocchi restano dove l'utente mira).
 // Si vede un riquadro alla volta, il primo presente in quest'ordine:
-// bersaglio di una carta evento → attacco → riepilogo del turno CPU →
+// scontro fra CPU in breve → bersaglio di una carta evento → attacco → riepilogo del turno CPU →
 // guida del primo turno → territorio toccato → cosa fare nella fase.
 // (L'ordine è nel JSX; il CSS nasconde tutti tranne il primo figlio.)
 
@@ -18,6 +18,7 @@ import { CoachMark } from './CoachMark';
 import { canStillBarricade, phaseHint } from './phaseMeta';
 import { EventTargetBar } from '../cards/EventTargetBar';
 import { TerritoryInfoCard } from '../story/TerritoryInfoCard';
+import { CombatBriefSlot } from '../combat/CombatBriefSlot';
 
 const PhaseHint = memo(function PhaseHint() {
   const phase   = useGameStore(s => s.game?.phase);
@@ -33,6 +34,7 @@ const PhaseHint = memo(function PhaseHint() {
 export const MapDock = memo(function MapDock() {
   return (
     <section className="dock" aria-label="Informazioni sulla mappa">
+      <CombatBriefSlot />
       <EventTargetBar />
       <AttackPanel compact />
       <TurnRecap />

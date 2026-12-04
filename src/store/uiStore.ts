@@ -65,6 +65,9 @@ interface UIStore {
   // La CPU la legge per proseguire solo a esito mostrato.
   combatStage: CombatStage | null;
   setCombatStage: (stage: CombatStage | null) => void;
+  /** Dove disegnare la scheda compatta degli scontri fra CPU (sulla mappa o nella fascia del telefono). */
+  briefSlot: HTMLElement | null;
+  setBriefSlot: (slot: HTMLElement | null) => void;
 
   // Turno CPU leggibile: camera, scie e riepilogo
   cameraFocus: CameraFocus | null;
@@ -164,6 +167,8 @@ export const useUIStore = create<UIStore>((set, get) => ({
 
   combatStage: null,
   setCombatStage: (stage) => set({ combatStage: stage }),
+  briefSlot: null,
+  setBriefSlot: (briefSlot) => set({ briefSlot }),
 
   cameraFocus: null,
   setCameraFocus: (focus) => set({ cameraFocus: focus }),

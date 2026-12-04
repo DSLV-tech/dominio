@@ -14,7 +14,8 @@ export function diceVerdicts(mine: readonly number[], theirs: readonly number[],
   });
 }
 
-export function buildCombatView(game: GameState, attack: PendingAttack, reducedMotion: boolean): CombatView {
+/** `cpuSpeedFactor`: accelera gli scontri della CPU con la velocità scelta (1 = normale). */
+export function buildCombatView(game: GameState, attack: PendingAttack, reducedMotion: boolean, cpuSpeedFactor = 1): CombatView {
   const attacker = game.players[game.currentPlayerIndex];
   // A conquista avvenuta il territorio è già passato all'attaccante: il
   // difensore originale è annotato nell'attacco stesso.
@@ -24,7 +25,7 @@ export function buildCombatView(game: GameState, attack: PendingAttack, reducedM
   const { attacker: aDice, defender: dDice } = attack.rolls;
   const aVerdicts = diceVerdicts(aDice, dDice, false);
   const dVerdicts = diceVerdicts(dDice, aDice, true);
-  const speed = reducedMotion ? REDUCED_MOTION_SPEED : attacker?.isAI ? AI_COMBAT_SPEED : 1;
+  const speed = reducedMotion ? REDUCED_MOTION_SPEED : attacker?.isAI ? AI_COMBAT_SPEED * cpuSpeedFactor : 1;
 
   return {
     attacker: {

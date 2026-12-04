@@ -30,6 +30,12 @@
   background: rgba(4, 6, 9, 0.8);
   backdrop-filter: blur(3px);
 }
+/* Tra un attacco e l'altro il dialogo resta montato (arena 3D viva) ma sparisce.
+   visibility e non display: il canvas tiene il suo livello, così la scena che
+   l'arena disegna mentre è ancora nascosto è già lì quando il dialogo si vede.
+   Senza animazione da nascosto: alla riapertura l'ingresso riparte. */
+.combat[hidden] { visibility: hidden; pointer-events: none; }
+.combat[hidden] .combat__card { animation: none; }
 
 .combat__card {
   width: min(640px, 100%);
@@ -267,3 +273,33 @@
 .prow__emblem { width: 22px; height: 22px; }
 .dossier__faction { display: inline-flex; align-items: center; gap: 8px; }
 .prow.is-out .prow__emblem { filter: grayscale(1) opacity(0.5); }
+
+/* ── Scontro fra CPU in breve (sulla mappa / nella fascia del telefono) ──── */
+.stage > .brief-slot {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 26;
+  width: min(400px, calc(100% - 24px)); pointer-events: none;
+}
+.brief {
+  display: grid; gap: 4px; padding: 8px 12px 9px;
+  background: var(--surface-2, var(--ink-1)); border: 1px solid var(--line-strong); border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m), var(--bevel, none);
+  animation: brief-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes brief-in { from { opacity: 0; transform: translateY(8px); } }
+.brief__head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.brief__side { display: flex; align-items: center; gap: 6px; min-width: 0; font: 600 13px/1.1 var(--font-display); color: var(--text-strong, var(--paper)); }
+.brief__side > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brief__side--def { justify-content: flex-end; text-align: right; }
+.brief__vs { color: var(--sodium); font-size: 12px; }
+.brief__dice { position: relative; height: 38px; }
+.brief .die2d-stage { padding: 0; gap: 14px; justify-content: center; --die: 30px; }
+.brief .die2d-vs { font-size: 12px; }
+.brief__result {
+  margin: 0; text-align: center; font: 700 12px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0; transition: opacity 160ms;
+}
+.brief__result[data-visible='true'] { opacity: 1; }
+.brief__result.is-win { color: var(--ok); }
+.brief__result.is-hold { color: var(--sodium); }
+.brief__losses { color: var(--muted); font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+@media (prefers-reduced-motion: reduce) { .brief { animation: none; } }

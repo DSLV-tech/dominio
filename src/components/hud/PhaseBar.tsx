@@ -5,6 +5,7 @@
 
 import { memo } from 'react';
 import { useGameStore } from '../../store/gameStore';
+import { useSettingsStore } from '../../store/settingsStore';
 import { useUIStore } from '../../store/uiStore';
 import { BALANCE, FACTION_DEFINITIONS, FACTION_LORE, TERRITORY_DEFINITIONS } from '../../data';
 import { barricadeBlocker } from '../../engine';
@@ -94,6 +95,24 @@ const BarricadeButton = memo(function BarricadeButton() {
   );
 });
 
+/** Avanti veloce nel turno della CPU: alterna veloce / normale (stessa impostazione del menu). */
+const FastForward = memo(function FastForward() {
+  const speed = useSettingsStore(s => s.cpuSpeed);
+  const setSpeed = useSettingsStore(s => s.setCpuSpeed);
+  const fast = speed === 'fast';
+  return (
+    <button
+      type="button"
+      className={`btn btn--ghost btn--sm ffwd${fast ? ' is-on' : ''}`}
+      onClick={() => setSpeed(fast ? 'normal' : 'fast')}
+      aria-pressed={fast}
+      title={fast ? 'Torna alla velocità normale' : 'Turno della CPU più veloce'}
+    >
+      <span aria-hidden="true">⏩</span> Veloce
+    </button>
+  );
+});
+
 // ─── PhaseBar ─────────────────────────────────────────────────────────────────
 
 export const PhaseBar = memo(function PhaseBar() {
@@ -134,10 +153,13 @@ export const PhaseBar = memo(function PhaseBar() {
 
       <div className="turnbar__controls">
         {!human ? (
-          <span className="cpu-thinking" role="status">
-            {waitingLabel(current)}
-            <span className="cpu-thinking__dots" aria-hidden="true"><i /><i /><i /></span>
-          </span>
+          <>
+            <span className="cpu-thinking" role="status">
+              {waitingLabel(current)}
+              <span className="cpu-thinking__dots" aria-hidden="true"><i /><i /><i /></span>
+            </span>
+            {current.isAI && <FastForward />}
+          </>
         ) : (
           <>
             {phase === 'REINFORCEMENT' && (

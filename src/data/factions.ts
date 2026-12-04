@@ -13,7 +13,7 @@ export const FACTION_DEFINITIONS: Record<FactionId, FactionDefinition> = {
     startingZone: 'CS',
     abilityName: 'Lobbying',
     abilityDescription:
-      'Quando attacchi un territorio adiacente al Centro Storico, tiri 1 dado extra (max 4 dadi). Finché tieni almeno 2 territori del Centro Storico, +1 rinforzo.',
+      'Quando attacchi un territorio adiacente al Centro Storico, tiri 1 dado extra (max 4 dadi). Finché tieni almeno un territorio del Centro Storico, +1 rinforzo.',
   },
   MANO_NERA: {
     id: 'MANO_NERA',
@@ -25,7 +25,7 @@ export const FACTION_DEFINITIONS: Record<FactionId, FactionDefinition> = {
     startingZone: 'PV',
     abilityName: 'Racket',
     abilityDescription:
-      '+1 truppa di rinforzo se controlli tutto il Porto Vecchio, in aggiunta al bonus del quartiere.',
+      'Il pizzo: ogni volta che incassi un set di carte, +1 truppa se controlli tutto il Porto Vecchio.',
   },
   STRADA: {
     id: 'STRADA',
@@ -49,7 +49,7 @@ export const FACTION_DEFINITIONS: Record<FactionId, FactionDefinition> = {
     startingZone: 'CR',
     abilityName: 'Barricata',
     abilityDescription:
-      'Una volta per turno, nello spostamento: converti 1 truppa in una Barricata (+1 ai dadi di difesa su quel territorio, una per quartiere, cade se lo perdi). Ogni barricata in piedi porta +1 rinforzo. Finché tieni almeno 2 territori delle Colline, +1 rinforzo.',
+      'Una volta per turno, nello spostamento: converti 1 truppa in una Barricata (+1 ai dadi di difesa su quel territorio, una per quartiere, cade se lo perdi). Ogni barricata in piedi porta +1 rinforzo. Finché tieni almeno un territorio delle Colline, +1 rinforzo.',
   },
 };
 

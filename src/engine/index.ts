@@ -1,14 +1,14 @@
 export { rollDie, rollDice, maxAttackDice, maxDefendDice, resolveCombatRoll, resolveAttack, validateAttack, resolveAttackOrder, clampAttackDice, orderFromPrefs, hasTruce, isEffect, MAX_BLITZ_ROUNDS, defenseBonus } from './combat';
 export { attackOdds, rollOutcomes } from './odds';
 export type { AttackOdds, OddsContext } from './odds';
-export { calculateReinforcements, baseReinforcements, zoneBonus, factionBonus, controlledZones } from './reinforcements';
+export { calculateReinforcements, baseReinforcements, zoneBonus, factionBonus, controlledZones, setCashBonus } from './reinforcements';
 export { checkVictory, checkElimination, checkPoliticalControl, checkTotalDomination, updatePiazzaHold, getEliminatedPlayerIds } from './victory';
 export { createInitialGameState } from './setup';
 export { reachableFriendly } from './movement';
 export { barricadeBlocker, barricadeSpots, buildBarricade, dropBarricade, barricadeCost } from './barricade';
 export { summarizeTurn } from './recap';
 export { resolveEventCard, canPlayEventCard, getEventTargets } from './events';
-export { planAITurn, aiChooseAttack, aiChooseEvent, aiChooseMovement, aiChooseReinforcement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from './ai';
+export { planAITurn, aiChooseAttack, aiChooseEvent, aiChooseMovement, aiChooseOccupation, aiChooseReinforcement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from './ai';
 export type { CombatRoll, AttackValidationResult, Rng, AttackOrderContext } from './combat';
 export type { VictoryResult } from './victory';
 export type { EventCardContext, EventCardResult } from './events';

@@ -46,10 +46,16 @@ export function BoardScene() {
   const zoneOwners = useMemo(() => new Map(zones), [zones]);
 
   const traces = useUIStore(s => s.traces);
-  const traceGroups = useMemo(() => ({
-    attack: traces.filter(t => t.kind === 'attack' && t.from).map(t => [t.from!, t.to] as const),
-    move: traces.filter(t => t.kind === 'move' && t.from).map(t => [t.from!, t.to] as const),
-  }), [traces]);
+  // una scia per coppia: la CPU può attaccare due volte lo stesso territorio
+  // di fila, e due archi uguali avrebbero la stessa chiave in ConnectionArcs
+  const traceGroups = useMemo(() => {
+    const pairs = (kind: 'attack' | 'move') => {
+      const seen = new Map<string, readonly [TerritoryId, TerritoryId]>();
+      for (const t of traces) if (t.kind === kind && t.from) seen.set(`${t.from}-${t.to}`, [t.from, t.to] as const);
+      return [...seen.values()];
+    };
+    return { attack: pairs('attack'), move: pairs('move') };
+  }, [traces]);
 
   const pending = game?.pendingAttack ?? null;
   const combatPair = useMemo<TerritoryPair[]>(

@@ -73,6 +73,8 @@ export const AudioControls = memo(function AudioControls() {
   const followCpu = useSettingsStore(s => s.followCpu);
   const setCpuSpeed = useSettingsStore(s => s.setCpuSpeed);
   const setFollowCpu = useSettingsStore(s => s.setFollowCpu);
+  const cpuArena = useSettingsStore(s => s.cpuArena);
+  const setCpuArena = useSettingsStore(s => s.setCpuArena);
   const quality = useSettingsStore(s => s.quality);
   const setQuality = useSettingsStore(s => s.setQuality);
   const [open, setOpen] = useState(false);
@@ -131,6 +133,10 @@ export const AudioControls = memo(function AudioControls() {
             <label className="settings-sec__check">
               <input type="checkbox" checked={followCpu} onChange={e => setFollowCpu(e.target.checked)} />
               La camera segue la CPU
+            </label>
+            <label className="settings-sec__check">
+              <input type="checkbox" checked={cpuArena} onChange={e => setCpuArena(e.target.checked)} />
+              Scontri fra CPU nell'arena 3D
             </label>
           </div>
         </div>

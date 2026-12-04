@@ -35,13 +35,14 @@ export type SetEvaluation =
   | { readonly kind: 'valid'; readonly troops: number; readonly label: string };
 
 /** Valuta la selezione: tris (3 uguali) o scala (1 per tipo). */
-export function evaluateSet(cards: ReadonlyArray<TerritoryCard>, setsCashed: number): SetEvaluation {
+/** `extra`: truppe in più della fazione (Racket della Mano Nera, `setCashBonus`). */
+export function evaluateSet(cards: ReadonlyArray<TerritoryCard>, setsCashed: number, extra = 0): SetEvaluation {
   if (cards.length < 3) return { kind: 'incomplete', missing: 3 - cards.length };
   const symbols = cards.slice(0, 3).map(c => c.symbol) as [CardSymbol, CardSymbol, CardSymbol];
   const distinct = new Set(symbols).size;
   if (distinct === 2) return { kind: 'invalid' };
   // getSetBonus ordina l'array in place: gli passiamo una copia
-  const troops = getSetBonus([...symbols], setsCashed);
+  const troops = getSetBonus([...symbols], setsCashed) + extra;
   const label = distinct === 1 ? `Tris di ${SYMBOL_META[symbols[0]].label}` : 'Scala completa';
   return { kind: 'valid', troops, label };
 }

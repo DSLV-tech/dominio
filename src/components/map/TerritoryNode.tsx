@@ -13,6 +13,7 @@ import { memo, useCallback, useState, type KeyboardEvent } from 'react';
 import type { FactionId, TerritoryDefinition, TerritoryState, Player, TerritoryVariant } from '../../types';
 import { FACTION_DEFINITIONS } from '../../data';
 import { FactionGlyph } from '../common/FactionGlyph';
+import { formatDelta, useTroopDelta } from '../common/useTroopDelta';
 import { cssVars } from '../common/cssVars';
 import { BarricadeGlyph } from '../common/BarricadeIcon';
 import { NODE_H, NODE_W } from './layout2d';
@@ -77,6 +78,7 @@ export const TerritoryNode = memo(function TerritoryNode({
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(id); }
   }, [id, onClick]);
   const [line1, line2] = splitName(name);
+  const delta = useTroopDelta(state.troops, owner?.id ?? null);
   const barricade = !!owner?.barricades[id];
 
   const classes = ['tnode', `tnode--${variant}`];
@@ -157,6 +159,12 @@ export const TerritoryNode = memo(function TerritoryNode({
               <text textAnchor="middle" dominantBaseline="central">{state.troops}</text>
             </g>
           </g>
+        )}
+        {delta && (
+          <text key={delta.key} className={`tnode__delta ${delta.amount > 0 ? 'is-up' : 'is-down'}`}
+            x={NODE_W - 3} y={-16} textAnchor="middle" aria-hidden="true">
+            {formatDelta(delta.amount)}
+          </text>
         )}
       </g>
     </g>

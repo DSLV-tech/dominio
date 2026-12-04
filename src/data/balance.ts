@@ -5,15 +5,15 @@
 // motore e senza variabili d'ambiente (il motore gira anche nel browser).
 // I bonus dei quartieri stanno con i quartieri (territories.ts → troopBonus).
 //
-// Valori attuali tarati con `npm run simulate` (4 CPU, 30.000 partite: ogni
-// fazione fra il 24% e il 26,5% di vittorie).
+// Valori attuali tarati con `npm run simulate` (4 CPU, 12.000 partite dopo la
+// nuova occupazione della CPU: ogni fazione fra il 24% e il 26,5% di vittorie).
 
 export interface Balance {
   /** Rinforzi minimi per turno. */
   minReinforcements: number;
   /** Un rinforzo ogni N territori. */
   territoriesPerReinforcement: number;
-  /** Mano Nera, Racket: rinforzi in più tenendo tutto il Porto Vecchio. */
+  /** Mano Nera, Racket: truppe in più a ogni scambio di carte, tenendo tutto il Porto Vecchio. */
   racket: number;
   /** Bianchi e Ordine, Roccaforte: rinforzi in più finché tengono il quartiere d'origine… */
   stronghold: number;
@@ -36,7 +36,7 @@ export const BALANCE: Balance = {
   territoriesPerReinforcement: 3,
   racket: 1,
   stronghold: 1,
-  strongholdMinTerritories: 2,
+  strongholdMinTerritories: 1,
   barricadeReinforcement: 1,
   barricadeCost: 1,
   barricadeDefense: 1,

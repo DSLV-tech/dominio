@@ -23,6 +23,7 @@ import { EventTargetBar } from './components/cards/EventTargetBar';
 import { TurnRecap } from './components/hud/TurnRecap';
 import { CoachMark } from './components/hud/CoachMark';
 import { MapDock } from './components/hud/MapDock';
+import { CombatBriefSlot } from './components/combat/CombatBriefSlot';
 import { VictoryModal } from './components/modals/VictoryModal';
 import { PrologueScreen } from './components/story/PrologueScreen';
 import { TitleScreen } from './components/story/TitleScreen';
@@ -130,6 +131,7 @@ function GameScreen() {
           {/* sui telefoni questi riquadri stanno nella fascia sotto la mappa (MapDock) */}
           {!narrow && (
             <>
+              <CombatBriefSlot />
               <TerritoryInfoCard />
               <AttackPanel />
               <EventTargetBar />

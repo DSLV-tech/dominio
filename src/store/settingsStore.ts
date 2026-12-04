@@ -1,6 +1,6 @@
 // ─── Settings Store (Zustand) ─────────────────────────────────────────────────
 // Preferenze di gioco dell'utente persistite in localStorage ('dominio.settings'):
-// velocità dei turni CPU e camera che li segue. Come audioStore: nessun
+// velocità dei turni CPU, camera che li segue, scontri fra CPU in arena o compatti. Come audioStore: nessun
 // legame con lo stato della partita.
 
 import { create } from 'zustand';
@@ -12,11 +12,13 @@ export interface Settings {
   readonly cpuSpeed: CpuSpeed;
   /** La camera segue le azioni della CPU. */
   readonly followCpu: boolean;
+  /** Scontri fra CPU nell'arena 3D; altrimenti scheda compatta sulla mappa. */
+  readonly cpuArena: boolean;
   /** Qualità grafica 3D; 'auto' scende da sola se gli FPS calano. */
   readonly quality: GraphicsQuality;
 }
 
-const DEFAULTS: Settings = { cpuSpeed: 'normal', followCpu: true, quality: 'auto' };
+const DEFAULTS: Settings = { cpuSpeed: 'normal', followCpu: true, cpuArena: false, quality: 'auto' };
 const QUALITIES: readonly GraphicsQuality[] = ['auto', 'high', 'low'];
 const SPEEDS: readonly CpuSpeed[] = ['cinematic', 'normal', 'fast'];
 
@@ -28,6 +30,7 @@ function read(): Settings {
     return {
       cpuSpeed: SPEEDS.find(s => s === v.cpuSpeed) ?? DEFAULTS.cpuSpeed,
       followCpu: typeof v.followCpu === 'boolean' ? v.followCpu : DEFAULTS.followCpu,
+      cpuArena: typeof v.cpuArena === 'boolean' ? v.cpuArena : DEFAULTS.cpuArena,
       quality: QUALITIES.find(q => q === v.quality) ?? DEFAULTS.quality,
     };
   } catch {
@@ -38,6 +41,7 @@ function read(): Settings {
 interface SettingsStore extends Settings {
   setCpuSpeed: (speed: CpuSpeed) => void;
   setFollowCpu: (follow: boolean) => void;
+  setCpuArena: (arena: boolean) => void;
   setQuality: (quality: GraphicsQuality) => void;
   /** Non persistito: il monitor delle prestazioni ha rilevato FPS bassi in questa sessione. */
   degraded: boolean;
@@ -48,13 +52,14 @@ export const useSettingsStore = create<SettingsStore>()(set => ({
   ...read(),
   setCpuSpeed: cpuSpeed => set({ cpuSpeed }),
   setFollowCpu: followCpu => set({ followCpu }),
+  setCpuArena: cpuArena => set({ cpuArena }),
   setQuality: quality => set({ quality }),
   degraded: false,
   setDegraded: degraded => set({ degraded }),
 }));
 
 useSettingsStore.subscribe(s => {
-  const next: Settings = { cpuSpeed: s.cpuSpeed, followCpu: s.followCpu, quality: s.quality };
+  const next: Settings = { cpuSpeed: s.cpuSpeed, followCpu: s.followCpu, cpuArena: s.cpuArena, quality: s.quality };
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* storage non disponibile */ }
 });
 

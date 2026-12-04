@@ -68,13 +68,8 @@ export function factionBonus(
   // Valori in data/balance.ts. Il Porto è un angolo con tre ingressi e la
   // Mano Nera vince il 28% anche senza abilità; Centro e Colline sono esposti.
 
-  if (player.factionId === 'MANO_NERA') {
-    // Racket: +1 solo con tutto il Porto Vecchio, oltre al bonus di zona
-    if (homeHeld === home.territories.length) bonus += BALANCE.racket;
-  }
-
   if (player.factionId === 'BIANCHI' || player.factionId === 'ORDINE') {
-    // Roccaforte: +1 finché tengono almeno 2 territori del quartiere d'origine
+    // Roccaforte: +1 finché tengono un territorio del quartiere d'origine (BALANCE)
     if (homeHeld >= BALANCE.strongholdMinTerritories) bonus += BALANCE.stronghold;
   }
 
@@ -84,6 +79,20 @@ export function factionBonus(
   }
 
   return bonus;
+}
+
+/**
+ * Mano Nera, Racket: il pizzo sugli scambi. A ogni set di carte incassato
+ * prende truppe in più, se tiene tutto il Porto Vecchio.
+ * Pesa poco nelle prime notti (niente carte) e cresce a metà partita: il
+ * vantaggio della Mano Nera è già la posizione d'angolo del Porto.
+ */
+export function setCashBonus(playerId: PlayerId, state: GameState): number {
+  const player = state.players.find(p => p.id === playerId);
+  if (player?.factionId !== 'MANO_NERA') return 0;
+  const home = ZONE_DEFINITIONS[FACTION_DEFINITIONS[player.factionId].startingZone];
+  const holdsPort = home.territories.every(tid => state.territories[tid as TerritoryId].ownerId === playerId);
+  return holdsPort ? BALANCE.racket : 0;
 }
 
 // ─── Sciopero penalty ─────────────────────────────────────────────────────────

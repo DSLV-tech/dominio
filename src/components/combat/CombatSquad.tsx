@@ -78,8 +78,12 @@ const Figure = memo(function Figure(p: FigureProps) {
         tilt = (Math.PI / 2) * easeOutCubic(clamp01(f * 1.25));
         opacity = 1 - clamp01((ms - COMBAT_MS.impact - COMBAT_MS.fallDuration * 0.7) / 450);
       } else {
+        // contraccolpo, poi ritorno al piedistallo: nessuno resta sulla vaschetta dei dadi
         const back = easeOutCubic(clamp01(f * 1.4)) * 0.35;
-        x = tx + s * back; z = tz; y = ty;
+        const ret = easeInOutQuad(clamp01((ms - COMBAT_MS.impact - 350) / 550));
+        const bx = tx + s * back;
+        x = bx + (hx - bx) * ret; z = tz + (hz - tz) * ret;
+        y = ty + (hy - ty) * ret + Math.sin(Math.PI * ret) * 0.22;
         if (p.celebrates && ms >= COMBAT_MS.result - 200) {
           y += Math.abs(Math.sin((ms - COMBAT_MS.result + 200) / 170)) * 0.16 * Math.max(0, 1 - (ms - COMBAT_MS.result) / 1600);
         }

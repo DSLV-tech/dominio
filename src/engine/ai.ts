@@ -349,6 +349,32 @@ export interface AIMovementDecision {
   count?: number;
 }
 
+// ─── Occupazione dopo una conquista ──────────────────────────────────────────
+// `state` è già quello dopo la conquista: in `toId` ci sono le `min` truppe
+// entrate, in `fromId` quelle rimaste. Le truppe si dividono in proporzione
+// alla minaccia nemica che ciascuno dei due territori ha ai confini; se la
+// fonte non confina più con nemici, avanza tutto (resta solo 1 truppa).
+
+function enemyPressure(state: GameState, playerId: PlayerId, tid: TerritoryId): number {
+  return TERRITORY_DEFINITIONS[tid].connections
+    .map(nid => state.territories[nid])
+    .filter(t => t.ownerId !== null && t.ownerId !== playerId)
+    .reduce((sum, t) => sum + t.troops, 0);
+}
+
+export function aiChooseOccupation(
+  state: GameState,
+  playerId: PlayerId,
+  occ: { fromId: TerritoryId; toId: TerritoryId; min: number; max: number },
+): number {
+  const behind = enemyPressure(state, playerId, occ.fromId);
+  if (behind === 0) return occ.max;
+  const ahead = enemyPressure(state, playerId, occ.toId);
+  // Truppe totali sui due territori, meno la truppa che deve restare alla fonte.
+  const share = Math.round(occ.max * (ahead + 1) / (ahead + behind + 2));
+  return Math.max(occ.min, Math.min(occ.max, share));
+}
+
 export function aiChooseMovement(
   state: GameState,
   playerId: PlayerId,
