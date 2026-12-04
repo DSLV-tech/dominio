@@ -12,12 +12,12 @@ quanto lavoro chiede (S = poche ore, M = una giornata, L = più giorni).
 | 4 | ~~Parametri di bilanciamento in un modulo~~ — fatto | alto | S |
 | 5 | ~~Lint a zero e controlli automatici a ogni push~~ — fatto | medio | S |
 | 6 | ~~Zoom della carta: inquadrare selezione e bersagli~~ — fatto | medio | S |
-| 7 | Immagini più leggere e più nitide — AVIF fatto, titolo 2K da rigenerare | medio | S |
+| 7 | ~~Immagini più leggere e più nitide~~ — fatto | medio | S |
 | 8 | ~~Versione del service worker generata dalla build~~ — fatto | medio | S |
 | 9 | ~~Ripieghi silenziosi visibili in sviluppo~~ — fatto | medio | S |
-| 10 | Test automatici del layout sui telefoni | medio | M |
-| 11 | Online: la partita non si ferma se esce chi ha creato la stanza | medio | L |
-| 12 | Rifiniture (barricata, 320 px, targhe 3D, titolo) | basso | S |
+| 10 | ~~Test automatici del layout sui telefoni~~ — fatto | medio | M |
+| 11 | ~~Online: la partita non si ferma se esce chi ha creato la stanza~~ — fatto | medio | L |
+| 12 | ~~Rifiniture (barricata, 320 px, targhe 3D, titolo)~~ — fatto | basso | S |
 
 ---
 
@@ -106,7 +106,7 @@ telefono vero: finora il pizzico è stato verificato con eventi pointer simulati
 
 ## 7. Immagini più leggere e più nitide — medio, S
 
-> **Fatto in parte**: stemmi AVIF ~7 KB (prima 93 KB) e titolo AVIF 51 KB (prima 194 KB), con riserve PNG/JPEG. **Resta**: rigenerare lo sfondo del titolo a 2K.
+> **Fatto in parte**: stemmi AVIF ~7 KB (prima 93 KB) e titolo AVIF 51 KB (prima 194 KB), con riserve PNG/JPEG; sfondo del titolo precaricato in `index.html` (solo AVIF, chi non lo legge salta). **Titolo 2K fatto**: nuova versione Gemini a 2752×1536 (`titolo-2k.avif` 99 KB / `.jpg` 510 KB) sugli schermi ≥1440 px o ad alta densità, 1376 px (AVIF 57 KB) altrove; precaricamento con la stessa condizione. Velo e ombre del testo rinforzati: l'incendio nuovo è più luminoso.
 
 **Perché.**
 - I 4 stemmi PNG pesano circa 93 KB ciascuno (372 KB in tutto) e compaiono in
@@ -143,6 +143,8 @@ produzione resta silenzioso.
 
 ## 10. Test automatici del layout sui telefoni — medio, M
 
+> **Fatto**: `npm run test:layout` (Playwright, `e2e/layout.spec.ts`) su 320×568, 375×667, 375×812, 667×375, 812×375, 768×1024: titolo, lobby, rinforzi, attacco, scontro, occupazione, cassetto a metà e pieno, spostamento. Segnala comandi fuori schermo, testi tagliati (misurati sui rettangoli del testo, non su `scrollWidth`), pagina che scorre, ripieghi e errori JavaScript. Gira senza WebGL (carta e dadi 2D). Anche in CI dopo la build.
+
 **Perché.** I problemi di layout trovati finora (testi tagliati, intestazione dello
 scontro fuori schermo, scheda sopra il cassetto) sono emersi solo misurando a mano.
 Ricompaiono facilmente a ogni modifica del CSS.
@@ -155,6 +157,8 @@ riquadri sovrapposti) diventa l'asserzione: deve restituire una lista vuota.
 
 ## 11. Online: la partita non si ferma se esce chi ha creato la stanza — medio, L
 
+> **Fatto**: battito di presenza ogni 15 s (`seen` nella stanza, ora del server); chi muove le CPU è scritto nella stanza (`cpuDriver`) e passa al primo membro presente se tace da 75 s, senza tornare indietro da solo (niente rimbalzi con le schede in background). Anche il turno di un umano assente da 2 minuti lo gioca la CPU finché non torna («fuori linea» nel pannello). Scontri e occupazioni lasciati a metà vengono chiusi da chi subentra. Prove: `npm run test:online` (due schede, chi ha creato la stanza esce a metà del suo turno, la partita arriva al secondo giro) e `npm run rules` (16 operazioni sull'emulatore Firestore). **Da fare**: pubblicare le nuove regole con `npm run deploy`.
+
 **Perché.** I turni delle CPU li esegue il dispositivo di chi ha creato la stanza.
 Se quella persona chiude l'app, la partita si ferma al primo turno di una CPU.
 
@@ -163,6 +167,8 @@ Se quella persona chiude l'app, la partita si ferma al primo turno di una CPU.
 regola «scrive chi ha il turno» di `onlineStore.ts`.
 
 ## 12. Rifiniture — basso, S
+
+> **Fatto**: barricata consigliata (transenna tratteggiata sui due posti migliori, 2D e 3D, stesso punteggio della CPU in `engine/barricade.ts → barricadeSpots`); carta 2D che sui pannelli dove una targa sarebbe sotto i 40 px si apre a ×1,4 sul Centro Storico; atmosfera musicale `prelude` (solo accordi e basso) per titolo, prologo e lobby. Targhe dei quartieri in 3D piazzate da sole (`board3d/zoneLabels.ts`) al posto della tabella `PORTRAIT_EDGE`: proiezione con la camera d'inquadratura, tutte le combinazioni di bordo e spostamento, prima dentro il riquadro poi meno sovrapposizioni. Sovrapposizioni con gettoni e targhe (modello, verificato al pixel contro il DOM): 298×248 da 9 (+1 fuori) a 5; 343×470 da 3 a 1; 368×500 da 2 a 0; desktop invariato (0).
 
 - **Barricata**: oggi il pulsante avvisa se il territorio non confina con
   avversari. Si potrebbero anche evidenziare, nella fase di spostamento
@@ -175,3 +181,7 @@ regola «scrive chi ha il turno» di `onlineStore.ts`.
   automatico che eviti le sovrapposizioni.
 - **Titolo**: musica d'atmosfera dopo il primo tocco, e il pulsante «Continua» del
   punto 1.
+
+## Fuori elenco: illustrazioni del racconto e ritratti — fatto
+
+Sette scene Gemini (tre pagine del prologo, quattro atti) e i ritratti dei quattro capi fazione nel dossier della lobby, nello stile dello sfondo del titolo (`story/StoryArt`, `public/ui/racconto/`, `public/ui/personaggi/`). Scene 45–85 KB in AVIF, ritratti 6–14 KB. Il test del layout misura anche l'interludio su 6 schermi.
