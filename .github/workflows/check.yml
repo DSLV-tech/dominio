@@ -1,5 +1,7 @@
 # Controlli a ogni push e pull request: tipi, lint, motore di combattimento
-# (con le probabilità), partite CPU che arrivano alla fine, narrativa, build.
+# (con le probabilità), partite CPU che arrivano alla fine, narrativa, build,
+# layout sui telefoni (Playwright, 6 dimensioni di schermo), partita online che
+# continua quando esce chi ha creato la stanza (trasporto locale, due schede).
 name: check
 
 on:
@@ -19,3 +21,6 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npx vite build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:layout
+      - run: npm run test:online

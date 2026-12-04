@@ -29,3 +29,7 @@ dist-ssr
 # Graphify: cache locale (il grafo in graphify-out/ invece va su git)
 graphify-out/cache/
 graphify-out/.graphify_*
+
+# Playwright
+test-results/
+playwright-report/
