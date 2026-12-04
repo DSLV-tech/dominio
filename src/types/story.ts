@@ -13,6 +13,8 @@ export interface StoryPage {
   readonly kicker: string;
   readonly title: string;
   readonly paragraphs: readonly string[];
+  /** Illustrazione in public/ui/racconto/ (nome senza estensione). */
+  readonly image?: string;
 }
 
 /** Capitolo che si apre all'inizio di un certo turno. */
@@ -24,6 +26,8 @@ export interface StoryAct {
   readonly paragraphs: readonly string[];
   /** Indizio sul mistero dell'incendio, mostrato in evidenza. */
   readonly clue: string;
+  /** Illustrazione in public/ui/racconto/ (nome senza estensione). */
+  readonly image?: string;
 }
 
 /** Forme grammaticali per comporre frasi corrette ("ai Figli", "dell'Ordine"). */
@@ -42,6 +46,8 @@ export interface FactionLore {
   readonly pronoun: 'lui' | 'lei';
   readonly grammar: FactionGrammar;
   readonly leaderRole: string;
+  /** Ritratto del capo in public/ui/personaggi/ (nome senza estensione). */
+  readonly portrait: string;
   readonly motto: string;
   /** Perché la fazione vuole la città (1–2 frasi). */
   readonly motive: string;

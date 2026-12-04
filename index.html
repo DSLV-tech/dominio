@@ -13,6 +13,10 @@
     <meta name="theme-color" content="#0b0d10" />
     <meta name="description" content="Dominio — La Notte Lunga di Castelmora. Strategia territoriale urbana per 2–4 giocatori." />
     <title>Dominio · La Notte Lunga di Castelmora</title>
+    <!-- sfondo del titolo, prima schermata a ogni apertura: si scarica insieme al codice
+         (chi non legge l'AVIF salta il precaricamento e usa il JPEG di riserva) -->
+    <link rel="preload" as="image" href="/ui/titolo.avif" type="image/avif" fetchpriority="high" media="(max-width: 1439px) and (max-resolution: 1.99dppx)" />
+    <link rel="preload" as="image" href="/ui/titolo-2k.avif" type="image/avif" fetchpriority="high" media="(min-width: 1440px), (min-resolution: 2dppx)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />

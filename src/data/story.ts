@@ -20,6 +20,7 @@ export const PROLOGUE: readonly StoryPage[] = [
   {
     kicker: 'Castelmora · 3 novembre · ore 23:40',
     title: 'Il palazzo brucia',
+    image: 'prologo-1',
     paragraphs: [
       'Le fiamme si vedono dal porto. Palazzo del Potere, sede del Comune da duecento anni, arde come una torcia sopra Piazza Grande.',
       'All\'alba i pompieri trovano il corpo del sindaco Augusto Venier nell\'archivio del terzo piano. La porta era chiusa a chiave. Dall\'interno.',
@@ -28,6 +29,7 @@ export const PROLOGUE: readonly StoryPage[] = [
   {
     kicker: 'Prefettura · comunicato n. 114',
     title: 'Trenta notti',
+    image: 'prologo-2',
     paragraphs: [
       'Il Consiglio comunale è sciolto. Tra trenta notti arriverà da Roma un commissario straordinario.',
       'Tutti in città sanno cosa significa: il commissario non governerà contro chi tiene le strade. Tratterà con lui.',
@@ -37,6 +39,7 @@ export const PROLOGUE: readonly StoryPage[] = [
   {
     kicker: `Appunti di ${CHRONICLER}, cronista`,
     title: 'Quattro mani sulla città',
+    image: 'prologo-3',
     paragraphs: [
       'Gli avvocati del Centro, la famiglia del Porto, i ragazzi dei palazzoni, le ronde delle Colline. Ognuno aveva un motivo per volere Venier fuori dai giochi.',
       'Io scriverò quello che vedo. Ma lo so già: alla fine, la verità sull\'incendio sarà quella di chi resta in piedi.',
@@ -51,6 +54,7 @@ export const STORY_ACTS: readonly StoryAct[] = [
     number: 1,
     round: 1,
     title: 'La notte dell\'incendio',
+    image: 'atto-1',
     paragraphs: [
       'La città non dorme. Le serrande restano abbassate, i tram girano vuoti, e in ogni quartiere qualcuno conta i suoi uomini.',
       'Le prime mosse decidono chi parte in vantaggio. Nessuno vuole essere il primo a sparare, tutti vogliono essere i primi ad arrivare.',
@@ -61,6 +65,7 @@ export const STORY_ACTS: readonly StoryAct[] = [
     number: 2,
     round: 3,
     title: 'Le strade parlano',
+    image: 'atto-2',
     paragraphs: [
       'I vigili del fuoco consegnano il rapporto: l\'incendio è partito da tre punti diversi. Non è stato un incidente.',
       'Dall\'archivio manca una sola cartella. Sulla costola c\'era scritto «PRG 2027», il nuovo Piano Regolatore.',
@@ -71,6 +76,7 @@ export const STORY_ACTS: readonly StoryAct[] = [
     number: 3,
     round: 5,
     title: 'Il piano Aurora',
+    image: 'atto-3',
     paragraphs: [
       'Una copia del piano arriva in redazione, senza mittente. Venier stava per vendere mezza città ad Aurora Sviluppo: il Porto Vecchio raso al suolo per un porto turistico, i palazzi popolari della Suburbia abbattuti, le Colline aperte al cemento.',
       'Adesso ogni fazione ha un movente. E ognuna giura di non averlo mai visto.',
@@ -81,6 +87,7 @@ export const STORY_ACTS: readonly StoryAct[] = [
     number: 4,
     round: 7,
     title: 'Prima dell\'alba',
+    image: 'atto-4',
     paragraphs: [
       'Il commissario ha anticipato l\'arrivo. Le ultime notti decidono tutto: chi tiene Piazza Grande parlerà a nome di Castelmora.',
       'In redazione arriva una telefonata anonima: «Venier ha aperto lui la porta dell\'archivio. Conosceva chi è entrato».',
@@ -101,6 +108,7 @@ export const FACTION_LORE: Readonly<Record<FactionId, FactionLore>> = {
     pronoun: 'lui',
     grammar: { plural: true, to: 'ai Colletti Bianchi', of: 'dei Colletti Bianchi' },
     leaderRole: 'Avvocato, ex vicesindaco',
+    portrait: 'bianchi',
     motto: 'Ogni firma è un\'arma.',
     motive: 'Era il numero due di Venier. Si considera il suo erede naturale e intende arrivare dal commissario con la città già in tasca.',
     secret: 'Le iniziali sulla bozza del piano Aurora sono le sue.',
@@ -110,6 +118,7 @@ export const FACTION_LORE: Readonly<Record<FactionId, FactionLore>> = {
     pronoun: 'lei',
     grammar: { plural: false, to: 'alla Mano Nera', of: 'della Mano Nera' },
     leaderRole: 'Armatrice, «Donna Rosaria»',
+    portrait: 'mano-nera',
     motto: 'Il porto non dimentica.',
     motive: 'Il piano Aurora avrebbe cancellato le banchine, e con loro trent\'anni di affari della famiglia. Il porto è suo, e lo resterà.',
     secret: 'La notte dell\'incendio una sua barca ha lasciato il molo senza luci.',
@@ -119,6 +128,7 @@ export const FACTION_LORE: Readonly<Record<FactionId, FactionLore>> = {
     pronoun: 'lui',
     grammar: { plural: true, to: 'ai Figli della Strada', of: 'dei Figli della Strada' },
     leaderRole: 'Ex operaio, capo dei palazzoni',
+    portrait: 'strada',
     motto: 'Il cemento è casa nostra.',
     motive: 'Gli sgomberi erano già programmati. Per chi vive nella Suburbia non è una guerra di potere: è restare o sparire.',
     secret: 'Due dei suoi ragazzi erano in Piazza Grande quando è partito il fuoco.',
@@ -128,6 +138,7 @@ export const FACTION_LORE: Readonly<Record<FactionId, FactionLore>> = {
     pronoun: 'lei',
     grammar: { plural: false, to: "all'Ordine Civico", of: "dell'Ordine Civico" },
     leaderRole: 'Colonnello in congedo',
+    portrait: 'ordine',
     motto: 'Prima l\'ordine. Poi la legge.',
     motive: 'Le ronde sono nate per proteggere le Colline. Ventura ora pensa che solo una mano ferma possa salvare Castelmora da se stessa.',
     secret: 'Le sue ronde avevano le chiavi di servizio del Palazzo.',

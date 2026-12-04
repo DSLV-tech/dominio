@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PROLOGUE, NEWSPAPER } from '../../data';
 import { useStoryStore } from '../../store/storyStore';
+import { StoryArt } from './StoryArt';
 
 export function PrologueScreen() {
   const finishPrologue = useStoryStore(s => s.finishPrologue);
@@ -41,6 +42,7 @@ export function PrologueScreen() {
 
       {/* key → l'animazione d'ingresso riparte a ogni pagina */}
       <article key={index} className="prologue__page" aria-live="polite">
+        {page.image && <StoryArt name={`racconto/${page.image}`} className="prologue__art" />}
         <p className="kicker">{page.kicker}</p>
         <h1 className="prologue__title">{page.title}</h1>
         {page.paragraphs.map((p, i) => (

@@ -1,5 +1,6 @@
 // ─── TitleScreen ──────────────────────────────────────────────────────────────
-// Prima schermata del gioco: titolo su Castelmora in fiamme (public/ui/titolo.jpg),
+// Prima schermata del gioco: titolo su Castelmora in fiamme (public/ui/titolo*,
+// scelta della misura e del formato in story.css → .title__art),
 // stemmi delle quattro fazioni. Porta al prologo
 // (Invio / «Nuova partita») o direttamente alla lobby («Salta il racconto»).
 // Se c'è una partita salvata (store/savedGame) il pulsante principale è
@@ -11,12 +12,27 @@ import { useStoryStore } from '../../store/storyStore';
 import { continueSavedGame, loadSavedGame, type SavedGame } from '../../store/savedGame';
 import { FactionEmblem } from '../common/FactionEmblem';
 import { cssVars } from '../common/cssVars';
+import { prefersReducedMotion } from '../common/motion';
 
-const ART_BASE = `${import.meta.env.BASE_URL}ui/titolo`;
-// AVIF (~50 KB) dove c'è, JPEG (~190 KB) altrimenti: la prima dichiarazione è la riserva
-const ART_STYLE = {
-  backgroundImage: `image-set(url(${ART_BASE}.avif) type('image/avif'), url(${ART_BASE}.jpg) type('image/jpeg'))`,
-} as const;
+// Loop animato dello sfondo (public/ui/titolo.mp4: Google Flow, frame iniziale e
+// finale = titolo-2k.jpg, giunzione sfumata con ffmpeg). Sta sopra l'immagine
+// fissa e compare solo quando parte davvero: se manca, non si avvia o l'utente
+// chiede meno animazioni / meno dati, resta l'illustrazione.
+const ANIMATED_ART = !prefersReducedMotion()
+  && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+function TitleLoop() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <video
+      className={`title__video${playing ? ' is-playing' : ''}`}
+      src="/ui/titolo.mp4"
+      autoPlay muted loop playsInline preload="auto"
+      disablePictureInPicture
+      onPlaying={() => setPlaying(true)}
+    />
+  );
+}
 
 export function TitleScreen() {
   const leaveTitle     = useStoryStore(s => s.leaveTitle);
@@ -44,7 +60,9 @@ export function TitleScreen() {
   return (
     <main className="title">
       {/* Castelmora in fiamme (illustrazione generata con Gemini) */}
-      <div className="title__art" style={ART_STYLE} aria-hidden="true" />
+      <div className="title__art" aria-hidden="true">
+        {ANIMATED_ART && <TitleLoop />}
+      </div>
       <div className="title__fire" aria-hidden="true" />
 
       <div className="title__content">

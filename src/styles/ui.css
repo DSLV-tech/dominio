@@ -94,6 +94,7 @@
   vertical-align: middle;
 }
 .tag--danger { background: rgba(239, 90, 76, 0.16); color: var(--danger); }
+.tag--away { background: var(--sodium-dim); color: var(--sodium); }
 
 .kicker {
   font: 600 11px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
@@ -450,6 +451,14 @@
 .dossier__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .dossier__faction { font: 600 17px/1.15 var(--font-display); letter-spacing: 0.04em; color: var(--faction); }
 .dossier__home { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.dossier__who { display: flex; align-items: center; gap: 10px; }
+/* ritratto del capo (StoryArt): tondo nel colore della fazione; senza file resta solo il nome */
+.dossier__portrait {
+  flex: none; width: 56px; height: 56px; border-radius: 50%;
+  border: 2px solid var(--faction); box-shadow: 0 0 0 3px color-mix(in srgb, var(--faction) 18%, transparent);
+}
+.dossier__portrait img { object-position: 50% 22%; }
+.dossier__portrait::after { display: none; }
 .dossier__leader { font-weight: 600; font-size: 13.5px; color: var(--text-strong); }
 .dossier__leader span { font-weight: 400; color: var(--muted); }
 .dossier__motto { font: italic 400 16px/1.3 var(--font-serif); color: var(--text-strong); }

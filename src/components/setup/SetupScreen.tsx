@@ -19,6 +19,7 @@ import { cssVars } from '../common/cssVars';
 import { FactionEmblem } from '../common/FactionEmblem';
 import { useIsNarrow } from '../../hooks/useIsNarrow';
 import { InstallHint } from './InstallHint';
+import { StoryArt } from '../story/StoryArt';
 import { useOnlineStore, type RoomDraft } from '../../online/onlineStore';
 import { DEFAULT_ONLINE_NAME, loadPlayerName, savePlayerName } from '../../online/playerName';
 
@@ -176,7 +177,10 @@ const Dossier = memo(function Dossier({ factionId }: DossierProps) {
         </span>
         <span className="dossier__home">base: {home?.name}</span>
       </div>
-      <p className="dossier__leader">{lore.leader} <span>· {lore.leaderRole}</span></p>
+      <div className="dossier__who">
+        <StoryArt key={lore.portrait} name={`personaggi/${lore.portrait}`} className="dossier__portrait" width={320} height={320} />
+        <p className="dossier__leader">{lore.leader} <span>· {lore.leaderRole}</span></p>
+      </div>
       <p className="dossier__motto">«{lore.motto}»</p>
       <p className="dossier__motive">{lore.motive}</p>
       <button

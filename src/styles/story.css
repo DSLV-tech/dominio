@@ -62,16 +62,32 @@
 }
 .title__art {
   position: absolute; z-index: -2; inset: 0;
-  /* riserva: se il browser scarta l'image-set inline (TitleScreen) resta il JPEG */
+  /* 1376 px: AVIF ~57 KB, JPEG ~190 KB (riserva per chi non legge image-set) */
   background-image: url('/ui/titolo.jpg');
+  background-image: image-set(url('/ui/titolo.avif') type('image/avif'), url('/ui/titolo.jpg') type('image/jpeg'));
   background-size: cover; background-position: 50% 70%;
   animation: title-art 2s var(--ease-out) both, title-drift 40s ease-in-out 2s infinite alternate;
 }
+/* schermi larghi o ad alta densità: 2752 px (AVIF ~99 KB, JPEG ~510 KB); stessa
+   condizione del precaricamento in index.html */
+@media (min-width: 1440px), (min-resolution: 2dppx) {
+  .title__art {
+    background-image: url('/ui/titolo-2k.jpg');
+    background-image: image-set(url('/ui/titolo-2k.avif') type('image/avif'), url('/ui/titolo-2k.jpg') type('image/jpeg'));
+  }
+}
+/* loop animato (TitleScreen → TitleLoop): stessa inquadratura dell'immagine, entra in dissolvenza */
+.title__video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 70%;
+  opacity: 0; transition: opacity 1.2s ease-out;
+}
+.title__video.is-playing { opacity: 1; }
 /* velo: cielo più scuro dietro al titolo, bordo inferiore che sfuma nell'inchiostro */
 .title__art::after {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(max(60%, 420px) 50% at 50% 46%, rgba(6, 8, 11, 0.72), transparent 78%),
+    radial-gradient(max(60%, 420px) 50% at 50% 46%, rgba(6, 8, 11, 0.8), transparent 78%),
     linear-gradient(180deg, rgba(6, 8, 11, 0.35) 0%, transparent 35%, transparent 70%, rgba(6, 8, 11, 0.7) 100%);
 }
 @keyframes title-art   { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1.02); } }
@@ -117,7 +133,7 @@
 .title__continue-meta { font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 .title__actions .btn { min-height: 48px; }
 .title__actions .btn--ghost { background: rgba(8, 10, 14, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.title__sub, .title__kicker { text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.85); }
+.title__sub, .title__kicker, .title__faction { text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 0, 0, 0.6); }
 .title__hint {
   margin: 0; font: 400 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
   animation: fade-in 600ms 2000ms ease-out both, title-blink 2.4s 2.6s ease-in-out infinite;
@@ -148,6 +164,25 @@
   .title__hint { display: none; }
 }
 
+/* ─── Illustrazioni del racconto (StoryArt) ───────────────────────────────── */
+.story-art { display: block; position: relative; overflow: hidden; background: var(--ink-2); }
+.story-art img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 600ms ease-out;
+}
+.story-art.is-ready img { opacity: 1; }
+/* bordo inferiore che sfuma nella pagina */
+.story-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, var(--ink-0) 100%);
+}
+.prologue__art {
+  aspect-ratio: 2 / 1; max-height: 34vh; border-radius: var(--radius-l);
+  border: 1px solid var(--line); animation: fade-in 500ms ease-out both;
+}
+.prologue__art img { object-position: 50% 60%; }
+@media (prefers-reduced-motion: reduce) { .story-art img { transition: none; } }
+
 /* ─── Interludio d'atto ───────────────────────────────────────────────────── */
 .interlude {
   position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 16px;
@@ -169,6 +204,12 @@
   transform-origin: left; animation-name: shrink; animation-timing-function: linear; animation-fill-mode: forwards;
 }
 @keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* illustrazione a tutta larghezza in testa alla scheda (scavalca il padding) */
+.interlude__art {
+  margin: calc(-1 * clamp(22px, 4vw, 40px)) calc(-1 * clamp(22px, 4vw, 40px)) 0;
+  aspect-ratio: 2.2 / 1; max-height: 30vh;
+}
+.interlude__art::after { background: linear-gradient(180deg, transparent 50%, var(--ink-1) 100%); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 .clue {

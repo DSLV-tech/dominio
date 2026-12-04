@@ -62,6 +62,9 @@ self.addEventListener('fetch', event => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.startsWith('/assets/')) { event.respondWith(cacheFirst(request)); return; }
+    // i video restano alla rete: Safari li chiede a pezzi (Range) e una risposta
+    // intera dalla cache non la riproduce
+    if (url.pathname.endsWith('.mp4')) return;
     if (/^\/(models|draco|ui|icons)\//.test(url.pathname) || url.pathname === '/favicon.svg') {
       event.respondWith(staleWhileRevalidate(request));
     }

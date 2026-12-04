@@ -264,6 +264,8 @@
   .clue { padding: 8px 12px; }
   .clue__text { font-size: 14.5px; }
   .interlude__footer .btn { min-height: 38px; }
+  /* niente illustrazioni: il testo deve stare nello schermo */
+  .prologue__art, .interlude__art { display: none; }
 
   /* Prima pagina finale */
   .victory { padding: 8px; }
@@ -365,10 +367,12 @@
 .lobby--compact .dossier__more::after { content: '▾'; font-size: 12px; transition: transform 160ms ease; }
 .lobby--compact .dossier__more[aria-expanded='true']::after { transform: rotate(180deg); }
 .lobby--compact .dossier__home,
+.lobby--compact .dossier__who,
 .lobby--compact .dossier__leader,
 .lobby--compact .dossier__motto,
 .lobby--compact .dossier__motive { display: none; order: 3; }
 .lobby--compact .dossier.is-open :is(.dossier__home, .dossier__leader, .dossier__motto, .dossier__motive) { display: block; animation: fade-in-up 200ms ease-out both; }
+.lobby--compact .dossier.is-open .dossier__who { display: flex; animation: fade-in-up 200ms ease-out both; }
 .lobby--compact .dossier__motto { font-size: 15px; }
 
 /* Schermi bassi: la spiegazione dello spostamento lascia spazio al dossier */

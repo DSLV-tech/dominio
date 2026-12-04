@@ -8,6 +8,7 @@ import { useStoryStore } from '../../store/storyStore';
 import { useGameStore } from '../../store/gameStore';
 import { FACTION_DEFINITIONS } from '../../data';
 import { useLocalTurn } from '../../online/useControl';
+import { StoryArt } from './StoryArt';
 
 const AUTO_CLOSE_MS = 7000;
 
@@ -37,6 +38,7 @@ export const ActInterlude = memo(function ActInterlude() {
   return (
     <div className="interlude" role="dialog" aria-modal="true" aria-labelledby="interlude-title">
       <div className="interlude__card">
+        {act.image && <StoryArt name={`racconto/${act.image}`} className="interlude__art" />}
         <p className="kicker">Atto {act.number}</p>
         <h2 id="interlude-title" className="interlude__title">{act.title}</h2>
         <div className="interlude__body">
