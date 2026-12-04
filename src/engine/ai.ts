@@ -12,7 +12,7 @@ import { isEffect, maxAttackDice, resolveAttack, validateAttack } from './combat
 import { getEventTargets } from './events';
 import type { EventCardContext } from './events';
 import { calculateReinforcements } from './reinforcements';
-import { barricadeBlocker } from './barricade';
+import { barricadeSpots } from './barricade';
 import { getSetBonus } from '../data';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -391,20 +391,7 @@ export function aiChooseMovement(
 // Conta le truppe nemiche confinanti; preferisce snodi e Piazza Grande.
 
 export function aiChooseBarricade(state: GameState, playerId: PlayerId): TerritoryId | null {
-  let best: TerritoryId | null = null;
-  let bestScore = 0;
-  for (const tid of borderTerritories(state, playerId)) {
-    if (barricadeBlocker(state, playerId, tid)) continue;
-    const troops = state.territories[tid].troops;
-    if (troops < 3) continue; // ne restano almeno 2 a presidiarla
-    const def = TERRITORY_DEFINITIONS[tid];
-    const threat = def.connections
-      .filter(nid => state.territories[nid].ownerId !== playerId)
-      .reduce((sum, nid) => sum + state.territories[nid].troops, 0);
-    const score = threat + (def.isBottleneck ? 4 : 0) + (tid === 'CS1' ? 6 : 0);
-    if (score > bestScore) { bestScore = score; best = tid; }
-  }
-  return best;
+  return barricadeSpots(state, playerId)[0] ?? null;
 }
 
 // ─── Full AI turn executor ────────────────────────────────────────────────────

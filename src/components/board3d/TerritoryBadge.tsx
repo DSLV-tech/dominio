@@ -23,6 +23,8 @@ interface TerritoryBadgeProps {
   readonly isBottleneck: boolean;
   /** Barricata dell'Ordine: transenna sul bordo del gettone. */
   readonly barricade: boolean;
+  /** Posto consigliato per la barricata dell'Ordine. */
+  readonly barricadeHint?: boolean;
   readonly interactive: boolean;
   readonly onSelect: (id: TerritoryId) => void;
   readonly onHover: (id: TerritoryId | null) => void;
@@ -89,7 +91,7 @@ const Z_IDLE: [number, number] = [20, 0];
 const Z_NAMED: [number, number] = [40, 21];
 
 export const TerritoryBadge = memo(function TerritoryBadge({
-  id, troops, color, faction, name, showName, isBottleneck, barricade, interactive, onSelect, onHover,
+  id, troops, color, faction, name, showName, isBottleneck, barricade, barricadeHint = false, interactive, onSelect, onHover,
 }: TerritoryBadgeProps) {
   return (
     <StableHtml position={[0, 0.55, 0.95]} center zIndexRange={showName ? Z_NAMED : Z_IDLE}>
@@ -98,7 +100,7 @@ export const TerritoryBadge = memo(function TerritoryBadge({
         data-territory={id}
         role="button"
         tabIndex={interactive ? 0 : -1}
-        aria-label={`${name}: ${troops} truppe${barricade ? ', barricata' : ''}`}
+        aria-label={`${name}: ${troops} truppe${barricade ? ', barricata' : ''}${barricadeHint && !barricade ? ', barricata consigliata' : ''}`}
         style={{ cursor: interactive ? 'pointer' : 'default' }}
         onClick={() => onSelect(id)}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(id); } }}
@@ -116,6 +118,7 @@ export const TerritoryBadge = memo(function TerritoryBadge({
           )}
         </div>
         {barricade && <BarricadeIcon className="b3d-barricade" />}
+        {barricadeHint && !barricade && <BarricadeIcon className="b3d-barricade b3d-barricade--hint" />}
       </div>
     </StableHtml>
   );

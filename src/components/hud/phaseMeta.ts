@@ -22,7 +22,7 @@ export const PHASE_INDEX: Readonly<Record<GamePhase, number>> = {
   SETUP: -1, REINFORCEMENT: 0, ATTACK: 1, MOVEMENT: 2, EVENT_PHASE: 2, GAME_OVER: 3,
 };
 
-const BARRICADE_HINT = 'Ordine: tocca un tuo territorio con almeno 2 truppe e premi «Barricata» (una per quartiere).';
+const BARRICADE_HINT = 'Ordine: tocca un tuo territorio con almeno 2 truppe e premi «Barricata» (una per quartiere): le transenne tratteggiate segnano dove difende di più.';
 
 /** Cosa fare adesso nella fase (null fuori dalle fasi giocabili).
  *  `barricadeReady`: l'Ordine Civico può ancora alzare la barricata del turno. */

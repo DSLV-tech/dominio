@@ -92,6 +92,12 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
+.b3d-barricade--hint {
+  border: 1.2px dashed var(--sodium, #e8a33d);
+  animation: b3d-barricade-hint 1.6s ease-in-out infinite;
+}
+@keyframes b3d-barricade-hint { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .b3d-barricade--hint { animation: none; } }
 
 @keyframes b3d-pop {
   0%   { transform: scale(0.6); }

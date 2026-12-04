@@ -25,6 +25,8 @@ interface Props {
   readonly owner: Player | null;
   readonly variant: NodeVariant;
   readonly isJustConquered?: boolean;
+  /** Posto consigliato per la barricata dell'Ordine (segno tratteggiato). */
+  readonly barricadeHint?: boolean;
   readonly onClick: (id: string) => void;
   readonly onHover: (id: string | null) => void;
 }
@@ -63,7 +65,7 @@ const FactionMark = memo(function FactionMark({ faction }: { readonly faction: F
 });
 
 export const TerritoryNode = memo(function TerritoryNode({
-  definition, state, owner, variant, isJustConquered = false, onClick, onHover,
+  definition, state, owner, variant, isJustConquered = false, barricadeHint = false, onClick, onHover,
 }: Props) {
   const { id, name, svgPosition, isBottleneck } = definition;
   const faction = owner ? FACTION_DEFINITIONS[owner.factionId] : null;
@@ -98,7 +100,7 @@ export const TerritoryNode = memo(function TerritoryNode({
       transform={`translate(${svgPosition.x - NODE_W / 2}, ${svgPosition.y - NODE_H / 2})`}
       role="button"
       tabIndex={0}
-      aria-label={`${name}, ${ownerLabel}, ${state.troops} truppe${isBottleneck ? ', snodo strategico' : ''}${barricade ? ', barricata' : ''}`}
+      aria-label={`${name}, ${ownerLabel}, ${state.troops} truppe${isBottleneck ? ', snodo strategico' : ''}${barricade ? ', barricata' : ''}${barricadeHint && !barricade ? ', barricata consigliata' : ''}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       onMouseEnter={handleMouseEnter}
@@ -135,6 +137,13 @@ export const TerritoryNode = memo(function TerritoryNode({
 
         {barricade && (
           <g className="tnode__barricade" transform={`translate(${NODE_W - 4}, ${NODE_H - 3})`}>
+            <circle r={11} className="tnode__barricade-bg" />
+            <g transform="scale(1.3)"><BarricadeGlyph /></g>
+          </g>
+        )}
+
+        {barricadeHint && !barricade && (
+          <g className="tnode__barricade tnode__barricade--hint" transform={`translate(${NODE_W - 4}, ${NODE_H - 3})`}>
             <circle r={11} className="tnode__barricade-bg" />
             <g transform="scale(1.3)"><BarricadeGlyph /></g>
           </g>

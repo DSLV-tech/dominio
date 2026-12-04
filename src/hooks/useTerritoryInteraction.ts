@@ -9,7 +9,7 @@ import { useLocalTurn } from '../online/useControl';
 import { useGameStore } from '../store/gameStore';
 import { useUIStore } from '../store/uiStore';
 import { TERRITORY_DEFINITIONS } from '../data';
-import { orderFromPrefs, reachableFriendly } from '../engine';
+import { barricadeSpots, orderFromPrefs, reachableFriendly } from '../engine';
 import type { PlayerId, TerritoryId, TerritoryPair, TerritoryVariant } from '../types';
 
 export interface TerritoryInteraction {
@@ -19,6 +19,8 @@ export interface TerritoryInteraction {
   readonly attackable: ReadonlySet<TerritoryId>;
   readonly moveable: ReadonlySet<TerritoryId>;
   readonly highlightPairs: ReadonlyArray<TerritoryPair>;
+  /** Ordine Civico in spostamento: i due posti dove una barricata rende di più. */
+  readonly barricadeHints: ReadonlySet<TerritoryId>;
   readonly getVariant: (id: TerritoryId) => TerritoryVariant;
   readonly handleClick: (id: TerritoryId) => void;
   readonly handleHover: (id: TerritoryId | null) => void;
@@ -56,6 +58,12 @@ export function useTerritoryInteraction(): TerritoryInteraction {
   const phase           = game?.phase ?? null;
   const territories     = game?.territories ?? null;
   const movementRule    = game?.movementRule ?? null;
+
+  const barricadeHints = useMemo<ReadonlySet<TerritoryId>>(() => {
+    if (!game || !isHumanTurn || !currentPlayerId) return EMPTY;
+    const spots = barricadeSpots(game, currentPlayerId);   // vuota se non si può costruire
+    return spots.length ? new Set(spots.slice(0, 2)) : EMPTY;
+  }, [game, isHumanTurn, currentPlayerId]);
 
   const attackable = useMemo<ReadonlySet<TerritoryId>>(() => {
     if (phase !== 'ATTACK' || !attackFromId || !territories) return EMPTY;
@@ -153,7 +161,7 @@ export function useTerritoryInteraction(): TerritoryInteraction {
   const handleHover = useCallback((id: TerritoryId | null) => hoverTerritory(id), [hoverTerritory]);
 
   return {
-    currentPlayerId, isHumanTurn, attackable, moveable, highlightPairs,
+    currentPlayerId, isHumanTurn, attackable, moveable, highlightPairs, barricadeHints,
     getVariant, handleClick, handleHover, clearSelection,
   };
 }

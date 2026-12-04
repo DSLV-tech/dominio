@@ -40,6 +40,27 @@ export function buildBarricade(state: GameState, playerId: PlayerId, tid: Territ
   };
 }
 
+/**
+ * Dove conviene alzare una barricata, dal posto migliore: territori di fronte
+ * dove si può costruire e restano almeno 2 truppe, pesati per le truppe nemiche
+ * confinanti, gli snodi e il Palazzo del Potere. La usano la CPU (il primo) e
+ * l'interfaccia (i suggerimenti sulla mappa).
+ */
+export function barricadeSpots(state: GameState, playerId: PlayerId): TerritoryId[] {
+  const scored: Array<[TerritoryId, number]> = [];
+  for (const tid of Object.keys(state.territories) as TerritoryId[]) {
+    if (state.territories[tid].troops < barricadeCost() + 2) continue;
+    if (barricadeBlocker(state, playerId, tid)) continue;
+    const def = TERRITORY_DEFINITIONS[tid];
+    const threat = def.connections
+      .filter(nid => state.territories[nid].ownerId !== playerId)
+      .reduce((sum, nid) => sum + state.territories[nid].troops, 0);
+    if (threat === 0) continue; // lontano dal fronte non difende niente
+    scored.push([tid, threat + (def.isBottleneck ? 4 : 0) + (tid === 'CS1' ? 6 : 0)]);
+  }
+  return scored.sort((a, b) => b[1] - a[1]).map(([tid]) => tid);
+}
+
 /** Toglie la barricata di chi perde il territorio (le barricate non passano di mano). */
 export function dropBarricade(state: GameState, ownerId: PlayerId | null, tid: TerritoryId): GameState {
   const owner = ownerId ? state.players.find(p => p.id === ownerId) : null;

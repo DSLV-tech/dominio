@@ -235,7 +235,7 @@ export function GameMap() {
     const def = TERRITORY_DEFINITIONS[actionFrom];
     focus([def, ...def.connections.map(c => TERRITORY_DEFINITIONS[c])].map(d => d.svgPosition));
   }, [actionFrom, focus]);
-  const { highlightPairs, getVariant, handleClick, handleHover } = useTerritoryInteraction();
+  const { highlightPairs, barricadeHints, getVariant, handleClick, handleHover } = useTerritoryInteraction();
 
   const onNodeClick = useCallback((id: string) => {
     if (isTerritoryId(id)) handleClick(id);
@@ -290,6 +290,7 @@ export function GameMap() {
               state={state}
               owner={owner}
               variant={getVariant(def.id)}
+              barricadeHint={barricadeHints.has(def.id)}
               onClick={onNodeClick}
               onHover={onNodeHover}
             />

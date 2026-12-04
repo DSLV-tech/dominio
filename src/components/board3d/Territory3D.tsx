@@ -41,6 +41,7 @@ export interface Territory3DProps {
   readonly isHovered: boolean;
   readonly isBottleneck: boolean;
   readonly barricade: boolean;
+  readonly barricadeHint: boolean;
   readonly interactive: boolean;
   readonly landmark: Object3D | undefined;
   readonly troopTemplate: Object3D | undefined;
@@ -52,7 +53,7 @@ export interface Territory3DProps {
 
 export const Territory3D = memo(function Territory3D(props: Territory3DProps) {
   const {
-    id, name, anchor, troops, ownerFaction, variant, isHovered, isBottleneck, barricade, interactive,
+    id, name, anchor, troops, ownerFaction, variant, isHovered, isBottleneck, barricade, barricadeHint, interactive,
     landmark, troopTemplate, flagTemplate, troopScale, onSelect, onHover,
   } = props;
 
@@ -130,6 +131,7 @@ export const Territory3D = memo(function Territory3D(props: Territory3DProps) {
           showName={isHovered || isSelected}
           isBottleneck={isBottleneck}
           barricade={barricade}
+          barricadeHint={barricadeHint}
           interactive={interactive}
           onSelect={onSelect}
           onHover={onHover}

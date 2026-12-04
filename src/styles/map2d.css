@@ -123,6 +123,10 @@
 .tnode__star { fill: var(--sodium); pointer-events: none; }
 .tnode__barricade { pointer-events: none; }
 .tnode__barricade-bg { fill: var(--ink-0); stroke: color-mix(in srgb, var(--sodium) 80%, transparent); stroke-width: 1.2; }
+.tnode__barricade--hint { animation: barricade-hint 1.6s ease-in-out infinite; }
+.tnode__barricade--hint .tnode__barricade-bg { stroke: var(--sodium); stroke-dasharray: 3 2.4; }
+@keyframes barricade-hint { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .tnode__barricade--hint { animation: none; } }
 .tnode__mark { pointer-events: none; }
 .tnode__mark-bg { fill: var(--faction-bg); stroke: var(--faction); stroke-width: 1.4; }
 .tnode__mark-glyph { fill: var(--text-strong); }

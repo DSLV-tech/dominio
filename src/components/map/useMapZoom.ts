@@ -10,13 +10,17 @@
 // cattura), così non si seleziona un territorio per sbaglio.
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
-import { MAP_H, MAP_W, NODE_H, NODE_W } from './layout2d';
+import { MAP_H, MAP_W, NODE_H, NODE_W, ZONE_FRAMES } from './layout2d';
 import { prefersReducedMotion } from '../common/motion';
 
 const MAX_ZOOM = 4;
 const DRAG_PX = 8;
 const DOUBLE_TAP_MS = 320;
 const DOUBLE_TAP_ZOOM = 2.2;
+/** Pannelli piccoli (telefoni da 320 px): se a carta intera una targa è più
+ *  stretta di così, la carta si apre già ingrandita sul Centro Storico. */
+const SMALL_NODE_PX = 40;
+const OPEN_ZOOM = 1.4;
 
 interface View { cx: number; cy: number; k: number }
 interface Point { x: number; y: number }
@@ -41,6 +45,7 @@ export function useMapZoom(
   const view = useRef<View>({ ...FULL });
   const apply = useRef<() => void>(() => undefined);
   const anim = useRef(0);
+  const opened = useRef(false);   // prima inquadratura già decisa
 
   // unità SVG per pixel alla vista corrente (a k = 1 la carta entra tutta)
   const unitsPerPx = (svg: SVGSVGElement, k: number) =>
@@ -57,6 +62,13 @@ export function useMapZoom(
     const clampAndApply = () => {
       const w = svg.clientWidth, h = svg.clientHeight;
       if (!w || !h) return;
+      if (!opened.current) {
+        opened.current = true;
+        if (NODE_W / unitsPerPx(svg, 1) < SMALL_NODE_PX) {
+          const cs = ZONE_FRAMES.CS;
+          if (cs) view.current = { cx: cs.x + cs.width / 2, cy: cs.y + cs.height / 2, k: OPEN_ZOOM };
+        }
+      }
       const v = view.current;
       v.k = Math.min(MAX_ZOOM, Math.max(1, v.k));
       const u = unitsPerPx(svg, v.k);

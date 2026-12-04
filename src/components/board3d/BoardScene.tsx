@@ -14,6 +14,7 @@ import { CameraRig } from './CameraRig';
 import { ConnectionArcs } from './ConnectionArcs';
 import { Territory3D } from './Territory3D';
 import { ZoneLabel, ZoneOutline } from './ZoneOutline';
+import { useLabelPlacements } from './zoneLabels';
 import { controlledZones } from '../../engine';
 import { FACTION_DEFINITIONS } from '../../data';
 import { CityLife } from './ambient/CityLife';
@@ -24,9 +25,10 @@ const ZONE_IDS = Object.keys(ZONE_DEFINITIONS) as ZoneId[];
 export function BoardScene() {
   const game      = useGameStore(s => s.game);
   const hoveredId = useUIStore(s => s.hoveredTerritoryId);
-  const { isHumanTurn, highlightPairs, getVariant, handleClick, handleHover } = useTerritoryInteraction();
+  const { isHumanTurn, highlightPairs, barricadeHints, getVariant, handleClick, handleHover } = useTerritoryInteraction();
   const models = useBoardModels();
   const meta   = useMemo(() => getBoardMeta(), []);
+  const labelPlaces = useLabelPlacements(meta);
 
   const players = game?.players;
   const factionOf = useMemo(() => {
@@ -79,6 +81,7 @@ export function BoardScene() {
             isHovered={hoveredId === id}
             isBottleneck={def.isBottleneck}
             barricade={!!(state.ownerId && game.players.find(p => p.id === state.ownerId)?.barricades[id])}
+            barricadeHint={barricadeHints.has(id)}
             interactive={isHumanTurn}
             landmark={models.landmarks[id]}
             troopTemplate={faction ? models.troops[faction] : undefined}
@@ -99,7 +102,7 @@ export function BoardScene() {
       {ZONE_IDS.map(zoneId => {
         const owner = zoneOwners.get(zoneId);
         const faction = owner ? factionOf.get(owner) : undefined;
-        return <ZoneLabel key={zoneId} zoneId={zoneId} ownerColor={faction ? FACTION_DEFINITIONS[faction].color : null} meta={meta} />;
+        return <ZoneLabel key={zoneId} zoneId={zoneId} ownerColor={faction ? FACTION_DEFINITIONS[faction].color : null} meta={meta} placement={labelPlaces[zoneId]} />;
       })}
 
       <ConnectionArcs
