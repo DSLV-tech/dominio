@@ -34,6 +34,13 @@ export interface RoomDoc {
   readonly state: string | null;
   /** uid dell'ultima scrittura dello stato. */
   readonly writer: string | null;
+  /**
+   * Ultimo battito di ogni membro (ms, orologio del server su Firebase): chi
+   * resta indietro è considerato uscito e le CPU passano a un altro (control.ts).
+   */
+  readonly seen: Readonly<Record<string, number>>;
+  /** Chi muove le CPU; null = chi ha creato la stanza. Cambia solo se tace (control.ts). */
+  readonly cpuDriver: string | null;
 }
 
 /** Ciò che serve a ricostruire il gameStore su un altro dispositivo. */
@@ -69,6 +76,10 @@ export interface RoomTransport {
   watchRoom(code: string, onRoom: (room: RoomDoc | null) => void, onError: (error: Error) => void): () => void;
   /** Scrive lo stato della partita (e la porta a 'playing'). */
   writeState(code: string, uid: string, state: string, version: number): Promise<void>;
+  /** Battito di presenza: aggiorna solo `seen[uid]`. */
+  touch(code: string, uid: string): Promise<void>;
+  /** `uid` prende le CPU, solo se le muove ancora `expected` (chi ha smesso di rispondere). */
+  claimCpu(code: string, uid: string, expected: string): Promise<void>;
   deleteRoom(code: string): Promise<void>;
 }
 
@@ -90,10 +101,21 @@ function parseSeat(v: unknown): Seat | null {
   return { kind: kind as SeatKind, name, factionId: factionId as FactionId, uid };
 }
 
+/** `seen` letto dalla rete: numeri (prova locale) o Timestamp di Firestore. */
+function parseSeen(v: unknown): Record<string, number> {
+  if (!isRecord(v)) return {};   // stanze create prima dei battiti
+  const out: Record<string, number> = {};
+  for (const [uid, t] of Object.entries(v)) {
+    if (typeof t === 'number') out[uid] = t;
+    else if (isRecord(t) && typeof t.toMillis === 'function') out[uid] = (t.toMillis as () => number)();
+  }
+  return out;
+}
+
 /** Converte un documento letto dalla rete in RoomDoc, o null se è malformato. */
 export function parseRoom(v: unknown): RoomDoc | null {
   if (!isRecord(v)) return null;
-  const { code, hostUid, status, movementRule, seats, members, version, state, writer } = v;
+  const { code, hostUid, status, movementRule, seats, members, version, state, writer, seen, cpuDriver } = v;
   if (typeof code !== 'string' || typeof hostUid !== 'string') return null;
   if (status !== 'lobby' && status !== 'playing') return null;
   if (movementRule !== 'adjacent' && movementRule !== 'chain') return null;
@@ -107,6 +129,8 @@ export function parseRoom(v: unknown): RoomDoc | null {
     code, hostUid, status, movementRule, version, state, writer,
     seats: parsedSeats as Seat[],
     members,
+    seen: parseSeen(seen),
+    cpuDriver: typeof cpuDriver === 'string' ? cpuDriver : null,
   };
 }
 

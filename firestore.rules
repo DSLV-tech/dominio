@@ -24,6 +24,19 @@ service cloud.firestore {
           && request.resource.data.version > resource.data.version
           && request.resource.data.writer == request.auth.uid)
         ||
+        // presenza: ogni membro aggiorna solo il proprio battito
+        (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
+          && request.resource.data.seen.diff(resource.data.get('seen', {})).affectedKeys()
+               .hasOnly([request.auth.uid]))
+        ||
+        // CPU: un membro le prende per sé quando chi le muoveva non risponde
+        // (il controllo del silenzio lo fa il client: control.ts → shouldClaimCpu)
+        (request.auth.uid in resource.data.members
+          && resource.data.status == 'playing'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cpuDriver', 'updatedAt'])
+          && request.resource.data.cpuDriver == request.auth.uid)
+        ||
         // ingresso: ci si aggiunge solo da sé, finché la partita non è partita
         (resource.data.status == 'lobby'
           && !(request.auth.uid in resource.data.members)

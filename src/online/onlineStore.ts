@@ -7,6 +7,11 @@
 //  - dopo ogni sua modifica quel dispositivo scrive lo stato completo
 //    (raggruppando le modifiche ravvicinate) con una versione crescente;
 //  - gli altri applicano ogni versione nuova al proprio gameStore e guardano.
+//
+// Presenza: ogni dispositivo batte ogni HEARTBEAT_MS (e subito quando torna in
+// primo piano). Se chi muove le CPU tace, il primo membro presente le prende
+// (control.ts → shouldClaimCpu): la partita non si ferma quando esce chi ha
+// creato la stanza.
 // Così i tiri di dadi e le carte pescate sono identici per tutti senza dover
 // rendere deterministico il motore.
 
@@ -15,7 +20,7 @@ import { useGameStore } from '../store/gameStore';
 import { useUIStore } from '../store/uiStore';
 import type { GameConfig, GameState, MovementRule, PlayerCount, FactionId } from '../types';
 import { clearInviteFromUrl, makeRoomCode, readInviteCode } from './codes';
-import { drivesIndex, isLocalTurn, type OnlineSeat } from './control';
+import { drivesIndex, HEARTBEAT_MS, isLocalTurn, shouldClaimCpu, cpuDriverUid, type OnlineSeat } from './control';
 import { transport } from './transport';
 import { parseSyncedState, RoomError, type RoomDoc, type Seat } from './types';
 
@@ -115,6 +120,9 @@ let lastJson: string | null = null;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let writing = false;
 let dirty = false;
+let heartbeat: ReturnType<typeof setInterval> | null = null;
+let onVisible: (() => void) | null = null;
+let claiming = false;
 
 function stopSync(): void {
   unwatchRoom?.();
@@ -123,6 +131,11 @@ function stopSync(): void {
   unsubGame = null;
   if (flushTimer) clearTimeout(flushTimer);
   flushTimer = null;
+  if (heartbeat) clearInterval(heartbeat);
+  heartbeat = null;
+  if (onVisible) document.removeEventListener('visibilitychange', onVisible);
+  onVisible = null;
+  claiming = false;
   dirty = false;
   writing = false;
   localVersion = 0;
@@ -183,10 +196,22 @@ export const useOnlineStore = create<OnlineStore>((set, get) => {
       await transport.writeState(room.code, uid, json, version);
       if (get().error?.startsWith('Mossa non inviata')) set({ error: null });
     } catch (e) {
-      failed = true;
-      set({ error: `Mossa non inviata: ${messageOf(e)}` });
-      dirty = true; // riprova con lo stato più recente
-      lastJson = null;
+      const online = seatOf();
+      const now = useGameStore.getState().game;
+      if (online && now && !drivesIndex(online, now.currentPlayerIndex)) {
+        // non tocca più a noi (le CPU sono passate a un altro dispositivo):
+        // vale lo stato della stanza, che arriva o è già arrivato
+        dirty = false;
+        lastJson = null;
+        localVersion = 0;
+        const latest = get().room;
+        if (latest) applyRemote(latest);
+      } else {
+        failed = true;
+        set({ error: `Mossa non inviata: ${messageOf(e)}` });
+        dirty = true; // riprova con lo stato più recente
+        lastJson = null;
+      }
     } finally {
       writing = false;
       // modifiche arrivate durante la scrittura, o nuovo tentativo dopo un errore
@@ -197,6 +222,20 @@ export const useOnlineStore = create<OnlineStore>((set, get) => {
   function scheduleFlush(): void {
     dirty = true;
     if (!flushTimer && !writing) flushTimer = setTimeout(() => void flush(), FLUSH_MS);
+  }
+
+  /** Chi muove le CPU tace: se tocca a noi, le prendiamo. */
+  function maybeClaimCpu(room: RoomDoc, uid: string): void {
+    if (claiming || !transport || !shouldClaimCpu(room, uid)) return;
+    claiming = true;
+    const expected = cpuDriverUid(room);
+    transport.claimCpu(room.code, uid, expected)
+      .then(() => {
+        const names = room.seats.find(s => s.uid === expected)?.name ?? 'Chi muoveva le CPU';
+        useUIStore.getState().showNotification(`${names} non risponde: ora le CPU le muovi tu.`, 4500);
+      })
+      .catch(() => { /* riprova al prossimo aggiornamento della stanza */ })
+      .finally(() => { claiming = false; });
   }
 
   function enterRoom(code: string): void {
@@ -217,9 +256,20 @@ export const useOnlineStore = create<OnlineStore>((set, get) => {
         }
         set({ room, phase: 'room', resuming: false });
         applyRemote(room);
+        maybeClaimCpu(room, uid);
       },
       error => set({ error: messageOf(error) }),
     );
+    // battito di presenza
+    const beat = () => {
+      const { uid } = get();
+      if (uid && transport) transport.touch(code, uid).catch(() => { /* riprova al prossimo battito */ });
+    };
+    beat();
+    heartbeat = setInterval(beat, HEARTBEAT_MS);
+    onVisible = () => { if (!document.hidden) beat(); };
+    document.addEventListener('visibilitychange', onVisible);
+
     unsubGame = useGameStore.subscribe((next, prev) => {
       if (applying || !next.game) return;
       if (next.game === prev.game && next.reinforcementBudget === prev.reinforcementBudget) return;
@@ -264,7 +314,7 @@ export const useOnlineStore = create<OnlineStore>((set, get) => {
         for (let attempt = 0; attempt < 4 && !room; attempt++) {
           const candidate: RoomDoc = {
             code: makeRoomCode(), hostUid: uid, status: 'lobby', movementRule: draft.movementRule,
-            seats, members: [uid], version: 0, state: null, writer: null,
+            seats, members: [uid], version: 0, state: null, writer: null, seen: {}, cpuDriver: null,
           };
           try {
             await transport.createRoom(candidate);

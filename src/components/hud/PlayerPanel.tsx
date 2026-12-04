@@ -9,6 +9,7 @@ import { FACTION_DEFINITIONS, FACTION_LORE, ZONE_DEFINITIONS } from '../../data'
 import type { GameState, Player, PlayerId, TerritoryId } from '../../types';
 import { cssVars } from '../common/cssVars';
 import { FactionEmblem } from '../common/FactionEmblem';
+import { useAbsentSeats } from '../../online/useControl';
 
 interface PlayerStats {
   readonly territories: number;
@@ -44,9 +45,11 @@ interface PlayerRowProps {
   readonly stats: PlayerStats;
   readonly isCurrent: boolean;
   readonly share: number; // quota di territori 0..1
+  /** Online: il suo dispositivo non risponde da un po'. */
+  readonly away: boolean;
 }
 
-const PlayerRow = memo(function PlayerRow({ player, stats, isCurrent, share }: PlayerRowProps) {
+const PlayerRow = memo(function PlayerRow({ player, stats, isCurrent, share, away }: PlayerRowProps) {
   const faction = FACTION_DEFINITIONS[player.factionId];
   const lore = FACTION_LORE[player.factionId];
   return (
@@ -60,6 +63,7 @@ const PlayerRow = memo(function PlayerRow({ player, stats, isCurrent, share }: P
           {player.name}
           {player.isAI && <span className="tag">CPU</span>}
           {player.isEliminated && <span className="tag tag--danger">fuori</span>}
+          {away && !player.isEliminated && <span className="tag tag--away" title="Il suo dispositivo non risponde">fuori linea</span>}
         </span>
         <span className="prow__faction">{lore.leader} · {faction.shortName}</span>
       </div>
@@ -78,6 +82,7 @@ const PlayerRow = memo(function PlayerRow({ player, stats, isCurrent, share }: P
 export const PlayerPanel = memo(function PlayerPanel() {
   const game = useGameStore(s => s.game);
   const stats = useMemo(() => (game ? computeStats(game) : null), [game]);
+  const absent = useAbsentSeats();
   if (!game || !stats) return null;
 
   const total = Object.keys(game.territories).length;
@@ -96,6 +101,7 @@ export const PlayerPanel = memo(function PlayerPanel() {
               stats={s}
               isCurrent={idx === game.currentPlayerIndex}
               share={s.territories / total}
+              away={absent.has(idx)}
             />
           );
         })}

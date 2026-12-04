@@ -18,7 +18,7 @@ import { CPU_DELAY_FACTOR, useSettingsStore } from '../store/settingsStore';
 import type { GameState, TerritoryId } from '../types';
 import { AI_MAX_ATTACKS_PER_TURN, aiChooseAttack, aiChooseEvent, aiChooseBarricade, aiChooseMovement, planAITurn, summarizeTurn } from '../engine';
 import { AI_COMBAT_SPEED, AI_RESULT_HOLD_MS, combatDurationMs } from '../data/combatTimeline';
-import { useRunsAI } from '../online/useControl';
+import { useAutopilot } from '../online/useControl';
 
 const DELAY_REINFORCE = 400;  // ms fra un'azione di rinforzo e l'altra
 const DELAY_EVENT     = 900;  // ms prima/dopo una carta evento giocata dalla CPU
@@ -53,18 +53,20 @@ export function useAIPlayer() {
   const currentIndex  = useGameStore(s => s.game?.currentPlayerIndex);
   // La CPU aspetta che l'interludio narrativo venga chiuso
   const storyPaused   = useStoryStore(s => s.interlude !== null);
-  // online le CPU girano solo sul dispositivo di chi ha creato la stanza
-  const aiHere        = useRunsAI();
+  // online le CPU girano su un solo dispositivo (chi ha creato la stanza, o chi
+  // le ha prese quando è uscito), che gioca anche i turni degli umani assenti
+  // (online/control.ts); il turno riprende da dove era rimasto
+  const autopilot     = useAutopilot();
   const runningRef    = useRef(false);
 
   useEffect(() => {
     const store = useGameStore.getState();
     const ui = useUIStore.getState();
     const game = store.game;
-    if (!game || game.phase === 'GAME_OVER' || storyPaused || !aiHere) return;
+    if (!game || game.phase === 'GAME_OVER' || storyPaused || !autopilot) return;
 
     const me = game.players[game.currentPlayerIndex];
-    if (!me?.isAI || runningRef.current) return;
+    if (!me || runningRef.current) return;
     runningRef.current = true;
 
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -129,10 +131,29 @@ export function useAIPlayer() {
     // ── Attacchi (reattivi) ─────────────────────────────────────────────────
     else if (game.phase === 'ATTACK') {
       let count = 0;
+      // Aspetta che la scena dello scontro mostri l'esito, poi lo lascia a
+      // schermo un attimo. Se il modale non c'è, ripiega sul ritardo fisso.
+      const awaitResult = () => {
+        const confirm = () => { useGameStore.getState().confirmAttack(); step(); };
+        let waited = 0;
+        const waitCombat = () => {
+          const stage = useUIStore.getState().combatStage;
+          if (stage === 'result') { later(AI_RESULT_HOLD_MS, confirm); return; }
+          if (!useGameStore.getState().game?.pendingAttack) { step(); return; } // chiuso a mano
+          if ((stage === null && waited >= 600) || waited >= COMBAT_TIMEOUT) { later(DELAY_DICE, confirm); return; }
+          waited += COMBAT_POLL;
+          poll(waitCombat);
+        };
+        poll(waitCombat);
+      };
       const step = () => {
         const s = useGameStore.getState();
         const g = s.game;
         if (!g || g.phase !== 'ATTACK') { done(); return; }
+        // scontro lasciato aperto da chi muoveva le CPU prima di noi (online)
+        if (g.pendingAttack) { awaitResult(); return; }
+        // umano assente col pilota automatico: occupa col minimo, come la CPU
+        if (g.pendingOccupation) { s.occupy(g.pendingOccupation.min); later(DELAY_ENDPHASE, step); return; }
         const d = count < AI_MAX_ATTACKS_PER_TURN ? aiChooseAttack(g, me.id) : null;
         if (!d?.shouldAttack || !d.order) {
           later(DELAY_ENDPHASE, () => {
@@ -150,19 +171,7 @@ export function useAIPlayer() {
           useGameStore.getState().attackTerritory(order);
           ui.addLog(`${me.name} attacca ${TERRITORY_DEFINITIONS[toId].name} da ${TERRITORY_DEFINITIONS[fromId].name}.`);
           count++;
-          // Aspetta che la scena dello scontro mostri l'esito, poi lo lascia
-          // a schermo un attimo. Se il modale non c'è, ripiega sul ritardo fisso.
-          const confirm = () => { useGameStore.getState().confirmAttack(); step(); };
-          let waited = 0;
-          const waitCombat = () => {
-            const stage = useUIStore.getState().combatStage;
-            if (stage === 'result') { later(AI_RESULT_HOLD_MS, confirm); return; }
-            if (!useGameStore.getState().game?.pendingAttack) { step(); return; } // chiuso a mano
-            if ((stage === null && waited >= 600) || waited >= COMBAT_TIMEOUT) { later(DELAY_DICE, confirm); return; }
-            waited += COMBAT_POLL;
-            poll(waitCombat);
-          };
-          poll(waitCombat);
+          awaitResult();
         });
       };
       step();
@@ -205,5 +214,5 @@ export function useAIPlayer() {
     }
 
     return () => { cancelled = true; timers.forEach(clearTimeout); done(); };
-  }, [phase, currentIndex, storyPaused, aiHere]);
+  }, [phase, currentIndex, storyPaused, autopilot]);
 }

@@ -141,7 +141,10 @@ export const firebaseTransport: RoomTransport = {
         if (stopped) return;
         unsubscribe = fs.onSnapshot(
           fs.doc(db, 'rooms', code),
-          snap => onRoom(snap.exists() ? parseRoom(snap.data()) : null),
+          // i battiti appena scritti hanno l'ora del server ancora in arrivo: stima locale
+          // un battito appena scritto conta solo quando il server lo conferma: chi
+          // torna da una pausa non risulta presente su dati vecchi della cache
+          snap => onRoom(snap.exists() ? parseRoom(snap.data({ serverTimestamps: 'previous' })) : null),
           err => onError(toRoomError(err)),
         );
       })
@@ -154,6 +157,32 @@ export const firebaseTransport: RoomTransport = {
       const { db, fs } = await load();
       await fs.updateDoc(fs.doc(db, 'rooms', code), {
         state, version, writer: uid, status: 'playing', updatedAt: fs.serverTimestamp(),
+      });
+    } catch (e) {
+      throw toRoomError(e);
+    }
+  },
+
+  async touch(code, uid) {
+    try {
+      const { db, fs } = await load();
+      // ora del server: i battiti di dispositivi diversi si confrontano senza
+      // dipendere dai loro orologi
+      await fs.updateDoc(fs.doc(db, 'rooms', code), new fs.FieldPath('seen', uid), fs.serverTimestamp());
+    } catch (e) {
+      throw toRoomError(e);
+    }
+  },
+
+  async claimCpu(code, uid, expected) {
+    try {
+      const { db, fs } = await load();
+      const ref = fs.doc(db, 'rooms', code);
+      await fs.runTransaction(db, async tx => {
+        const snap = await tx.get(ref);
+        const room = snap.exists() ? parseRoom(snap.data()) : null;
+        if (!room || (room.cpuDriver ?? room.hostUid) !== expected) return;   // qualcuno è arrivato prima
+        tx.update(ref, { cpuDriver: uid, updatedAt: fs.serverTimestamp() });
       });
     } catch (e) {
       throw toRoomError(e);

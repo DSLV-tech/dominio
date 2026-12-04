@@ -4,7 +4,7 @@
 import { useMemo } from 'react';
 import { useGameStore } from '../store/gameStore';
 import type { PlayerId } from '../types';
-import { drivesIndex, isLocalTurn, runsAI, viewerId, type OnlineSeat } from './control';
+import { absentSeats, autopilotHere, drivesIndex, isLocalTurn, viewerId, type OnlineSeat } from './control';
 import { useOnlineStore } from './onlineStore';
 
 export function useOnlineSeat(): OnlineSeat | null {
@@ -18,13 +18,23 @@ export function useLocalTurn(): boolean {
   return useGameStore(s => (s.game ? isLocalTurn(s.game, online) : false));
 }
 
-export function useRunsAI(): boolean {
-  return runsAI(useOnlineSeat());
+/** Il giocatore di turno lo muove la CPU da questo dispositivo (useAIPlayer)? */
+export function useAutopilot(): boolean {
+  const online = useOnlineSeat();
+  return useGameStore(s => (s.game ? autopilotHere(s.game, online) : false));
 }
 
 export function useViewerId(): PlayerId | null {
   const online = useOnlineSeat();
   return useGameStore(s => (s.game ? viewerId(s.game, online) : null));
+}
+
+const NONE: ReadonlySet<number> = new Set();
+
+/** Online: indici dei giocatori umani il cui dispositivo non risponde. */
+export function useAbsentSeats(): ReadonlySet<number> {
+  const room = useOnlineStore(s => s.room);
+  return useMemo(() => (room ? absentSeats(room) : NONE), [room]);
 }
 
 /** Questo dispositivo fa agire il giocatore di turno (a mano o come CPU)? */

@@ -96,8 +96,21 @@ export const localTransport: RoomTransport = {
   async writeState(code, uid, state, version) {
     const room = read(code);
     if (!room) throw new RoomError('not-found', 'Stanza non trovata.');
-    if (version <= room.version) return; // come la regola di Firestore: niente scritture vecchie
+    // come la regola di Firestore: una versione già superata viene rifiutata
+    if (version <= room.version) throw new RoomError('unavailable', 'Versione superata da un altro dispositivo.');
     write(code, { ...room, state, version, writer: uid, status: 'playing' });
+  },
+
+  async touch(code, uid) {
+    const room = read(code);
+    if (!room || !room.members.includes(uid)) return;
+    write(code, { ...room, seen: { ...room.seen, [uid]: Date.now() } });
+  },
+
+  async claimCpu(code, uid, expected) {
+    const room = read(code);
+    if (!room || (room.cpuDriver ?? room.hostUid) !== expected) return;
+    write(code, { ...room, cpuDriver: uid });
   },
 
   async deleteRoom(code) {
