@@ -20,8 +20,9 @@ export type SfxName =
   | 'victory'
   | 'eliminated';
 
-/** Atmosfera della colonna sonora: decide quali strati suonano. */
-export type MusicMood = 'calm' | 'tension' | 'combat' | 'victory';
+/** Atmosfera della colonna sonora: decide quali strati suonano.
+ *  'prelude': titolo, prologo e lobby (solo accordi e un basso rado). */
+export type MusicMood = 'prelude' | 'calm' | 'tension' | 'combat' | 'victory';
 
 export interface SfxOptions {
   /** 0..1, moltiplica il volume dell'effetto (default 1). */

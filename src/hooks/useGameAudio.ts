@@ -49,7 +49,7 @@ export function useAudioUnlock(): void {
 }
 
 function moodFor(game: GameState | null): MusicMood {
-  if (!game) return 'calm';
+  if (!game) return 'prelude';   // titolo, prologo, lobby
   if (game.winner) return 'victory';
   if (game.pendingAttack) return 'combat';
   if (game.phase === 'ATTACK') return 'tension';

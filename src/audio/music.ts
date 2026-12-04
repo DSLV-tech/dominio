@@ -29,6 +29,7 @@ type Layer = 'pad' | 'bass' | 'brush' | 'drum' | 'ostinato';
 const LAYERS: readonly Layer[] = ['pad', 'bass', 'brush', 'drum', 'ostinato'];
 
 const MIX: Readonly<Record<MusicMood, Readonly<Record<Layer, number>>>> = {
+  prelude: { pad: 0.6,  bass: 0.22, brush: 0,    drum: 0,    ostinato: 0 },
   calm:    { pad: 0.55, bass: 0.4,  brush: 0.22, drum: 0,    ostinato: 0 },
   tension: { pad: 0.42, bass: 0.5,  brush: 0.32, drum: 0.18, ostinato: 0.22 },
   combat:  { pad: 0.3,  bass: 0.42, brush: 0.3,  drum: 0.6,  ostinato: 0.5 },
@@ -40,7 +41,7 @@ export class MusicDirector {
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextBeatTime = 0;
   private beatIndex = 0;
-  private mood: MusicMood = 'calm';
+  private mood: MusicMood = 'prelude';
   private moodSince = 0;
 
   private readonly ctx: AudioContext;
@@ -108,13 +109,15 @@ export class MusicDirector {
     // basso: fondamentale sui tempi forti, "walking" quando c'è tensione
     const walking = this.mood === 'tension' || this.mood === 'combat';
     if (walking || beatInBar % 2 === 0) this.pluck(walking ? chord.walk[beatInBar]! : chord.root, t);
-    // spazzole: 2 e 4 (swing); crome con la tensione
-    if (beatInBar % 2 === 1) this.brush(t, 0.5);
-    this.brush(t + BEAT * 0.66, walking ? 0.35 : 0.18);
-    // timpani e ostinato — a strato muto da qualche secondo non si creano nemmeno i nodi
-    // (meno lavoro per la CPU del telefono; la dissolvenza in uscita ha già finito)
+    // spazzole, timpani e ostinato: a strato muto da qualche secondo non si creano
+    // nemmeno i nodi (meno lavoro per la CPU del telefono; la dissolvenza in uscita ha già finito)
     const settled = t - this.moodSince > 5;
     const mix = MIX[this.mood];
+    // spazzole: 2 e 4 (swing); crome con la tensione
+    if (mix.brush > 0 || !settled) {
+      if (beatInBar % 2 === 1) this.brush(t, 0.5);
+      this.brush(t + BEAT * 0.66, walking ? 0.35 : 0.18);
+    }
     if (mix.drum > 0 || !settled) {
       this.drum(t, beatInBar === 0 ? 1 : 0.55);
       if (beatInBar === 3) this.drum(t + BEAT * 0.5, 0.4);

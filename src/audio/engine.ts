@@ -69,7 +69,7 @@ const perceptual = (v: number): number => Math.max(0, Math.min(1, v)) ** 2;
 class AudioEngine {
   private graph: Graph | null = null;
   private settings: AudioSettings = { muted: false, music: 0.6, sfx: 0.8 };
-  private mood: MusicMood = 'calm';
+  private mood: MusicMood = 'prelude';
   /** Anti-raffica: lo stesso effetto non riparte prima di N ms. */
   private readonly lastPlayed = new Map<SfxName, number>();
 
