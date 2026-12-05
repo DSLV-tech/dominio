@@ -207,6 +207,13 @@ function CombatSequence({ game, attack, onContinue }: CombatSequenceProps) {
   useEffect(() => { setCombatStage(stage); }, [stage, setCombatStage]);
   useEffect(() => () => setCombatStage(null), [setCombatStage]);
 
+  // arena 3D a schermo: la plancia sotto si ferma (una sola scena da disegnare)
+  const setArenaOpen = useUIStore(s => s.setArenaOpen);
+  useEffect(() => {
+    setArenaOpen(open && use3D);
+    return () => setArenaOpen(false);
+  }, [open, use3D, setArenaOpen]);
+
   const done = stage === 'result';
   const skip = useCallback(() => setSeq(prev => (prev ? { ...prev, skipToken: prev.skipToken + 1 } : prev)), []);
 

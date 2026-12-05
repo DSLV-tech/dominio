@@ -6,8 +6,10 @@
 import { useSettingsStore } from '../../store/settingsStore';
 import type { GraphicsBudget } from '../../types';
 
-const HIGH: GraphicsBudget = { shadows: true, shadowMapSize: 2048, dpr: [1, 1.75], embers: 90, cars: 26, gulls: true, stars: true };
-const LOW: GraphicsBudget = { shadows: true, shadowMapSize: 1024, dpr: [1, 1.25], embers: 24, cars: 10, gulls: false, stars: false };
+const HIGH: GraphicsBudget = { shadows: true, shadowMapSize: 2048, dpr: [1, 1.75], embers: 90, cars: 26, gulls: true, stars: true,
+  arena: { antialias: true, shadowMapSize: 1024, pointLights: true, fpsCap: null } };
+const LOW: GraphicsBudget = { shadows: true, shadowMapSize: 1024, dpr: [1, 1.25], embers: 24, cars: 10, gulls: false, stars: false,
+  arena: { antialias: false, shadowMapSize: 512, pointLights: false, fpsCap: 30 } };
 
 /** Oggetti costanti: i componenti che li ricevono non si ri-renderizzano a vuoto. */
 export function budgetFor(quality: 'high' | 'low'): GraphicsBudget {
