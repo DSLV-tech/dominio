@@ -18,9 +18,11 @@ interface ImpactBurstProps {
   readonly clockRef: CombatClockRef;
   readonly seed: number;
   readonly color: string;
+  /** Lampo come luce vera; false sulle GPU deboli (restano le scintille). */
+  readonly light?: boolean;
 }
 
-export const ImpactBurst = memo(function ImpactBurst({ clockRef, seed, color }: ImpactBurstProps) {
+export const ImpactBurst = memo(function ImpactBurst({ clockRef, seed, color, light: withLight = true }: ImpactBurstProps) {
   const matRef = useRef<PointsMaterial>(null);
   const lightRef = useRef<PointLight>(null);
 
@@ -81,7 +83,7 @@ export const ImpactBurst = memo(function ImpactBurst({ clockRef, seed, color }: 
           toneMapped={false}
         />
       </points>
-      <pointLight ref={lightRef} position={[0, 0.7, 0]} color={color} intensity={0} distance={4} decay={2} />
+      {withLight && <pointLight ref={lightRef} position={[0, 0.7, 0]} color={color} intensity={0} distance={4} decay={2} />}
     </group>
   );
 });

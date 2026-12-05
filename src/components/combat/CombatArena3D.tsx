@@ -7,8 +7,8 @@
 // fase (onStage) — una manciata di setState per l'intera sequenza.
 // Gli effetti sonori sono agganciati agli stessi istanti dell'immagine.
 
-import { memo, Suspense, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { memo, Suspense, useEffect, useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import { audio } from '../../audio/engine';
 import { COMBAT_MS, stageAt } from '../../data/combatTimeline';
@@ -19,6 +19,8 @@ import { CombatSquad } from './CombatSquad';
 import { ImpactBurst } from './ImpactBurst';
 import { useCombatModels } from './useCombatModels';
 import { ArenaEmblem } from './ArenaEmblem';
+import { PlinthRim } from './PlinthRim';
+import { useGraphicsBudget } from '../board3d/graphics';
 import { BOUNCES, seeded } from './dieMath';
 import { PLINTH_X, dieRestPosition, sideSign, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
 
@@ -154,9 +156,12 @@ interface SceneProps {
   readonly view: CombatView;
   readonly seed: number;
   readonly clockRef: CombatClockRef;
+  readonly pointLights: boolean;
+  readonly attackColor: string;
+  readonly defendColor: string;
 }
 
-function ArenaScene({ view, seed, clockRef }: SceneProps) {
+function ArenaScene({ view, seed, clockRef, pointLights, attackColor, defendColor }: SceneProps) {
   const models = useCombatModels();
   const throws = useMemo(() => planThrows(view, seed), [view, seed]);
   const pairs = Math.min(view.attacker.figures, view.defender.figures);
@@ -168,6 +173,8 @@ function ArenaScene({ view, seed, clockRef }: SceneProps) {
   return (
     <>
       <primitive object={models.arena} />
+      <PlinthRim side="attacker" color={attackColor} />
+      <PlinthRim side="defender" color={defendColor} />
       {view.attacker.faction && <ArenaEmblem faction={view.attacker.faction} position={[-1.05, 0.1, -2.05]} />}
       {view.defender.faction && <ArenaEmblem faction={view.defender.faction} position={[1.05, 0.1, -2.05]} />}
 
@@ -195,33 +202,45 @@ function ArenaScene({ view, seed, clockRef }: SceneProps) {
         <CombatSquad side="defender" template={defTpl} neutral={!view.defender.faction} fallen={view.defender.fallen}
           pairs={pairs} celebrates={!view.conquered} clockRef={clockRef} />
       )}
-      <ImpactBurst clockRef={clockRef} seed={seed} color={sparkColor} />
+      <ImpactBurst clockRef={clockRef} seed={seed} color={sparkColor} light={pointLights} />
     </>
   );
 }
 
-function Lights({ attackColor, defendColor }: { readonly attackColor: string; readonly defendColor: string }) {
+interface LightsProps {
+  readonly attackColor: string;
+  readonly defendColor: string;
+  readonly shadowMapSize: number;
+  /** false (GPU deboli): solo cielo e sole, un po' più forti al posto dei lampioni. */
+  readonly pointLights: boolean;
+}
+
+function Lights({ attackColor, defendColor, shadowMapSize, pointLights }: LightsProps) {
   return (
     <>
-      <hemisphereLight args={['#a9bde0', '#2a2018', 0.9]} />
+      <hemisphereLight args={['#a9bde0', '#2a2018', pointLights ? 0.9 : 1.35]} />
       <directionalLight
         position={[2.5, 6, 3.5]}
-        intensity={1.6}
+        intensity={pointLights ? 1.6 : 2}
         color="#ffe2bf"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-camera-left={-4}
         shadow-camera-right={4}
         shadow-camera-top={4}
         shadow-camera-bottom={-4}
         shadow-bias={-0.0004}
       />
-      {/* lampioni */}
-      <pointLight position={[-2.0, 2.0, -2.0]} color="#ffc76e" intensity={5} distance={6} decay={2} />
-      <pointLight position={[2.0, 2.0, -2.0]} color="#ffc76e" intensity={5} distance={6} decay={2} />
-      {/* luci di fazione dietro gli schieramenti */}
-      <pointLight position={[-PLINTH_X - 0.6, 1.4, 0.8]} color={attackColor} intensity={3} distance={4} decay={2} />
-      <pointLight position={[PLINTH_X + 0.6, 1.4, 0.8]} color={defendColor} intensity={3} distance={4} decay={2} />
+      {pointLights && (
+        <>
+          {/* lampioni */}
+          <pointLight position={[-2.0, 2.0, -2.0]} color="#ffc76e" intensity={5} distance={6} decay={2} />
+          <pointLight position={[2.0, 2.0, -2.0]} color="#ffc76e" intensity={5} distance={6} decay={2} />
+          {/* luci di fazione dietro gli schieramenti */}
+          <pointLight position={[-PLINTH_X - 0.6, 1.4, 0.8]} color={attackColor} intensity={3} distance={4} decay={2} />
+          <pointLight position={[PLINTH_X + 0.6, 1.4, 0.8]} color={defendColor} intensity={3} distance={4} decay={2} />
+        </>
+      )}
     </>
   );
 }
@@ -248,6 +267,26 @@ export interface CombatArena3DProps {
   readonly onReady?: () => void;
 }
 
+/**
+ * Tetto ai fotogrammi (GPU deboli): con frameloop "demand" si chiede un
+ * fotogramma solo ogni 1/fps s. L'orologio dello scontro avanza col tempo vero
+ * (delta), quindi la scaletta e i suoni restano agli stessi istanti.
+ */
+function FrameCap({ fps }: { readonly fps: number }) {
+  const invalidate = useThree(s => s.invalidate);
+  useEffect(() => {
+    const step = 1000 / fps;
+    let last = -Infinity;
+    let raf = requestAnimationFrame(function tick(now) {
+      raf = requestAnimationFrame(tick);
+      // margine di 2 ms: a 60 Hz i rAF arrivano ogni ~16,7 ms, non esattamente
+      if (now - last >= step - 2) { last = now; invalidate(); }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [fps, invalidate]);
+  return null;
+}
+
 /** Segnala il primo fotogramma della scena: dentro il gruppo con la chiave della vista. */
 function FirstFrame({ onReady }: { readonly onReady?: () => void }) {
   const sent = useRef(false);
@@ -269,22 +308,26 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
   const sounds = useMemo(() => planSounds(view, throws), [view, throws]);
   const atkColor = view.attacker.faction ? FACTION_DEFINITIONS[view.attacker.faction].color : '#8b9099';
   const defColor = view.defender.faction ? FACTION_DEFINITIONS[view.defender.faction].color : '#8b9099';
+  const budget = useGraphicsBudget();
+  const { fpsCap, pointLights } = budget.arena;
+  // l'antialias si decide alla creazione del contesto WebGL: vale la qualità di quel momento
 
   return (
     <Canvas
       className="arena3d__canvas"
       shadows
-      dpr={[1, 1.75]}
+      dpr={[budget.dpr[0], budget.dpr[1]]}
       camera={{ position: [CAM_FROM.x, CAM_FROM.y, CAM_FROM.z], fov: 38, near: 0.1, far: 60 }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
-      frameloop={active ? 'always' : 'never'}
+      gl={{ antialias: budget.arena.antialias, powerPreference: 'high-performance' }}
+      frameloop={!active ? 'never' : fpsCap ? 'demand' : 'always'}
     >
+      {active && fpsCap && <FrameCap fps={fpsCap} />}
       <color attach="background" args={['#0b0d10']} />
       <fog attach="fog" args={['#0b0d10', 7, 15]} />
-      <Lights attackColor={atkColor} defendColor={defColor} />
+      <Lights attackColor={atkColor} defendColor={defColor} shadowMapSize={budget.arena.shadowMapSize} pointLights={pointLights} />
       <Suspense fallback={null}>
         <group key={sceneKey}>
-          <ArenaScene view={view} seed={seed} clockRef={clockRef} />
+          <ArenaScene view={view} seed={seed} clockRef={clockRef} pointLights={pointLights} attackColor={atkColor} defendColor={defColor} />
           {/* l'orologio parte solo a modelli caricati */}
           <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} onStage={onStage} />
           <FirstFrame onReady={onReady} />
