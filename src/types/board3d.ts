@@ -67,4 +67,13 @@ export interface GraphicsBudget {
   readonly cars: number;
   readonly gulls: boolean;
   readonly stars: boolean;
+  /** Arena dello scontro (CombatArena3D): canvas a parte, con le sue misure. */
+  readonly arena: {
+    readonly antialias: boolean;
+    readonly shadowMapSize: 512 | 1024;
+    /** Lampioni, luci di fazione e lampo d'impatto: le luci più costose per pixel. */
+    readonly pointLights: boolean;
+    /** Fotogrammi al secondo massimi; null = quelli dello schermo. */
+    readonly fpsCap: number | null;
+  };
 }

@@ -8,6 +8,7 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import { useSettingsStore } from '../../store/settingsStore';
+import { useUIStore } from '../../store/uiStore';
 import { useGraphicsBudget } from './graphics';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import { hasWebGL } from '../common/webgl';
@@ -25,6 +26,8 @@ export function GameBoard3D() {
   const { clearSelection } = useTerritoryInteraction();
   const budget = useGraphicsBudget();
   const setDegraded = useSettingsStore(s => s.setDegraded);
+  // durante lo scontro l'arena copre la plancia: niente seconda scena da ridisegnare
+  const arenaOpen = useUIStore(s => s.arenaOpen);
   // contenitore fisso delle etichette HTML (vedi StableHtml)
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -45,6 +48,7 @@ export function GameBoard3D() {
             dpr={[budget.dpr[0], budget.dpr[1]]}
             camera={{ position: [CAMERA_TARGET[0] + CAMERA_OFFSET[0], CAMERA_OFFSET[1], CAMERA_TARGET[2] + CAMERA_OFFSET[2]], fov: CAMERA_FOV, near: 0.5, far: 200 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
+            frameloop={arenaOpen ? 'never' : 'always'}
           >
             <PerformanceMonitor onDecline={() => setDegraded(true)} />
             <Suspense fallback={null}>

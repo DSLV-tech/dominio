@@ -65,6 +65,9 @@ interface UIStore {
   // La CPU la legge per proseguire solo a esito mostrato.
   combatStage: CombatStage | null;
   setCombatStage: (stage: CombatStage | null) => void;
+  /** L'arena 3D copre lo schermo: la plancia 3D sotto smette di disegnare (GameBoard3D). */
+  arenaOpen: boolean;
+  setArenaOpen: (open: boolean) => void;
   /** Dove disegnare la scheda compatta degli scontri fra CPU (sulla mappa o nella fascia del telefono). */
   briefSlot: HTMLElement | null;
   setBriefSlot: (slot: HTMLElement | null) => void;
@@ -167,6 +170,8 @@ export const useUIStore = create<UIStore>((set, get) => ({
 
   combatStage: null,
   setCombatStage: (stage) => set({ combatStage: stage }),
+  arenaOpen: false,
+  setArenaOpen: (arenaOpen) => set({ arenaOpen }),
   briefSlot: null,
   setBriefSlot: (briefSlot) => set({ briefSlot }),
 

@@ -1,26 +1,26 @@
-# Graph Report - dominio-game  (2026-12-04)
+# Graph Report - dominio-game  (2026-12-05)
 
 ## Corpus Check
-- 180 files · ~87,916 words
+- 181 files · ~88,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1287 nodes · 3252 edges · 80 communities (60 shown, 20 thin omitted)
+- 1294 nodes · 3272 edges · 80 communities (62 shown, 18 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.54)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fa1eaa41`
+- Built from commit: `18a4e24b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - layout2d.ts
 - Dominio — migliorie proposte
-- types/index.ts
+- gameStore.ts
 - constants.ts
-- engine.ts
-- zoneLabels.ts
+- types/index.ts
+- BoardScene.tsx
 - compilerOptions
 - compilerOptions
 - package.json
@@ -34,60 +34,60 @@
 - graph.sh
 - SetupScreen.tsx
 - GameMap.tsx
+- narrative.ts
 - data/index.ts
-- AudioEngine
 - Territory3D.tsx
 - Traffic.tsx
 - App.tsx
-- CombatSquad.tsx
+- arenaLayout.ts
 - CombatArena3D.tsx
-- combatTimeline.ts
-- traffic.ts
 - CombatModal.tsx
+- traffic.ts
+- GameBoard3D.tsx
 - storyStore.ts
+- PlayerPanel.tsx
+- AttackPanel.tsx
+- PhaseBar.tsx
 - engine/index.ts
-- install.ts
-- music.ts
-- sfx.ts
 - TerritoryBadge.tsx
 - TerritoryNode.tsx
-- MusicDirector
-- CombatDie.tsx
+- engine.ts
+- CombatSquad.tsx
 - useGameStore
-- BoardScene.tsx
-- AttackPanel.tsx
-- FactionId
-- PhaseBar.tsx
-- ai.ts
-- engine/combat.ts
-- BoardEnvironment.tsx
-- ZoneOutline.tsx
-- AudioControls.tsx
-- useStageCursorSide.ts
+- MapDock.tsx
 - Sidebar.tsx
+- FactionId
+- FACTION_DEFINITIONS
+- CityLife.tsx
+- ai.ts
+- BoardEnvironment.tsx
+- install.ts
+- RoomScreen.tsx
+- useGameAudio.ts
+- simulate.ts
 - CombatDice2D.tsx
 - Dominio — note per Claude
-- story-check.ts
+- events.ts
 - types.ts
 - firebase-setup.sh
 - deploy.sh
 - models.sh
 - vite-env.d.ts
-- TroopFigures.tsx
-- useGameAudio.ts
+- settingsStore.ts
+- useStoryStore
 - onlineStore.ts
-- simulate.ts
+- control.ts
+- barricade.ts
+- reinforcements.ts
 - @types/react-dom
-- events.ts
 - eslint-plugin-react-hooks
 - compress-models.sh
-- ArenaEmblem.tsx
+- CombatClockRef
 - globals
 - layout.spec.ts
 - rules-check.ts
 - @types/three
 - online.spec.ts
-- barricade.ts
 - @playwright/test
 - @types/node
 - typescript
@@ -101,7 +101,7 @@
 4. `FactionId` - 39 edges
 5. `PlayerId` - 32 edges
 6. `TERRITORY_DEFINITIONS` - 26 edges
-7. `useUIStore` - 23 edges
+7. `useUIStore` - 25 edges
 8. `FACTION_DEFINITIONS` - 22 edges
 9. `compilerOptions` - 21 edges
 10. `useStoryStore` - 20 edges
@@ -121,7 +121,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (80 total, 20 thin omitted)
+## Communities (80 total, 18 thin omitted)
 
 ### Community 0 - "layout2d.ts"
 Cohesion: 0.16
@@ -131,21 +131,21 @@ Nodes (16): ConnectionLines, LineTone, Props, BENDS, CONNECTION_ROUTES, Connecti
 Cohesion: 0.13
 Nodes (14): 10. Test automatici del layout sui telefoni — medio, M, 11. Online: la partita non si ferma se esce chi ha creato la stanza — medio, L, 12. Rifiniture — basso, S, 1. Salvataggio automatico della partita e «Continua» — alto, M, 2. Probabilità di vittoria nel pannello d'attacco — alto, M, 3. Colori delle fazioni leggibili per i daltonici — alto, S, 4. Parametri di bilanciamento in un modulo — alto, S, 5. Lint a zero e controlli a ogni push — medio, S (+6 more)
 
-### Community 2 - "types/index.ts"
-Cohesion: 0.06
-Nodes (87): ConnectionArcs, ConnectionArcsProps, FlowingArc, FlowingArcProps, Territory3DProps, ZoneOutlineProps, CombatSequenceProps, SequenceState (+79 more)
+### Community 2 - "gameStore.ts"
+Cohesion: 0.18
+Nodes (14): AIAttackDecision, AIEventDecision, EventCardContext, checkElimination(), checkPoliticalControl(), checkTotalDomination(), checkVictory(), getEliminatedPlayerIds() (+6 more)
 
 ### Community 3 - "constants.ts"
-Cohesion: 0.15
-Nodes (17): IntroState, SavedView, UP, cameraView, CITY_CENTER, fitDistance(), OFFSET_LENGTH, PORTRAIT_TARGET (+9 more)
+Cohesion: 0.11
+Nodes (23): IntroState, SavedView, UP, cameraView, CITY_CENTER, fitDistance(), OFFSET_LENGTH, PORTRAIT_TARGET (+15 more)
 
-### Community 4 - "engine.ts"
-Cohesion: 0.20
-Nodes (11): audio, AudioContextCtor, getAudioContextCtor(), Graph, isIOS(), makeSilentWavUrl(), NavigatorWithSession, perceptual() (+3 more)
+### Community 4 - "types/index.ts"
+Cohesion: 0.07
+Nodes (70): ConnectionArcs, ConnectionArcsProps, FlowingArc, FlowingArcProps, Territory3DProps, ZoneOutlineProps, CombatSequenceProps, EventActor (+62 more)
 
-### Community 5 - "zoneLabels.ts"
-Cohesion: 0.19
-Nodes (15): framingCamera(), isPortraitView(), BADGE_OFFSET, Box, clearance(), inside(), LABEL, LabelEdge (+7 more)
+### Community 5 - "BoardScene.tsx"
+Cohesion: 0.10
+Nodes (28): TERRITORY_IDS, ZONE_IDS, CameraRig, framingCamera(), isPortraitView(), Territory3D, BADGE_OFFSET, Box (+20 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.07
@@ -164,8 +164,8 @@ Cohesion: 0.10
 Nodes (21): draco3dgltf, eslint, @eslint/js, eslint-plugin-react-refresh, @gltf-transform/core, @gltf-transform/extensions, devDependencies, draco3dgltf (+13 more)
 
 ### Community 10 - "CardHandPanel.tsx"
-Cohesion: 0.12
-Nodes (22): CardHand, EMPTY_HAND, CardInsignia, CardInsigniaProps, METAL_STOPS, CardMetal, evaluateSet(), INSTANT_EVENTS (+14 more)
+Cohesion: 0.08
+Nodes (29): AppCrash(), CardHand, EMPTY_HAND, CardInsignia, CardInsigniaProps, METAL_STOPS, CardMetal, evaluateSet() (+21 more)
 
 ### Community 11 - "dependencies"
 Cohesion: 0.13
@@ -184,196 +184,204 @@ Cohesion: 0.24
 Nodes (9): CoachMark, COACH_STEPS, CoachContext, CoachStep, COACH_STEP_IDS, CoachStepId, Persisted, TutorialStore (+1 more)
 
 ### Community 17 - "SetupScreen.tsx"
-Cohesion: 0.09
-Nodes (30): GameScreen(), JoinScreen(), applyPatch(), Control, CONTROL_OPTIONS, COUNT_OPTIONS, COUNT_OPTIONS_COMPACT, displayName() (+22 more)
+Cohesion: 0.10
+Nodes (27): JoinScreen(), applyPatch(), Control, CONTROL_OPTIONS, COUNT_OPTIONS, COUNT_OPTIONS_COMPACT, displayName(), Dossier (+19 more)
 
 ### Community 18 - "GameMap.tsx"
 Cohesion: 0.12
 Nodes (18): Backdrop, Cartouche, Legend, MapDefs, WAVE_PATHS, ZoneHeader, ZonePanel, ZonePanelProps (+10 more)
 
-### Community 19 - "data/index.ts"
+### Community 19 - "narrative.ts"
+Cohesion: 0.16
+Nodes (20): actForRound(), EVENT_ARTICLES, STORY_ACTS, actNumber(), beatToDispatch(), capitalize(), detectStoryBeats(), factionOf() (+12 more)
+
+### Community 20 - "data/index.ts"
 Cohesion: 0.06
-Nodes (53): FRAME_SIDE_MATERIAL, GLOW_MATERIAL, isFactionId(), lowerGoldTrim(), prepareModel(), ShadowFlags, splitSeaSides(), useBoardModels() (+45 more)
+Nodes (54): FRAME_SIDE_MATERIAL, GLOW_MATERIAL, isFactionId(), lowerGoldTrim(), prepareModel(), ShadowFlags, splitSeaSides(), useBoardModels() (+46 more)
 
 ### Community 21 - "Territory3D.tsx"
 Cohesion: 0.12
 Nodes (17): ConquestPulse, ConquestPulseProps, HEX_RADIUS, HEX_SKIRT_DEPTH, HEX_TOP_RADIUS, NEUTRAL_COLOR, PAVING_COLOR, VARIANT_RING (+9 more)
 
 ### Community 22 - "Traffic.tsx"
-Cohesion: 0.06
-Nodes (44): Boat, BoatProps, Boats, BoatsProps, HullStyle, STYLE, WAKE, CityLife (+36 more)
+Cohesion: 0.11
+Nodes (20): Gulls, GullSpec, GullsProps, WING, mulberry32(), pick(), Rng, smoothstep() (+12 more)
 
 ### Community 23 - "App.tsx"
-Cohesion: 0.11
-Nodes (18): App(), GameBoard3D, loadBoard3D(), MAP_MODES, MAP_MODES_SHORT, CombatBriefSlot, ConfirmDialog(), ConfirmDialogProps (+10 more)
+Cohesion: 0.12
+Nodes (16): GameBoard3D, GameScreen(), MAP_MODES, MAP_MODES_SHORT, ConfirmDialog(), ConfirmDialogProps, OccupyDialog, subscribe() (+8 more)
 
-### Community 24 - "CombatSquad.tsx"
-Cohesion: 0.16
-Nodes (17): collectMaterials(), CombatClock, DIE_COLUMN_X, dieRestPosition(), dieRowZ(), FIGURE_SCALE, figureHome(), figureTarget() (+9 more)
+### Community 24 - "arenaLayout.ts"
+Cohesion: 0.15
+Nodes (17): collectMaterials(), CombatClock, DIE_COLUMN_X, DIE_SIZE, dieRestPosition(), dieRowZ(), FIGURE_SCALE, figureHome() (+9 more)
 
 ### Community 25 - "CombatArena3D.tsx"
-Cohesion: 0.13
-Nodes (14): CombatClockRef, CAM_CLASH, CAM_FROM, CAM_TO, ClockDriver(), ClockDriverProps, CombatArena3D, LOOK (+6 more)
+Cohesion: 0.11
+Nodes (15): ArenaScene(), CAM_CLASH, CAM_FROM, CAM_TO, ClockDriver(), CombatArena3D, LightsProps, LOOK (+7 more)
 
-### Community 26 - "combatTimeline.ts"
-Cohesion: 0.38
-Nodes (4): AI_COMBAT_SPEED, AI_RESULT_HOLD_MS, combatDurationMs(), REDUCED_MOTION_SPEED
+### Community 26 - "CombatModal.tsx"
+Cohesion: 0.14
+Nodes (18): buildCombatView(), diceVerdicts(), BlitzSummary, CombatArena3D, CombatBrief, CombatModal, CombatSequence(), DiceTally (+10 more)
 
 ### Community 27 - "traffic.ts"
 Cohesion: 0.09
 Nodes (15): ref_node_fs, Anchor, board, caster, ELEVATED, ids, io, LIGHTHOUSE_XZ (+7 more)
 
-### Community 28 - "CombatModal.tsx"
-Cohesion: 0.06
-Nodes (43): AppCrash(), src_components_board3d_board3d, Board3DFallback, Board3DFallbackProps, BoardLoadingOverlay, GameBoard3D(), budgetFor(), HIGH (+35 more)
+### Community 28 - "GameBoard3D.tsx"
+Cohesion: 0.13
+Nodes (20): src_components_board3d_board3d, Board3DFallback, Board3DFallbackProps, BoardLoadingOverlay, BoardScene(), GameBoard3D(), budgetFor(), HIGH (+12 more)
 
 ### Community 29 - "storyStore.ts"
-Cohesion: 0.17
-Nodes (17): ActInterlude, PrologueScreen(), StoryArt, StoryArtProps, TitleScreen(), PROLOGUE, useAutosave(), clearSavedGame() (+9 more)
+Cohesion: 0.26
+Nodes (12): cssVars(), TitleScreen(), useAutosave(), clearSavedGame(), continueSavedGame(), isSavedGame(), loadSavedGame(), SavedGame (+4 more)
 
-### Community 30 - "engine/index.ts"
-Cohesion: 0.30
-Nodes (12): baseReinforcements(), calculateReinforcements(), factionBonus(), scioperoPenalty(), setCashBonus(), zoneBonus(), checkElimination(), checkPoliticalControl() (+4 more)
+### Community 30 - "PlayerPanel.tsx"
+Cohesion: 0.33
+Nodes (4): PlayerPanel, PlayerRow, PlayerRowProps, PlayerStats
 
-### Community 31 - "install.ts"
-Cohesion: 0.23
-Nodes (11): InstallHint, BeforeInstallPromptEvent, current(), InstallState, isIOS(), isStandalone(), listeners, notify() (+3 more)
+### Community 31 - "AttackPanel.tsx"
+Cohesion: 0.11
+Nodes (14): effects, fromId, AttackPanelProps, DiceChoice, MODE_OPTIONS, MODE_OPTIONS_SHORT, OddsChips, TargetOdds (+6 more)
 
-### Community 32 - "music.ts"
-Cohesion: 0.18
-Nodes (9): Layer, LAYERS, MIX, PROGRESSION, VICTORY_PAD, TimedSfx, MusicMood, SfxName (+1 more)
+### Community 32 - "PhaseBar.tsx"
+Cohesion: 0.15
+Nodes (14): TroopStepper, TroopStepperProps, BarricadeButton, FastForward, PhaseBar, PhaseStepper, TurnIdentity, canStillBarricade() (+6 more)
 
-### Community 33 - "sfx.ts"
-Cohesion: 0.24
-Nodes (9): bell(), brass(), midi(), NoiseSpec, playSfx(), SFX, SfxFn, tone() (+1 more)
+### Community 33 - "engine/index.ts"
+Cohesion: 0.22
+Nodes (20): AttackOrderContext, AttackValidationResult, clampAttackDice(), CombatRoll, defenseBonus(), MAX_BLITZ_ROUNDS, maxAttackDice(), maxDefendDice() (+12 more)
 
 ### Community 34 - "TerritoryBadge.tsx"
 Cohesion: 0.25
 Nodes (8): TerritoryBadge, TroopDeltaChip(), Z_IDLE, Z_NAMED, formatDelta(), TROOP_DELTA_MS, TroopDelta, useTroopDelta()
 
 ### Community 35 - "TerritoryNode.tsx"
-Cohesion: 0.22
-Nodes (8): BarricadeGlyph, BarricadeIcon, FactionMark, NodeVariant, Props, TerritoryNode, VARIANT_TEXT, TerritoryDefinition
+Cohesion: 0.20
+Nodes (9): BarricadeGlyph, BarricadeIcon, NODE_W, FactionMark, NodeVariant, Props, TerritoryNode, VARIANT_TEXT (+1 more)
 
-### Community 37 - "CombatDie.tsx"
-Cohesion: 0.15
-Nodes (14): DIE_SIZE, BLACK, CombatDie, LOSE_TINT, WHITE, WIN_GLOW, bounceHeight(), BOUNCES (+6 more)
+### Community 36 - "engine.ts"
+Cohesion: 0.06
+Nodes (39): audio, AudioContextCtor, AudioEngine, getAudioContextCtor(), Graph, isIOS(), isRunning(), makeSilentWavUrl() (+31 more)
+
+### Community 37 - "CombatSquad.tsx"
+Cohesion: 0.12
+Nodes (17): BLACK, CombatDie, LOSE_TINT, WHITE, WIN_GLOW, CombatSquad, Figure, NEUTRAL_TINT (+9 more)
 
 ### Community 38 - "useGameStore"
-Cohesion: 0.19
-Nodes (22): OccupyBody(), OccupyDialog, absentSeats(), autopilotHere(), AWAY_MS, controllerUid(), cpuDriverUid(), drivesIndex() (+14 more)
+Cohesion: 0.30
+Nodes (14): absentSeats(), autopilotHere(), controllerUid(), drivesIndex(), isLocalTurn(), viewerId(), NONE, useAbsentSeats() (+6 more)
 
-### Community 39 - "BoardScene.tsx"
-Cohesion: 0.33
-Nodes (9): BoardScene(), TERRITORY_IDS, ZONE_IDS, CameraRig, Territory3D, GameMap(), controlledZones(), useTerritoryInteraction() (+1 more)
+### Community 39 - "MapDock.tsx"
+Cohesion: 0.13
+Nodes (13): EventTargetBar, INSTRUCTION, CardPicker, CardPickerProps, PlayerPicker, PlayerPickerProps, CombatBriefSlot, FactionEmblem (+5 more)
 
-### Community 40 - "AttackPanel.tsx"
-Cohesion: 0.12
-Nodes (11): SegmentedControl, SegmentedControlProps, SegmentOption, TroopStepper, TroopStepperProps, AttackPanelProps, DiceChoice, MODE_OPTIONS (+3 more)
+### Community 40 - "Sidebar.tsx"
+Cohesion: 0.11
+Nodes (16): CardHandPanel, SegmentedControl, SegmentedControlProps, SegmentOption, AudioControls, QUALITY_OPTIONS, SPEED_OPTIONS, VolumeSlider (+8 more)
 
 ### Community 41 - "FactionId"
-Cohesion: 0.22
-Nodes (9): TerritoryBadgeProps, FactionGlyph, FactionGlyphProps, GLYPHS, DossierProps, FactionPickerProps, PlayerDraft, SeatDraft (+1 more)
+Cohesion: 0.18
+Nodes (11): Case, TerritoryBadgeProps, ArenaEmblem(), ArenaEmblemProps, FactionGlyph, FactionGlyphProps, GLYPHS, DossierProps (+3 more)
 
-### Community 42 - "PhaseBar.tsx"
-Cohesion: 0.06
-Nodes (37): EventTargetBar, INSTRUCTION, CardPicker, CardPickerProps, PlayerPicker, PlayerPickerProps, CSSVarName, cssVars() (+29 more)
+### Community 42 - "FACTION_DEFINITIONS"
+Cohesion: 0.18
+Nodes (10): CONDITION_LABELS, VictoryModal, ChroniclePanel, DispatchItem, TONE_LABEL, ALL_FACTION_IDS, FACTION_DEFINITIONS, CHRONICLER (+2 more)
 
-### Community 43 - "ai.ts"
-Cohesion: 0.23
-Nodes (20): AIAction, aiChooseAttack(), aiChooseBarricade(), aiChooseEvent(), aiChooseMovement(), aiChooseOccupation(), aiChooseReinforcement(), AIMovementDecision (+12 more)
-
-### Community 44 - "engine/combat.ts"
+### Community 43 - "CityLife.tsx"
 Cohesion: 0.11
-Nodes (28): Case, effects, fromId, targetsWithOdds(), TERRITORY_DEFINITIONS, AttackOrderContext, AttackValidationResult, clampAttackDice() (+20 more)
+Nodes (17): Boat, BoatProps, Boats, BoatsProps, HullStyle, STYLE, WAKE, CityLife (+9 more)
+
+### Community 44 - "ai.ts"
+Cohesion: 0.14
+Nodes (28): chronicle, GAMES, kinds, lastChronicle, perGame, PLAYERS, seen, AI_MAX_ATTACKS_PER_TURN (+20 more)
 
 ### Community 45 - "BoardEnvironment.tsx"
-Cohesion: 0.29
-Nodes (6): BoardEnvironment, CityGlow, SkyDirector, EMBER_COLOR, EMBER_FIELD, setGlowLevel()
+Cohesion: 0.20
+Nodes (9): BoardEnvironment, CityGlow, SkyDirector, EMBER_COLOR, EMBER_FIELD, skyRuntime, setGlowLevel(), SKY_STATES (+1 more)
 
-### Community 46 - "ZoneOutline.tsx"
+### Community 46 - "install.ts"
+Cohesion: 0.23
+Nodes (11): InstallHint, BeforeInstallPromptEvent, current(), InstallState, isIOS(), isStandalone(), listeners, notify() (+3 more)
+
+### Community 47 - "RoomScreen.tsx"
+Cohesion: 0.19
+Nodes (9): CSSVarName, RoomScreen(), SeatRow, SeatRowProps, ShareLink, ShareLinkProps, inviteLink(), allSeatsTaken() (+1 more)
+
+### Community 48 - "useGameAudio.ts"
 Cohesion: 0.24
-Nodes (9): LABEL_LIFT, LabelPlacement, LABEL_Z, roundedRect(), useZoneGeometry(), ZoneGeometry, ZoneLabel, ZoneLabelProps (+1 more)
+Nodes (10): App(), loadBoard3D(), eliminatedCount(), moodFor(), sfxForTransition(), totalTroops(), useAudioUnlock(), useGameAudio() (+2 more)
 
-### Community 47 - "AudioControls.tsx"
-Cohesion: 0.15
-Nodes (11): AudioControls, QUALITY_OPTIONS, SPEED_OPTIONS, VolumeSlider, VolumeSliderProps, AudioStore, clamp01(), DEFAULTS (+3 more)
-
-### Community 48 - "useStageCursorSide.ts"
-Cohesion: 0.39
-Nodes (7): getServerSnapshot(), getSnapshot(), listeners, onPointerMove(), StageSide, subscribe(), useStageCursorSide()
-
-### Community 49 - "Sidebar.tsx"
-Cohesion: 0.12
-Nodes (16): CardHandPanel, BottomSheet, LABEL, NEXT, SheetLevel, LogPanel, Sidebar, CONDITION_LABELS (+8 more)
+### Community 49 - "simulate.ts"
+Cohesion: 0.22
+Nodes (8): args, GAMES, PLAYERS, positional, results, rounds, Balance, overrideBalance()
 
 ### Community 50 - "CombatDice2D.tsx"
 Cohesion: 0.22
-Nodes (9): CombatArena3DProps, SceneProps, AnimatedDie, AnimatedDieProps, CombatDice2D, CombatDice2DProps, CombatDieProps, CombatView (+1 more)
+Nodes (11): ClockDriverProps, CombatArena3DProps, SceneProps, AnimatedDie, AnimatedDieProps, CombatDice2D, CombatDice2DProps, SequenceState (+3 more)
 
 ### Community 51 - "Dominio — note per Claude"
 Cohesion: 0.18
 Nodes (10): Architettura, Attacco, Bilanciamento, controlli, ripieghi, Comandi, Dominio — note per Claude, Eventi, CPU, grafica, guida, Online (`src/online/`), Parti da qui: grafo Graphify (+2 more)
 
-### Community 52 - "story-check.ts"
-Cohesion: 0.25
-Nodes (7): chronicle, GAMES, kinds, lastChronicle, perGame, PLAYERS, seen
+### Community 52 - "events.ts"
+Cohesion: 0.31
+Nodes (9): addEffect(), canPlayEventCard(), drawEventCards(), drawTerritoryCards(), EventCardResult, NO_TERRITORIES, removeCardFromHand(), resolveEventCard() (+1 more)
 
 ### Community 53 - "types.ts"
 Cohesion: 0.07
 Nodes (29): AuthModule, FirebaseConfig, firebaseTransport, FirestoreModule, isFirebaseConfigured(), load(), Loaded, readConfig() (+21 more)
 
-### Community 58 - "TroopFigures.tsx"
-Cohesion: 0.25
-Nodes (6): FIGURE_ARC, FIGURE_RING, MAX_FIGURES, Placement, TroopFigures, TroopFiguresProps
+### Community 58 - "settingsStore.ts"
+Cohesion: 0.36
+Nodes (9): CPU_DELAY_FACTOR, DEFAULTS, QUALITIES, read(), Settings, SettingsStore, SPEEDS, GraphicsQuality (+1 more)
 
-### Community 59 - "useGameAudio.ts"
-Cohesion: 0.60
-Nodes (5): eliminatedCount(), moodFor(), sfxForTransition(), totalTroops(), useGameAudio()
+### Community 59 - "useStoryStore"
+Cohesion: 0.33
+Nodes (6): ActInterlude, PrologueScreen(), StoryArt, StoryArtProps, PROLOGUE, useStoryStore
 
 ### Community 60 - "onlineStore.ts"
-Cohesion: 0.09
-Nodes (21): RoomScreen(), SeatRow, SeatRowProps, ShareLink, ShareLinkProps, clearInviteFromUrl(), CODE_LENGTH, inviteLink() (+13 more)
+Cohesion: 0.12
+Nodes (12): clearInviteFromUrl(), CODE_LENGTH, LOCAL_PARAM, makeRoomCode(), normalizeRoomCode(), readInviteCode(), OnlineSeat, OnlinePhase (+4 more)
 
-### Community 61 - "simulate.ts"
-Cohesion: 0.20
-Nodes (9): args, GAMES, PLAYERS, positional, results, rounds, Balance, overrideBalance() (+1 more)
-
-### Community 64 - "events.ts"
+### Community 61 - "control.ts"
 Cohesion: 0.31
-Nodes (9): addEffect(), canPlayEventCard(), drawEventCards(), drawTerritoryCards(), EventCardResult, NO_TERRITORIES, removeCardFromHand(), resolveEventCard() (+1 more)
+Nodes (8): AWAY_MS, cpuDriverUid(), HEARTBEAT_MS, presentMembers(), runsAI(), shouldClaimCpu(), STALE_MS, waitingLabel()
 
-### Community 69 - "ArenaEmblem.tsx"
-Cohesion: 0.28
-Nodes (8): ArenaEmblem(), ArenaEmblemProps, Vec3Tuple, DieThrow, CombatSquadProps, FigureProps, EMBLEM_URLS, CombatSide
+### Community 62 - "barricade.ts"
+Cohesion: 0.67
+Nodes (5): barricadeBlocker(), barricadeCost(), barricadeSpots(), buildBarricade(), dropBarricade()
+
+### Community 63 - "reinforcements.ts"
+Cohesion: 0.60
+Nodes (5): baseReinforcements(), calculateReinforcements(), factionBonus(), scioperoPenalty(), zoneBonus()
+
+### Community 69 - "CombatClockRef"
+Cohesion: 0.43
+Nodes (7): CombatClockRef, Vec3Tuple, DieThrow, CombatDieProps, CombatSquadProps, FigureProps, CombatSide
 
 ### Community 75 - "layout.spec.ts"
 Cohesion: 0.38
 Nodes (5): clickNode(), expectClean(), layoutProblems(), SIZES, visibleNodes()
 
-### Community 85 - "barricade.ts"
-Cohesion: 0.67
-Nodes (5): barricadeBlocker(), barricadeCost(), barricadeSpots(), buildBarricade(), dropBarricade()
-
 ## Knowledge Gaps
-- **352 isolated node(s):** `SIZES`, `RoomSnapshot`, `SHORT`, `name`, `private` (+347 more)
+- **354 isolated node(s):** `SIZES`, `RoomSnapshot`, `SHORT`, `name`, `private` (+349 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TerritoryId` connect `types/index.ts` to `layout2d.ts`, `events.ts`, `TerritoryBadge.tsx`, `zoneLabels.ts`, `BoardScene.tsx`, `AttackPanel.tsx`, `FactionId`, `PhaseBar.tsx`, `ai.ts`, `engine/combat.ts`, `ZoneOutline.tsx`, `data/index.ts`, `Territory3D.tsx`, `Traffic.tsx`, `barricade.ts`, `traffic.ts`, `engine/index.ts`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
-- **Why does `MusicDirector` connect `MusicDirector` to `music.ts`, `engine.ts`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `MusicMood` connect `music.ts` to `types/index.ts`, `engine.ts`, `MusicDirector`, `AudioEngine`, `useGameAudio.ts`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `TerritoryId` connect `types/index.ts` to `layout2d.ts`, `engine/index.ts`, `TerritoryBadge.tsx`, `gameStore.ts`, `BoardScene.tsx`, `FactionId`, `ai.ts`, `narrative.ts`, `data/index.ts`, `Territory3D.tsx`, `Traffic.tsx`, `events.ts`, `barricade.ts`, `traffic.ts`, `reinforcements.ts`, `PlayerPanel.tsx`, `AttackPanel.tsx`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `FactionId` connect `FactionId` to `engine/index.ts`, `TerritoryBadge.tsx`, `TerritoryNode.tsx`, `types/index.ts`, `BoardScene.tsx`, `FACTION_DEFINITIONS`, `RoomScreen.tsx`, `SetupScreen.tsx`, `narrative.ts`, `data/index.ts`, `Territory3D.tsx`, `types.ts`, `CombatModal.tsx`, `onlineStore.ts`, `storyStore.ts`, `AttackPanel.tsx`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **What connects `SIZES`, `RoomSnapshot`, `SHORT` to the rest of the system?**
-  _352 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _354 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Dominio — migliorie proposte` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Should `constants.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.10574712643678161 - nodes in this community are weakly interconnected._
 - **Should `types/index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.056380316930775644 - nodes in this community are weakly interconnected._
-- **Should `compilerOptions` be split into smaller, more focused modules?**
-  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06971399387129724 - nodes in this community are weakly interconnected._
+- **Should `BoardScene.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.1010752688172043 - nodes in this community are weakly interconnected._
