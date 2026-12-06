@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Sorgente delle tavole del README (assets/readme/*.webp). Arte da public/ui; le schermate
+     (plancia3d, mappa2d, carte, arena, citta) vanno catturate dal gioco con Playwright e messe
+     accanto a questo file. Esportare ogni <section> a 2x e convertire in WebP. -->
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-0: #0b0d10; --ink-1: #12161c; --ink-2: #1a2029; --line: #2a323e;
+    --sodium: #e8a33d; --paper: #efe7d6; --muted: #8d96a3;
+    --display: 'Oswald', 'Arial Narrow', sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'IBM Plex Mono', Menlo, monospace;
+    --ui: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #333; padding: 40px; display: grid; gap: 40px; justify-content: center; }
+  .board { width: 1200px; background: var(--ink-0); color: var(--paper); overflow: hidden; position: relative; border-radius: 22px; font-family: var(--ui); }
+  .eyebrow { font: 600 15px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sodium); }
+  .gold { background: linear-gradient(180deg, #fff1d2 0%, #f4c983 45%, #e8a33d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ── HERO ── */
+  #hero { height: 560px; }
+  #hero .art { position: absolute; inset: 0; background: url(../../../public/ui/titolo-2k.jpg) 62% 58% / 132% auto no-repeat; }
+  #hero .shade { position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgba(11,13,16,.97) 0%, rgba(11,13,16,.9) 30%, rgba(11,13,16,.35) 58%, rgba(11,13,16,0) 75%),
+      linear-gradient(0deg, rgba(11,13,16,.85) 0%, rgba(11,13,16,0) 28%); }
+  #hero .copy { position: absolute; left: 64px; top: 70px; width: 600px; }
+  #hero h1 { font: 700 132px/1 var(--display); letter-spacing: .16em; margin: 22px 0 6px -4px; filter: drop-shadow(0 0 28px rgba(232,163,61,.35)); }
+  #hero .sub { font: italic 400 34px/1.2 var(--serif); color: #f3e6cb; }
+  #hero .pitch { font: 400 22px/1.45 var(--ui); color: #cfd5dd; margin-top: 22px; width: 520px; }
+  #hero .factions { position: absolute; left: 64px; bottom: 44px; display: flex; gap: 26px; }
+  #hero .f { display: flex; align-items: center; gap: 10px; font: 600 15px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  #hero .f img { width: 46px; height: 46px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+  #hero .meta { position: absolute; right: 48px; bottom: 50px; font: 500 15px/1 var(--mono); letter-spacing: .12em; color: #d9dee5; text-transform: uppercase; text-shadow: 0 1px 6px #000; }
+
+  /* ── CITTÀ ── */
+  #citta { height: 640px; }
+  #citta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  #citta .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,13,16,.92) 0%, rgba(11,13,16,0) 34%); }
+  #citta .cap { position: absolute; left: 48px; bottom: 40px; right: 48px; display: flex; justify-content: space-between; align-items: flex-end; }
+  #citta h2 { font: 600 44px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-top: 12px; }
+  #citta .note { font: italic 400 22px/1.35 var(--serif); color: #e9dcc0; width: 420px; text-align: right; }
+
+  /* ── VETRINA ── */
+  #vetrina { height: 760px; background: radial-gradient(ellipse at 30% 20%, #1c2330 0%, var(--ink-0) 70%); }
+  .shot { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07); background: var(--ink-1); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .label { position: absolute; font: 600 14px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--sodium); background: rgba(11,13,16,.88); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(232,163,61,.35); }
+  #vetrina .s1 { left: 40px;  top: 40px;  width: 720px; height: 432px; }
+  #vetrina .s2 { left: 790px; top: 40px;  width: 370px; height: 534px; }
+  #vetrina .s2 img { object-position: 50% 0; }
+  #vetrina .s3 { left: 40px;  top: 500px; width: 345px; height: 220px; }
+  #vetrina .s4 { left: 410px; top: 500px; width: 350px; height: 220px; }
+  #vetrina .foot { position: absolute; left: 790px; top: 644px; width: 370px; font: italic 400 21px/1.35 var(--serif); color: #e9dcc0; }
+
+  /* ── PERSONAGGI ── */
+  #personaggi { padding: 44px 40px 40px; }
+  #personaggi .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
+  #personaggi h2 { font: 600 40px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-top: 12px; }
+  #personaggi .head p { font: italic 400 22px/1.3 var(--serif); color: #cbbfa6; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { border-radius: 14px; overflow: hidden; background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: inset 0 3px 0 var(--c); }
+  .card .por { position: relative; height: 250px; }
+  .card .por img.p { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .card .por::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, transparent 45%); }
+  .card .por img.e { position: absolute; z-index: 1; right: 12px; top: 12px; width: 52px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
+  .card .body { padding: 2px 18px 20px; }
+  .card .fac { font: 600 24px/1.05 var(--display); letter-spacing: .04em; color: var(--c); text-transform: uppercase; }
+  .card .who { font: 600 18px/1.2 var(--ui); margin-top: 10px; color: #f2f4f7; }
+  .card .role { font: 400 16px/1.3 var(--ui); color: var(--t); opacity: .8; margin-top: 2px; }
+  .card .motto { font: italic 400 20px/1.25 var(--serif); margin-top: 12px; color: #f1e6cf; min-height: 50px; }
+  .card .ab { margin-top: 12px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, var(--c) 40%, transparent); font: 600 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .card .base { font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--t); opacity: .7; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<section class="board" id="hero">
+  <div class="art"></div><div class="shade"></div>
+  <div class="copy">
+    <div class="eyebrow">Strategia territoriale · Castelmora</div>
+    <h1 class="gold">DOMINIO</h1>
+    <div class="sub">La Notte Lunga di Castelmora</div>
+    <p class="pitch">Quattro fazioni si contendono venti territori di una città che brucia. Dadi, carte evento e un mistero da risolvere, notte dopo notte.</p>
+  </div>
+  <div class="factions">
+    <div class="f" style="color:#7cc0ee"><img src="../../../public/ui/stemma_bianchi.png" alt="">Bianchi</div>
+    <div class="f" style="color:#ee8f91"><img src="../../../public/ui/stemma_mano_nera.png" alt="">Mano Nera</div>
+    <div class="f" style="color:#f9ad7d"><img src="../../../public/ui/stemma_strada.png" alt="">Strada</div>
+    <div class="f" style="color:#6fe3c3"><img src="../../../public/ui/stemma_ordine.png" alt="">Ordine</div>
+  </div>
+  <div class="meta">2–4 giocatori · CPU · Online</div>
+</section>
+
+<section class="board" id="citta">
+  <img src="citta.png" alt="">
+  <div class="shade"></div>
+  <div class="cap">
+    <div><div class="eyebrow">Città 3D · Centro Storico</div><h2>Ogni piazza è un fronte</h2></div>
+    <div class="note">Truppe sui piedistalli, auto sulle strade, la sopraelevata che taglia la città in due.</div>
+  </div>
+</section>
+
+<section class="board" id="vetrina">
+  <div class="shot s1"><img src="plancia3d.png" alt=""></div>
+  <div class="label" style="left:56px;top:432px">Plancia 3D</div>
+  <div class="shot s2"><img src="carte.png" alt=""></div>
+  <div class="label" style="left:790px;top:592px">Mano di carte</div>
+  <div class="shot s3"><img src="arena.png" alt="" style="object-position:50% 30%"></div>
+  <div class="label" style="left:56px;top:680px">Scontro</div>
+  <div class="shot s4"><img src="mappa2d.png" alt="" style="object-position:40% 55%"></div>
+  <div class="label" style="left:426px;top:680px">Mappa 2D</div>
+  <p class="foot">Territori, eventi da giocare sui rivali e set di carte da incassare per i rinforzi.</p>
+</section>
+
+<section class="board" id="personaggi">
+  <div class="head">
+    <div><div class="eyebrow">Le fazioni</div><h2>Quattro capi, una sola città</h2></div>
+    <p>Stesso regolamento, strategie diverse.</p>
+  </div>
+  <div class="grid">
+    <div class="card" style="--c:#1987cd;--bg:#06192a;--t:#bce0fe">
+      <div class="por"><img class="p" src="../../../public/ui/personaggi/bianchi.jpg" alt=""><img class="e" src="../../../public/ui/stemma_bianchi.png" alt=""></div>
+      <div class="body"><div class="fac">I Colletti Bianchi</div><div class="who">Ettore Malaspina</div><div class="role">Avvocato, ex vicesindaco</div>
+      <div class="motto">«Ogni firma è un'arma.»</div><div class="ab">Lobbying</div><div class="base">Base: Centro Storico</div></div>
+    </div>
+    <div class="card" style="--c:#cd5f62;--bg:#260f10;--t:#fecdcb">
+      <div class="por"><img class="p" src="../../../public/ui/personaggi/mano-nera.jpg" alt=""><img class="e" src="../../../public/ui/stemma_mano_nera.png" alt=""></div>
+      <div class="body"><div class="fac">La Mano Nera</div><div class="who">Rosaria Calò</div><div class="role">Armatrice, «Donna Rosaria»</div>
+      <div class="motto">«Il porto non dimentica.»</div><div class="ab">Racket</div><div class="base">Base: Porto Vecchio</div></div>
+    </div>
+    <div class="card" style="--c:#f79559;--bg:#261205;--t:#fcd0b7">
+      <div class="por"><img class="p" src="../../../public/ui/personaggi/strada.jpg" alt=""><img class="e" src="../../../public/ui/stemma_strada.png" alt=""></div>
+      <div class="body"><div class="fac">I Figli della Strada</div><div class="who">Nico «Ruggine» Ferraris</div><div class="role">Ex operaio, capo dei palazzoni</div>
+      <div class="motto">«Il cemento è casa nostra.»</div><div class="ab">Radicamento</div><div class="base">Base: Suburbia Est</div></div>
+    </div>
+    <div class="card" style="--c:#40dab2;--bg:#04201a;--t:#b3e8d5">
+      <div class="por"><img class="p" src="../../../public/ui/personaggi/ordine.jpg" alt=""><img class="e" src="../../../public/ui/stemma_ordine.png" alt=""></div>
+      <div class="body"><div class="fac">L'Ordine Civico</div><div class="who">Adele Ventura</div><div class="role">Colonnello in congedo</div>
+      <div class="motto">«Prima l'ordine. Poi la legge.»</div><div class="ab">Barricata</div><div class="base">Base: Colline Residenziali</div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
