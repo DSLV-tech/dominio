@@ -4,7 +4,7 @@
 // righe memoizzate.
 
 import { memo, useMemo } from 'react';
-import { useGameStore } from '../../store/gameStore';
+import { useBoardGame } from '../../hooks/useBoardGame';
 import { FACTION_DEFINITIONS, FACTION_LORE, ZONE_DEFINITIONS } from '../../data';
 import type { GameState, Player, PlayerId, TerritoryId } from '../../types';
 import { cssVars } from '../common/cssVars';
@@ -80,7 +80,7 @@ const PlayerRow = memo(function PlayerRow({ player, stats, isCurrent, share, awa
 });
 
 export const PlayerPanel = memo(function PlayerPanel() {
-  const game = useGameStore(s => s.game);
+  const game = useBoardGame();
   const stats = useMemo(() => (game ? computeStats(game) : null), [game]);
   const absent = useAbsentSeats();
   if (!game || !stats) return null;

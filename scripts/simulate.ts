@@ -7,6 +7,7 @@ import { TERRITORY_CARDS, BALANCE, overrideBalance, type Balance } from '../src/
 import { useGameStore } from '../src/store/gameStore';
 import { planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from '../src/engine';
 import { ALL_FACTION_IDS } from '../src/data';
+import { territoriesBeforeAttack } from '../src/components/combat/combatView';
 import type { GameConfig, PlayerCount } from '../src/types';
 
 const args = process.argv.slice(2);
@@ -58,7 +59,15 @@ for (let g = 0; g < GAMES; g++) {
     for (let k = 0; k < AI_MAX_ATTACKS_PER_TURN; k++) {
       const d = aiChooseAttack(useGameStore.getState().game!, me.id);
       if (!d.shouldAttack || !d.order) break;
-      s.attackTerritory(d.order); s.confirmAttack();
+      const before = useGameStore.getState().game!.territories;
+      s.attackTerritory(d.order);
+      // la mappa ricostruisce lo stato di prima dell'attacco finché i dadi non hanno parlato
+      const after = useGameStore.getState().game!;
+      if (after.pendingAttack && JSON.stringify(territoriesBeforeAttack(after.territories, after.pendingAttack)) !== JSON.stringify(before)) {
+        console.error('territoriesBeforeAttack non ricostruisce lo stato di prima dell\'attacco', after.pendingAttack);
+        process.exit(1);
+      }
+      s.confirmAttack();
       const occ = useGameStore.getState().game!.pendingOccupation;
       if (occ) s.occupy(occ.min);
     }

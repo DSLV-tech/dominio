@@ -55,3 +55,25 @@ export function buildCombatView(game: GameState, attack: PendingAttack, reducedM
 export function factionLabel(f: FactionId | null): string {
   return f ?? 'NEUTRO';
 }
+
+/**
+ * Territori com'erano prima dell'attacco, ricavati dall'esito: lo stato di
+ * gioco cambia appena i dadi sono decisi, ma la mappa deve mostrarlo solo
+ * quando lo scontro arriva all'esito. A conquista avvenuta i difensori sono
+ * caduti tutti (`defenderLosses`) e le truppe entrate (CPU comprese le extra)
+ * vengono tutte dalla fonte.
+ */
+export function territoriesBeforeAttack(territories: GameState['territories'], attack: PendingAttack): GameState['territories'] {
+  const from = territories[attack.fromId];
+  const to = territories[attack.toId];
+  return {
+    ...territories,
+    [attack.fromId]: {
+      ...from,
+      troops: from.troops + attack.attackerLosses + (attack.conquered ? to.troops : 0),
+    },
+    [attack.toId]: attack.conquered
+      ? { ...to, ownerId: attack.defenderId ?? null, troops: attack.defenderLosses }
+      : { ...to, troops: to.troops + attack.defenderLosses },
+  };
+}

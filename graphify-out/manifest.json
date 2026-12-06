@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "scripts/simulate.ts": {
-    "mtime": 1796163679.8295362,
-    "ast_hash": "d046caacf4f99aae47564d6cab795726",
+    "mtime": 1796524625.5045846,
+    "ast_hash": "16d7a5a8b90e3497282486bc96c7bc3f",
     "semantic_hash": ""
   },
   "scripts/story-check.ts": {
@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "src/components/board3d/BoardScene.tsx": {
-    "mtime": 1796364481.1763577,
-    "ast_hash": "28859b1951430566b7735b925192b8bb",
+    "mtime": 1796524581.4697847,
+    "ast_hash": "0332a578a18fae7342eb28e55067616d",
     "semantic_hash": ""
   },
   "src/components/board3d/CameraRig.tsx": {
@@ -60,7 +60,7 @@
     "semantic_hash": ""
   },
   "src/components/board3d/GameBoard3D.tsx": {
-    "mtime": 1796435608.0099711,
+    "mtime": 1796515195.0694811,
     "ast_hash": "d3325c25fc19c908335ee9e8c5a4e1a3",
     "semantic_hash": ""
   },
@@ -130,8 +130,8 @@
     "semantic_hash": ""
   },
   "src/components/hud/PlayerPanel.tsx": {
-    "mtime": 1796260238.2649932,
-    "ast_hash": "f6223d8180e9aed3ec4d38e697238bb2",
+    "mtime": 1796524581.471468,
+    "ast_hash": "16f47a622a2848b09233222a05f9e494",
     "semantic_hash": ""
   },
   "src/components/hud/Sidebar.tsx": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "src/components/map/GameMap.tsx": {
-    "mtime": 1796258256.3265965,
-    "ast_hash": "98bac3f453374177fb5988f25c6a9bc8",
+    "mtime": 1796524589.0584192,
+    "ast_hash": "404208cbee6fa0e3f9d16354327dcd4a",
     "semantic_hash": ""
   },
   "src/components/map/TerritoryNode.tsx": {
@@ -155,7 +155,7 @@
     "semantic_hash": ""
   },
   "src/components/modals/CombatModal.tsx": {
-    "mtime": 1796435608.0077999,
+    "mtime": 1796515195.0753253,
     "ast_hash": "dde91fad50c30e90ebba1b8726fbbf29",
     "semantic_hash": ""
   },
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "src/components/story/TerritoryInfoCard.tsx": {
-    "mtime": 1792681036.3055434,
-    "ast_hash": "6b434ab40e35446706092c7a9a14ee00",
+    "mtime": 1796524589.0604088,
+    "ast_hash": "c02e5bf33ac7113c1c62854c776a4d5b",
     "semantic_hash": ""
   },
   "src/data/board3d.json": {
@@ -295,12 +295,12 @@
     "semantic_hash": ""
   },
   "src/store/uiStore.ts": {
-    "mtime": 1796435608.0048583,
+    "mtime": 1796515195.076592,
     "ast_hash": "64c47152975b4deea2804368c48d9b6d",
     "semantic_hash": ""
   },
   "src/types/board3d.ts": {
-    "mtime": 1796435619.8293335,
+    "mtime": 1796515195.0774903,
     "ast_hash": "3cea6a840b94c778cef6d8d7f095a1f2",
     "semantic_hash": ""
   },
@@ -355,8 +355,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796437358.2548835,
-    "ast_hash": "c240e2fb2a79256567715233467def1d",
+    "mtime": 1796524708.051286,
+    "ast_hash": "8b82c68e37c8c3f64d4539cc5f919b98",
     "semantic_hash": ""
   },
   "README.md": {
@@ -480,7 +480,7 @@
     "semantic_hash": ""
   },
   "src/components/board3d/graphics.ts": {
-    "mtime": 1796435619.8328428,
+    "mtime": 1796515195.0704608,
     "ast_hash": "5ea64b0d119d20c9f6a07ded8a14178e",
     "semantic_hash": ""
   },
@@ -535,7 +535,7 @@
     "semantic_hash": ""
   },
   "src/components/combat/CombatArena3D.tsx": {
-    "mtime": 1796437095.5305202,
+    "mtime": 1796515195.0717623,
     "ast_hash": "1ac28f7b494066ebba9486d42d66b4d7",
     "semantic_hash": ""
   },
@@ -555,7 +555,7 @@
     "semantic_hash": ""
   },
   "src/components/combat/ImpactBurst.tsx": {
-    "mtime": 1796435646.6974304,
+    "mtime": 1796515195.0731,
     "ast_hash": "075f43c59762d587d9fe94a307660311",
     "semantic_hash": ""
   },
@@ -565,8 +565,8 @@
     "semantic_hash": ""
   },
   "src/components/combat/combatView.ts": {
-    "mtime": 1796364481.19081,
-    "ast_hash": "eceb850eed673d3616d6a7a455ac75b8",
+    "mtime": 1796524574.8369372,
+    "ast_hash": "c800b709ac678cc802423472d8e4fd8e",
     "semantic_hash": ""
   },
   "src/components/combat/dieMath.ts": {
@@ -905,8 +905,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/check.yml": {
-    "mtime": 1796260839.4376028,
-    "ast_hash": "32e5ae5aeb31d12568c9a3ef661d6b5b",
+    "mtime": 1796515195.042776,
+    "ast_hash": "87f88f458db713126cb78f40d88ca92c",
     "semantic_hash": ""
   },
   "src/components/combat/CombatBriefSlot.tsx": {
@@ -920,8 +920,13 @@
     "semantic_hash": ""
   },
   "src/components/combat/PlinthRim.tsx": {
-    "mtime": 1796437294.4934971,
+    "mtime": 1796515195.0739741,
     "ast_hash": "88168a47e870f28970b044dfa17178e8",
+    "semantic_hash": ""
+  },
+  "src/hooks/useBoardGame.ts": {
+    "mtime": 1796524574.8415704,
+    "ast_hash": "98bec03c5cb9ccdacf017bbaacf5dd62",
     "semantic_hash": ""
   }
 }

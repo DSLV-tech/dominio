@@ -3,7 +3,7 @@
 // Legge lo stato dai due store Zustand; nessuno stato locale di gioco.
 
 import { useMemo } from 'react';
-import { useGameStore } from '../../store/gameStore';
+import { useBoardGame } from '../../hooks/useBoardGame';
 import { useUIStore } from '../../store/uiStore';
 import { TERRITORY_DEFINITIONS, ZONE_DEFINITIONS, getBoardMeta } from '../../data';
 import { useTerritoryInteraction } from '../../hooks/useTerritoryInteraction';
@@ -23,7 +23,7 @@ const TERRITORY_IDS = Object.keys(TERRITORY_DEFINITIONS) as TerritoryId[];
 const ZONE_IDS = Object.keys(ZONE_DEFINITIONS) as ZoneId[];
 
 export function BoardScene() {
-  const game      = useGameStore(s => s.game);
+  const game      = useBoardGame();
   const hoveredId = useUIStore(s => s.hoveredTerritoryId);
   const { isHumanTurn, highlightPairs, barricadeHints, getVariant, handleClick, handleHover } = useTerritoryInteraction();
   const models = useBoardModels();

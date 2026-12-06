@@ -6,6 +6,7 @@
 
 import { memo } from 'react';
 import { useGameStore } from '../../store/gameStore';
+import { useBoardGame } from '../../hooks/useBoardGame';
 import { useUIStore } from '../../store/uiStore';
 import {
   TERRITORY_DEFINITIONS, ZONE_DEFINITIONS, FACTION_DEFINITIONS, TERRITORY_LORE,
@@ -25,8 +26,10 @@ export const TerritoryInfoCard = memo(function TerritoryInfoCard({ compact = fal
   const cursorSide = useStageCursorSide();
 
   // selettori stretti: la scheda si ridisegna solo se cambia QUEL territorio
-  const ownerId = useGameStore(s => (id && s.game ? s.game.territories[id].ownerId : null));
-  const troops  = useGameStore(s => (id && s.game ? s.game.territories[id].troops : 0));
+  // come sulla mappa: durante lo scontro l'esito non si vede prima dei dadi
+  const board = useBoardGame();
+  const ownerId = id && board ? board.territories[id].ownerId : null;
+  const troops  = id && board ? board.territories[id].troops : 0;
   const owner   = useGameStore(s => (ownerId && s.game ? s.game.players.find(p => p.id === ownerId) ?? null : null));
   const barricade = !!(id && owner?.barricades[id]);
 

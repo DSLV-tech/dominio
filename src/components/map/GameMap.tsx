@@ -6,7 +6,7 @@
 // con la mappa 3D. Le geometrie statiche sono in layout2d.ts.
 
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { useGameStore } from '../../store/gameStore';
+import { useBoardGame } from '../../hooks/useBoardGame';
 import { useUIStore } from '../../store/uiStore';
 import { controlledZones } from '../../engine';
 import { FACTION_DEFINITIONS, TERRITORY_DEFINITIONS, ZONE_DEFINITIONS, isTerritoryId } from '../../data';
@@ -202,7 +202,7 @@ const Legend = memo(function Legend() {
 // ─── Mappa ────────────────────────────────────────────────────────────────────
 
 export function GameMap() {
-  const game = useGameStore(s => s.game);
+  const game = useBoardGame();
   // Sui telefoni la carta si apre intera e si ingrandisce con le dita
   // (useMapZoom); su desktop entra già tutta nel pannello.
   const narrow = useIsNarrow();
