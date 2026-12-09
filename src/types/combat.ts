@@ -23,6 +23,8 @@ export interface CombatSideView {
   readonly figures: number;
   /** Per ogni figura: cade nello scontro? (stesso indice dei dadi) */
   readonly fallen: readonly boolean[];
+  /** Truppe perse davvero in tutto l'attacco (blitz compreso): il «−N» nell'arena. */
+  readonly losses: number;
 }
 
 /** Tutto ciò che serve per mettere in scena un attacco già risolto. */

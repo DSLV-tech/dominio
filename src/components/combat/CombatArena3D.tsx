@@ -24,8 +24,10 @@ import { PlinthRim } from './PlinthRim';
 import { useGraphicsBudget } from '../board3d/graphics';
 import { BOUNCES, seeded } from './dieMath';
 import { PLINTH_X, dieRestPosition, sideSign, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
-import { HIT_STOP_SLOW, addTrauma, decayTrauma, impactFeel, shakeAt, type ImpactFeel } from './arenaFeel';
+import { HIT_STOP_SLOW, addTrauma, decayTrauma, impactDuck, impactFeel, shakeAt, type ImpactFeel } from './arenaFeel';
+import { CasualtyPop } from './CasualtyPop';
 import { prefersReducedMotion } from '../common/motion';
+import { useSettingsStore } from '../../store/settingsStore';
 
 // ── Eventi sonori sulla linea del tempo ──────────────────────────────────────
 
@@ -98,10 +100,11 @@ interface ClockDriverProps {
   readonly skipToken: number;
   readonly sounds: readonly TimedSfx[];
   readonly impact: ImpactFeel;
+  readonly duck: { readonly amount: number; readonly seconds: number };
   readonly onStage: (stage: CombatStage) => void;
 }
 
-function ClockDriver({ clockRef, speed, skipToken, sounds, impact, onStage }: ClockDriverProps) {
+function ClockDriver({ clockRef, speed, skipToken, sounds, impact, duck, onStage }: ClockDriverProps) {
   const lastStage = useRef<CombatStage>('intro');
   const lastMs = useRef(0);
   const handledSkip = useRef(skipToken);
@@ -123,6 +126,7 @@ function ClockDriver({ clockRef, speed, skipToken, sounds, impact, onStage }: Cl
     if (!skipped && prev < COMBAT_MS.impact && c.ms >= COMBAT_MS.impact) {
       c.trauma = addTrauma(c.trauma, impact.trauma);
       c.stopLeft = impact.stopSeconds;
+      audio.duck(duck.amount, duck.seconds);
     }
     const from = Math.max(prev, lastMs.current);
     for (const s of sounds) {
@@ -156,14 +160,17 @@ function CombatCamera({ clockRef }: { readonly clockRef: CombatClockRef }) {
     // schermi stretti: si arretra per far stare tutta la piazza
     const { width, height } = state.size;
     const aspect = width / Math.max(1, height);
-    tmp.multiplyScalar(Math.max(1, 1.6 / aspect));
+    const zoom = Math.max(1, 1.6 / aspect);
+    tmp.multiplyScalar(zoom);
     // scossa a trauma, in tempo vero: continua a calare anche durante l'hit-stop
     const dt = Math.min(delta, 0.1);
     const c = clockRef.current;
     c.trauma = decayTrauma(c.trauma, dt);
     shakeTime.current += dt;
-    const shake = shakeAt(c.trauma, shakeTime.current);
-    state.camera.position.set(tmp.x + shake.x, tmp.y + shake.y, tmp.z);
+    // letta a ogni fotogramma: il cursore agisce subito, senza rimontare la scena
+    const shake = shakeAt(c.trauma, shakeTime.current, useSettingsStore.getState().shake);
+    // più lontana la camera, più ampio lo spostamento: sui telefoni la scossa si vede quanto su desktop
+    state.camera.position.set(tmp.x + shake.x * zoom, tmp.y + shake.y * zoom, tmp.z);
     state.camera.lookAt(LOOK);
     if (shake.roll !== 0) state.camera.rotateZ(shake.roll);
   });
@@ -183,6 +190,7 @@ interface SceneProps {
 
 function ArenaScene({ view, seed, clockRef, pointLights, attackColor, defendColor }: SceneProps) {
   const models = useCombatModels();
+  const still = prefersReducedMotion();
   const throws = useMemo(() => planThrows(view, seed), [view, seed]);
   const pairs = Math.min(view.attacker.figures, view.defender.figures);
   const fallback = models.troops.BIANCHI;
@@ -223,6 +231,8 @@ function ArenaScene({ view, seed, clockRef, pointLights, attackColor, defendColo
           pairs={pairs} celebrates={!view.conquered} clockRef={clockRef} />
       )}
       <ImpactBurst clockRef={clockRef} seed={seed} color={sparkColor} light={pointLights} />
+      {view.attacker.losses > 0 && <CasualtyPop side="attacker" losses={view.attacker.losses} clockRef={clockRef} still={still} />}
+      {view.defender.losses > 0 && <CasualtyPop side="defender" losses={view.defender.losses} clockRef={clockRef} still={still} />}
     </>
   );
 }
@@ -327,6 +337,7 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
   const throws = useMemo(() => planThrows(view, seed), [view, seed]);
   const sounds = useMemo(() => planSounds(view, throws), [view, throws]);
   const impact = useMemo(() => impactFeel(view, prefersReducedMotion()), [view]);
+  const duck = useMemo(() => impactDuck(view), [view]);
   const atkColor = view.attacker.faction ? FACTION_DEFINITIONS[view.attacker.faction].color : '#8b9099';
   const defColor = view.defender.faction ? FACTION_DEFINITIONS[view.defender.faction].color : '#8b9099';
   const budget = useGraphicsBudget();
@@ -350,7 +361,7 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
         <group key={sceneKey}>
           <ArenaScene view={view} seed={seed} clockRef={clockRef} pointLights={pointLights} attackColor={atkColor} defendColor={defColor} />
           {/* l'orologio parte solo a modelli caricati */}
-          <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} impact={impact} onStage={onStage} />
+          <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} impact={impact} duck={duck} onStage={onStage} />
           <FirstFrame onReady={onReady} />
         </group>
       </Suspense>

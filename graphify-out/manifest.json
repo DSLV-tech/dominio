@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "scripts/simulate.ts": {
-    "mtime": 1796524625.5045846,
-    "ast_hash": "16d7a5a8b90e3497282486bc96c7bc3f",
+    "mtime": 1796794901.0251276,
+    "ast_hash": "4f4f1d6ef761791f63db671e1bfdf3fe",
     "semantic_hash": ""
   },
   "scripts/story-check.ts": {
@@ -355,8 +355,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796524708.051286,
-    "ast_hash": "8b82c68e37c8c3f64d4539cc5f919b98",
+    "mtime": 1796795243.6557052,
+    "ast_hash": "3dfaf1cba017b3a105382eadfa6902f3",
     "semantic_hash": ""
   },
   "README.md": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "scripts/combat-check.ts": {
-    "mtime": 1796792584.6672044,
-    "ast_hash": "243df5e6d9d7a27d7ef6a916d099078b",
+    "mtime": 1796794901.025801,
+    "ast_hash": "e6816d23f76c347033492776f102208a",
     "semantic_hash": ""
   },
   "scripts/deploy.sh": {
@@ -410,8 +410,8 @@
     "semantic_hash": ""
   },
   "src/audio/engine.ts": {
-    "mtime": 1796258347.5743446,
-    "ast_hash": "d656e2c2f981b2e4e8c235081c3a90a4",
+    "mtime": 1796794819.5470903,
+    "ast_hash": "87fcff253ff61fd07aeb6b88cac400dd",
     "semantic_hash": ""
   },
   "src/audio/music.ts": {
@@ -535,13 +535,13 @@
     "semantic_hash": ""
   },
   "src/components/combat/CombatArena3D.tsx": {
-    "mtime": 1796792566.1103096,
-    "ast_hash": "a7cce059ff9cbf3634ae05e77b5d9c83",
+    "mtime": 1796794830.7626293,
+    "ast_hash": "8e517abc5002d25e39f8ed1ea58dc219",
     "semantic_hash": ""
   },
   "src/components/combat/CombatDice2D.tsx": {
-    "mtime": 1792632306.30986,
-    "ast_hash": "276c8a58fd9faa7f63197961ce38507c",
+    "mtime": 1796794842.4700754,
+    "ast_hash": "0cc63835b4ad88d0916bbcf0d65d1e1d",
     "semantic_hash": ""
   },
   "src/components/combat/CombatDie.tsx": {
@@ -565,8 +565,8 @@
     "semantic_hash": ""
   },
   "src/components/combat/combatView.ts": {
-    "mtime": 1796524574.8369372,
-    "ast_hash": "c800b709ac678cc802423472d8e4fd8e",
+    "mtime": 1796794819.5442739,
+    "ast_hash": "71bd5ac705e058eb1cb523e484f4ef90",
     "semantic_hash": ""
   },
   "src/components/combat/dieMath.ts": {
@@ -610,8 +610,8 @@
     "semantic_hash": ""
   },
   "src/components/hud/AudioControls.tsx": {
-    "mtime": 1796364481.1950681,
-    "ast_hash": "b9559e444960230238d1a5dc99cc3589",
+    "mtime": 1796794166.5492015,
+    "ast_hash": "5b2c87a8adb6cbf73fa73317c54b3b3f",
     "semantic_hash": ""
   },
   "src/components/hud/BottomSheet.tsx": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "src/store/settingsStore.ts": {
-    "mtime": 1796364481.221676,
-    "ast_hash": "6a9f0d01000f9506d9dc946940bf14f7",
+    "mtime": 1796794166.54696,
+    "ast_hash": "f5a1a4ebb7503a91ecd8abfdb7c71f09",
     "semantic_hash": ""
   },
   "src/store/tutorialStore.ts": {
@@ -785,8 +785,8 @@
     "semantic_hash": ""
   },
   "src/types/combat.ts": {
-    "mtime": 1792641346.5717533,
-    "ast_hash": "50b4c463958e042130d20950c2c637f4",
+    "mtime": 1796794819.5426352,
+    "ast_hash": "9a679e817e71c70cd88885db62b32b77",
     "semantic_hash": ""
   },
   "src/types/cpu.ts": {
@@ -930,8 +930,8 @@
     "semantic_hash": ""
   },
   "src/components/combat/arenaFeel.ts": {
-    "mtime": 1796792541.558937,
-    "ast_hash": "ce15502d5fbe1a116e396e3a833355f3",
+    "mtime": 1796794819.5493221,
+    "ast_hash": "573ab2bcaa1247b16eba6a979d319297",
     "semantic_hash": ""
   },
   "assets/readme/source/boards.html": {
@@ -962,6 +962,11 @@
   "assets/readme/vetrina.webp": {
     "mtime": 1796525208.642631,
     "ast_hash": "d5db7fedd8a7ceaa1bbc1649e563e1c0",
+    "semantic_hash": ""
+  },
+  "src/components/combat/CasualtyPop.tsx": {
+    "mtime": 1796794791.5895762,
+    "ast_hash": "a401b8cb6c176d2e98fcf5f2009710e1",
     "semantic_hash": ""
   }
 }

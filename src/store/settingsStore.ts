@@ -1,6 +1,7 @@
 // ─── Settings Store (Zustand) ─────────────────────────────────────────────────
 // Preferenze di gioco dell'utente persistite in localStorage ('dominio.settings'):
-// velocità dei turni CPU, camera che li segue, scontri fra CPU in arena o compatti. Come audioStore: nessun
+// velocità dei turni CPU, camera che li segue, scontri fra CPU in arena o compatti,
+// intensità della scossa della camera nell'arena. Come audioStore: nessun
 // legame con lo stato della partita.
 
 import { create } from 'zustand';
@@ -16,9 +17,11 @@ export interface Settings {
   readonly cpuArena: boolean;
   /** Qualità grafica 3D; 'auto' scende da sola se gli FPS calano. */
   readonly quality: GraphicsQuality;
+  /** Scossa della camera all'impatto nell'arena, 0…1 (0 = nessuna). */
+  readonly shake: number;
 }
 
-const DEFAULTS: Settings = { cpuSpeed: 'normal', followCpu: true, cpuArena: false, quality: 'auto' };
+const DEFAULTS: Settings = { cpuSpeed: 'normal', followCpu: true, cpuArena: false, quality: 'auto', shake: 1 };
 const QUALITIES: readonly GraphicsQuality[] = ['auto', 'high', 'low'];
 const SPEEDS: readonly CpuSpeed[] = ['cinematic', 'normal', 'fast'];
 
@@ -32,6 +35,7 @@ function read(): Settings {
       followCpu: typeof v.followCpu === 'boolean' ? v.followCpu : DEFAULTS.followCpu,
       cpuArena: typeof v.cpuArena === 'boolean' ? v.cpuArena : DEFAULTS.cpuArena,
       quality: QUALITIES.find(q => q === v.quality) ?? DEFAULTS.quality,
+      shake: typeof v.shake === 'number' && Number.isFinite(v.shake) ? Math.min(1, Math.max(0, v.shake)) : DEFAULTS.shake,
     };
   } catch {
     return DEFAULTS;
@@ -43,6 +47,7 @@ interface SettingsStore extends Settings {
   setFollowCpu: (follow: boolean) => void;
   setCpuArena: (arena: boolean) => void;
   setQuality: (quality: GraphicsQuality) => void;
+  setShake: (shake: number) => void;
   /** Non persistito: il monitor delle prestazioni ha rilevato FPS bassi in questa sessione. */
   degraded: boolean;
   setDegraded: (degraded: boolean) => void;
@@ -54,12 +59,13 @@ export const useSettingsStore = create<SettingsStore>()(set => ({
   setFollowCpu: followCpu => set({ followCpu }),
   setCpuArena: cpuArena => set({ cpuArena }),
   setQuality: quality => set({ quality }),
+  setShake: shake => set({ shake: Math.min(1, Math.max(0, shake)) }),
   degraded: false,
   setDegraded: degraded => set({ degraded }),
 }));
 
 useSettingsStore.subscribe(s => {
-  const next: Settings = { cpuSpeed: s.cpuSpeed, followCpu: s.followCpu, cpuArena: s.cpuArena, quality: s.quality };
+  const next: Settings = { cpuSpeed: s.cpuSpeed, followCpu: s.followCpu, cpuArena: s.cpuArena, quality: s.quality, shake: s.shake };
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* storage non disponibile */ }
 });
 

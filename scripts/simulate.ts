@@ -7,7 +7,7 @@ import { TERRITORY_CARDS, BALANCE, overrideBalance, type Balance } from '../src/
 import { useGameStore } from '../src/store/gameStore';
 import { planAITurn, aiChooseEvent, aiChooseAttack, aiChooseMovement, aiChooseBarricade, AI_MAX_ATTACKS_PER_TURN } from '../src/engine';
 import { ALL_FACTION_IDS } from '../src/data';
-import { territoriesBeforeAttack } from '../src/components/combat/combatView';
+import { buildCombatView, territoriesBeforeAttack } from '../src/components/combat/combatView';
 import type { GameConfig, PlayerCount } from '../src/types';
 
 const args = process.argv.slice(2);
@@ -66,6 +66,17 @@ for (let g = 0; g < GAMES; g++) {
       if (after.pendingAttack && JSON.stringify(territoriesBeforeAttack(after.territories, after.pendingAttack)) !== JSON.stringify(before)) {
         console.error('territoriesBeforeAttack non ricostruisce lo stato di prima dell\'attacco', after.pendingAttack);
         process.exit(1);
+      }
+      // il «−N» dell'arena è la perdita vera di truppe su ciascun lato
+      const pa = after.pendingAttack;
+      if (pa) {
+        const v = buildCombatView(after, pa, false);
+        const lostFrom = before[pa.fromId].troops - after.territories[pa.fromId].troops - (pa.conquered ? after.territories[pa.toId].troops : 0);
+        const lostTo = pa.conquered ? before[pa.toId].troops : before[pa.toId].troops - after.territories[pa.toId].troops;
+        if (v.attacker.losses !== lostFrom || v.defender.losses !== lostTo) {
+          console.error('perdite della vista diverse dalle truppe perse', { view: [v.attacker.losses, v.defender.losses], real: [lostFrom, lostTo] });
+          process.exit(1);
+        }
       }
       s.confirmAttack();
       const occ = useGameStore.getState().game!.pendingOccupation;

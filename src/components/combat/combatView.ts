@@ -36,6 +36,7 @@ export function buildCombatView(game: GameState, attack: PendingAttack, reducedM
       verdicts: aVerdicts,
       figures: aDice.length,
       fallen: aVerdicts.map(v => v === false),
+      losses: attack.attackerLosses,
     },
     defender: {
       side: 'defender',
@@ -46,6 +47,7 @@ export function buildCombatView(game: GameState, attack: PendingAttack, reducedM
       figures: dDice.length,
       // a territorio conquistato cade tutta la guarnigione
       fallen: dVerdicts.map(v => attack.conquered || v === false),
+      losses: attack.defenderLosses,
     },
     conquered: attack.conquered,
     speed,

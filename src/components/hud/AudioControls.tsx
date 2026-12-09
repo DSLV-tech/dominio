@@ -22,14 +22,14 @@ const SPEED_OPTIONS: ReadonlyArray<SegmentOption<CpuSpeed>> = [
   { value: 'fast', label: 'Veloce' },
 ];
 
-interface VolumeSliderProps {
+interface PercentSliderProps {
   readonly label: string;
   readonly value: number;
   readonly onChange: (v: number) => void;
   readonly onRelease?: () => void;
 }
 
-const VolumeSlider = memo(function VolumeSlider({ label, value, onChange, onRelease }: VolumeSliderProps) {
+const PercentSlider = memo(function PercentSlider({ label, value, onChange, onRelease }: PercentSliderProps) {
   const id = useId();
   const handle = useCallback((e: ChangeEvent<HTMLInputElement>) => onChange(Number(e.target.value) / 100), [onChange]);
   return (
@@ -77,6 +77,8 @@ export const AudioControls = memo(function AudioControls() {
   const setCpuArena = useSettingsStore(s => s.setCpuArena);
   const quality = useSettingsStore(s => s.quality);
   const setQuality = useSettingsStore(s => s.setQuality);
+  const shake = useSettingsStore(s => s.shake);
+  const setShake = useSettingsStore(s => s.setShake);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -119,13 +121,15 @@ export const AudioControls = memo(function AudioControls() {
       </button>
       {open && (
         <div className="audio-pop" id={panelId} role="dialog" aria-label="Impostazioni">
-          <VolumeSlider label="Musica" value={music} onChange={setMusic} />
-          <VolumeSlider label="Effetti" value={sfx} onChange={setSfx} onRelease={previewSfx} />
+          <PercentSlider label="Musica" value={music} onChange={setMusic} />
+          <PercentSlider label="Effetti" value={sfx} onChange={setSfx} onRelease={previewSfx} />
           <p className="audio-pop__note">Colonna sonora ed effetti generati in tempo reale.</p>
           <div className="settings-sec">
             <h3 className="settings-sec__title">Grafica 3D</h3>
             <SegmentedControl options={QUALITY_OPTIONS} value={quality} onChange={setQuality} ariaLabel="Qualità grafica" size="sm" stretch />
             <p className="audio-pop__note">Bassa: ombre leggere, meno traffico e particelle. Auto sceglie da sola.</p>
+            <PercentSlider label="Scossa" value={shake} onChange={setShake} />
+            <p className="audio-pop__note">Quanto trema la camera agli impatti nell'arena. 0 la tiene ferma.</p>
           </div>
           <div className="settings-sec">
             <h3 className="settings-sec__title">Turno della CPU</h3>

@@ -303,3 +303,29 @@
 .brief__result.is-hold { color: var(--sodium); }
 .brief__losses { color: var(--muted); font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
 @media (prefers-reduced-motion: reduce) { .brief { animation: none; } }
+
+/* ── Arena: perdite all'impatto (CasualtyPop) ────────────────────────────── */
+.arena-pop {
+  display: block;
+  font: 700 clamp(22px, 4.5vw, 34px)/1 var(--font-display);
+  color: var(--danger);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* ── Dadi 2D: scossone all'esito (stessa preferenza «Scossa» dell'arena) ─── */
+.die2d-stage.is-impact { animation: die2d-impact 460ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes die2d-impact {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(calc(var(--impact, 0) * 10px), calc(var(--impact, 0) * -6px)) rotate(calc(var(--impact, 0) * 1.2deg)); }
+  28%  { transform: translate(calc(var(--impact, 0) * -8px), calc(var(--impact, 0) * 5px)) rotate(calc(var(--impact, 0) * -1deg)); }
+  46%  { transform: translate(calc(var(--impact, 0) * 5px), calc(var(--impact, 0) * -3px)); }
+  66%  { transform: translate(calc(var(--impact, 0) * -2px), calc(var(--impact, 0) * 1px)); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .die2d-stage.is-impact { animation: none; }
+}

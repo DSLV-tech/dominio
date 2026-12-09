@@ -355,13 +355,13 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796524708.051286,
-    "ast_hash": "8b82c68e37c8c3f64d4539cc5f919b98",
+    "mtime": 1796794389.2947078,
+    "ast_hash": "b98ef77b49f753af17a2a40c21e74964",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1775311948.63888,
-    "ast_hash": "f6e3faf55d738cf2affe1b44195f27cf",
+    "mtime": 1796525266.619595,
+    "ast_hash": "fc40234d251fb5891bc0194162d31f94",
     "semantic_hash": ""
   },
   "index.html": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "scripts/combat-check.ts": {
-    "mtime": 1796088296.7106915,
-    "ast_hash": "d0aa37628ccf754f85af3ac9d6b0f7e2",
+    "mtime": 1796794166.5551748,
+    "ast_hash": "3ea0820b6ef444668d05286df4f281eb",
     "semantic_hash": ""
   },
   "scripts/deploy.sh": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "src/components/combat/CombatArena3D.tsx": {
-    "mtime": 1796515195.0717623,
-    "ast_hash": "1ac28f7b494066ebba9486d42d66b4d7",
+    "mtime": 1796794166.552956,
+    "ast_hash": "c3d80e582ee8c76ee929807a3ef5b47c",
     "semantic_hash": ""
   },
   "src/components/combat/CombatDice2D.tsx": {
@@ -560,8 +560,8 @@
     "semantic_hash": ""
   },
   "src/components/combat/arenaLayout.ts": {
-    "mtime": 1792632306.3302395,
-    "ast_hash": "097f606d70fa8e8893bd63d80a70ad83",
+    "mtime": 1796792544.7821605,
+    "ast_hash": "2160f0ec7d75f80d01d516ebff8ab0bb",
     "semantic_hash": ""
   },
   "src/components/combat/combatView.ts": {
@@ -610,8 +610,8 @@
     "semantic_hash": ""
   },
   "src/components/hud/AudioControls.tsx": {
-    "mtime": 1796364481.1950681,
-    "ast_hash": "b9559e444960230238d1a5dc99cc3589",
+    "mtime": 1796794166.5492015,
+    "ast_hash": "5b2c87a8adb6cbf73fa73317c54b3b3f",
     "semantic_hash": ""
   },
   "src/components/hud/BottomSheet.tsx": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "src/store/settingsStore.ts": {
-    "mtime": 1796364481.221676,
-    "ast_hash": "6a9f0d01000f9506d9dc946940bf14f7",
+    "mtime": 1796794166.54696,
+    "ast_hash": "f5a1a4ebb7503a91ecd8abfdb7c71f09",
     "semantic_hash": ""
   },
   "src/store/tutorialStore.ts": {
@@ -927,6 +927,41 @@
   "src/hooks/useBoardGame.ts": {
     "mtime": 1796524574.8415704,
     "ast_hash": "98bec03c5cb9ccdacf017bbaacf5dd62",
+    "semantic_hash": ""
+  },
+  "src/components/combat/arenaFeel.ts": {
+    "mtime": 1796794166.5507295,
+    "ast_hash": "18b6d22ad732dc1a2bac16bcfe37bae4",
+    "semantic_hash": ""
+  },
+  "assets/readme/source/boards.html": {
+    "mtime": 1796525226.887873,
+    "ast_hash": "fdd26800dde359f3c71f007a231d1fb1",
+    "semantic_hash": ""
+  },
+  "assets/readme/citta.webp": {
+    "mtime": 1796525207.858385,
+    "ast_hash": "f7002cb4c3291ac8a98edb6a73c80508",
+    "semantic_hash": ""
+  },
+  "assets/readme/hero.webp": {
+    "mtime": 1796525207.2595747,
+    "ast_hash": "22ccb1bc6c289af02dc29088ba235614",
+    "semantic_hash": ""
+  },
+  "assets/readme/personaggi.webp": {
+    "mtime": 1796525209.1957266,
+    "ast_hash": "a681786677abfe492b310a8ffc2d6e63",
+    "semantic_hash": ""
+  },
+  "assets/readme/turno.svg": {
+    "mtime": 1796525145.01549,
+    "ast_hash": "acca6cfc31fb1c0d73fd8be8a486dd3c",
+    "semantic_hash": ""
+  },
+  "assets/readme/vetrina.webp": {
+    "mtime": 1796525208.642631,
+    "ast_hash": "d5db7fedd8a7ceaa1bbc1649e563e1c0",
     "semantic_hash": ""
   }
 }

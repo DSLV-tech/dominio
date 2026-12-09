@@ -25,6 +25,8 @@ interface Graph {
   readonly ctx: AudioContext;
   readonly master: GainNode;
   readonly music: GainNode;
+  /** Tra musica e compressore: lo abbassa solo `duck`, così non litiga col volume scelto. */
+  readonly duck: GainNode;
   readonly sfx: GainNode;
   readonly sfxCtx: SfxContext;
   readonly director: MusicDirector;
@@ -116,6 +118,21 @@ class AudioEngine {
     this.graph?.director.setMood(mood);
   }
 
+  /**
+   * Abbassa la musica di `amount` (0…1) per `seconds` e la riporta su
+   * morbidamente: l'impatto dello scontro si sente netto sopra la colonna sonora.
+   */
+  duck(amount: number, seconds: number): void {
+    const g = this.graph;
+    if (!g || amount <= 0) return;
+    const t = g.ctx.currentTime;
+    const p = g.duck.gain;
+    p.cancelScheduledValues(t);
+    p.setValueAtTime(p.value, t);
+    p.linearRampToValueAtTime(1 - Math.min(1, amount), t + 0.02);
+    p.setTargetAtTime(1, t + 0.02 + seconds, 0.12);
+  }
+
   play(name: SfxName, opts: SfxOptions = {}): void {
     const g = this.graph;
     if (!g || !isRunning(g.ctx) || this.settings.muted || this.settings.sfx <= 0) return;
@@ -196,12 +213,13 @@ class AudioEngine {
     const reverbOut = ctx.createGain(); reverbOut.gain.value = 0.35;
     reverb.connect(reverbOut); reverbOut.connect(comp);
 
-    const music = ctx.createGain(); music.connect(comp);
+    const duck = ctx.createGain(); duck.connect(comp);
+    const music = ctx.createGain(); music.connect(duck);
     const sfx = ctx.createGain(); sfx.connect(comp);
     const noise = makeNoiseBuffer(ctx);
 
     const graph: Graph = {
-      ctx, master, music, sfx,
+      ctx, master, music, duck, sfx,
       sfxCtx: { ctx, out: sfx, send: reverb, noise },
       director: new MusicDirector(ctx, music, reverb, noise),
     };

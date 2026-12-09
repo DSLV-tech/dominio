@@ -3,7 +3,7 @@
 import { resolveAttackOrder, maxAttackDice, hasTruce, validateAttack, reachableFriendly, attackOdds, rollOutcomes } from '../src/engine';
 import type { Rng } from '../src/engine';
 import type { AttackOrder, TerritoryId, TerritoryState, ActiveEffect, FactionId, CombatView } from '../src/types';
-import { SHAKE_MAX, TRAUMA_DECAY, addTrauma, decayTrauma, impactFeel, shakeAt } from '../src/components/combat/arenaFeel';
+import { SHAKE_MAX, TRAUMA_DECAY, addTrauma, decayTrauma, impactDuck, impactFeel, shakeAt } from '../src/components/combat/arenaFeel';
 import { TERRITORY_DEFINITIONS } from '../src/data';
 
 function mulberry32(seed: number): Rng {
@@ -125,6 +125,10 @@ check(!validateAttack(fromId, toId, st('a'), st('b'), 'a', effects, 3).valid, 'a
   check(conquest.stopSeconds <= 0.15 && light.stopSeconds > 0, 'feel: hit-stop presente e sotto 0,15 s');
   const still = impactFeel(view(true, [], [true]), true);
   check(still.trauma === 0 && still.stopSeconds === 0, 'feel: niente scossa né hit-stop con «riduci movimento»');
+  const duckLight = impactDuck(view(false, [true], []));
+  const duckWin = impactDuck(view(true, [], [true, true, true]));
+  check(duckLight.amount > 0 && duckWin.amount > duckLight.amount && duckWin.amount < 1, 'feel: la musica si abbassa di più alla conquista, mai a zero');
+  check(duckWin.seconds <= 0.35, 'feel: musica abbassata per poco');
   // due colpi a 30 ms: il trauma si somma ma non supera 1, e torna a 0 entro 1/decay s
   let tr = addTrauma(addTrauma(0, conquest.trauma), conquest.trauma);
   check(tr === 1, 'feel: il trauma si satura a 1');
@@ -134,6 +138,10 @@ check(!validateAttack(fromId, toId, st('a'), st('b'), 'a', effects, 3).valid, 'a
   check(rest.x === 0 && rest.y === 0 && rest.roll === 0, 'feel: senza trauma la camera è a riposo');
   const s = shakeAt(1, 0.37);
   check(Math.abs(s.x) <= SHAKE_MAX.x && Math.abs(s.y) <= SHAKE_MAX.y && Math.abs(s.roll) <= SHAKE_MAX.roll, 'feel: scossa nei limiti');
+  const off = shakeAt(1, 0.37, 0);
+  check(off.x === 0 && off.y === 0 && off.roll === 0, 'feel: con «Scossa» a 0 la camera resta ferma');
+  const half = shakeAt(1, 0.37, 0.5);
+  check(Math.abs(half.x - s.x * 0.5) < 1e-12 && Math.abs(half.roll - s.roll * 0.5) < 1e-12, 'feel: la scossa scala con la preferenza');
 }
 
 if (failures > 0) { console.error(`${failures} controlli falliti`); process.exit(1); }
