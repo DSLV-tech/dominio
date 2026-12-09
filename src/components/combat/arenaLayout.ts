@@ -11,6 +11,10 @@ import type { CombatSide } from '../../types';
 export interface CombatClock {
   /** Tempo della sequenza, in ms "a velocità 1". */
   ms: number;
+  /** Trauma della camera 0…1 (`arenaFeel`), cala col tempo vero. */
+  trauma: number;
+  /** Secondi reali di hit-stop rimasti: l'orologio avanza a `HIT_STOP_SLOW`. */
+  stopLeft: number;
 }
 export type CombatClockRef = RefObject<CombatClock>;
 

@@ -1,6 +1,7 @@
 // ─── CombatArena3D ────────────────────────────────────────────────────────────
 // La piazza dello scontro: dadi 3D lanciati sul panno, truppe delle due
-// fazioni che caricano, scintille, camera che trema all'impatto.
+// fazioni che caricano, scintille, camera che trema all'impatto (trauma e
+// hit-stop in `arenaFeel`).
 //
 // Un solo orologio (CombatClock, in ref) guida tutto: ogni componente legge
 // `clockRef.current.ms` nel proprio useFrame. Il genitore riceve solo i cambi di
@@ -23,6 +24,8 @@ import { PlinthRim } from './PlinthRim';
 import { useGraphicsBudget } from '../board3d/graphics';
 import { BOUNCES, seeded } from './dieMath';
 import { PLINTH_X, dieRestPosition, sideSign, type CombatClockRef, type Vec3Tuple } from './arenaLayout';
+import { HIT_STOP_SLOW, addTrauma, decayTrauma, impactFeel, shakeAt, type ImpactFeel } from './arenaFeel';
+import { prefersReducedMotion } from '../common/motion';
 
 // ── Eventi sonori sulla linea del tempo ──────────────────────────────────────
 
@@ -94,10 +97,11 @@ interface ClockDriverProps {
   readonly speed: number;
   readonly skipToken: number;
   readonly sounds: readonly TimedSfx[];
+  readonly impact: ImpactFeel;
   readonly onStage: (stage: CombatStage) => void;
 }
 
-function ClockDriver({ clockRef, speed, skipToken, sounds, onStage }: ClockDriverProps) {
+function ClockDriver({ clockRef, speed, skipToken, sounds, impact, onStage }: ClockDriverProps) {
   const lastStage = useRef<CombatStage>('intro');
   const lastMs = useRef(0);
   const handledSkip = useRef(skipToken);
@@ -105,11 +109,21 @@ function ClockDriver({ clockRef, speed, skipToken, sounds, onStage }: ClockDrive
   useFrame((_, delta) => {
     const c = clockRef.current;
     const prev = c.ms;
-    if (skipToken !== handledSkip.current) {
+    const skipped = skipToken !== handledSkip.current;
+    if (skipped) {
       handledSkip.current = skipToken;
       if (c.ms < COMBAT_MS.result) { c.ms = COMBAT_MS.result - 1; lastMs.current = c.ms; }
+      c.stopLeft = 0;
     }
-    c.ms = Math.min(COMBAT_MS.result + 4000, c.ms + Math.min(delta, 0.1) * 1000 * speed);
+    const dt = Math.min(delta, 0.1);
+    // hit-stop: l'orologio quasi fermo per qualche centesimo di secondo reale
+    const slow = c.stopLeft > 0 ? HIT_STOP_SLOW : 1;
+    c.stopLeft = Math.max(0, c.stopLeft - dt);
+    c.ms = Math.min(COMBAT_MS.result + 4000, c.ms + dt * 1000 * speed * slow);
+    if (!skipped && prev < COMBAT_MS.impact && c.ms >= COMBAT_MS.impact) {
+      c.trauma = addTrauma(c.trauma, impact.trauma);
+      c.stopLeft = impact.stopSeconds;
+    }
     const from = Math.max(prev, lastMs.current);
     for (const s of sounds) {
       if (s.at > from && s.at <= c.ms) audio.play(s.name, { intensity: s.intensity, pan: s.pan });
@@ -130,7 +144,8 @@ const LOOK = new Vector3(0, 0.38, -0.1);
 
 function CombatCamera({ clockRef }: { readonly clockRef: CombatClockRef }) {
   const tmp = useMemo(() => new Vector3(), []);
-  useFrame(state => {
+  const shakeTime = useRef(0);
+  useFrame((state, delta) => {
     const ms = clockRef.current.ms;
     const intro = Math.min(1, ms / 900);
     const e = 1 - (1 - intro) ** 3;
@@ -142,10 +157,15 @@ function CombatCamera({ clockRef }: { readonly clockRef: CombatClockRef }) {
     const { width, height } = state.size;
     const aspect = width / Math.max(1, height);
     tmp.multiplyScalar(Math.max(1, 1.6 / aspect));
-    const age = ms - COMBAT_MS.impact;
-    const a = age > 0 && age < 450 ? 0.09 * (1 - age / 450) : 0;
-    state.camera.position.set(tmp.x + Math.sin(age * 0.11) * a, tmp.y + Math.cos(age * 0.137) * a, tmp.z);
+    // scossa a trauma, in tempo vero: continua a calare anche durante l'hit-stop
+    const dt = Math.min(delta, 0.1);
+    const c = clockRef.current;
+    c.trauma = decayTrauma(c.trauma, dt);
+    shakeTime.current += dt;
+    const shake = shakeAt(c.trauma, shakeTime.current);
+    state.camera.position.set(tmp.x + shake.x, tmp.y + shake.y, tmp.z);
     state.camera.lookAt(LOOK);
+    if (shake.roll !== 0) state.camera.rotateZ(shake.roll);
   });
   return null;
 }
@@ -252,7 +272,7 @@ const runs = new WeakMap<CombatView, { readonly clockRef: CombatClockRef; readon
 let runCounter = 0;
 function startRun(view: CombatView) {
   let run = runs.get(view);
-  if (!run) { run = { clockRef: { current: { ms: 0 } }, sceneKey: ++runCounter }; runs.set(view, run); }
+  if (!run) { run = { clockRef: { current: { ms: 0, trauma: 0, stopLeft: 0 } }, sceneKey: ++runCounter }; runs.set(view, run); }
   return run;
 }
 
@@ -306,6 +326,7 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
   const { clockRef, sceneKey } = useMemo(() => startRun(view), [view]);
   const throws = useMemo(() => planThrows(view, seed), [view, seed]);
   const sounds = useMemo(() => planSounds(view, throws), [view, throws]);
+  const impact = useMemo(() => impactFeel(view, prefersReducedMotion()), [view]);
   const atkColor = view.attacker.faction ? FACTION_DEFINITIONS[view.attacker.faction].color : '#8b9099';
   const defColor = view.defender.faction ? FACTION_DEFINITIONS[view.defender.faction].color : '#8b9099';
   const budget = useGraphicsBudget();
@@ -329,7 +350,7 @@ export const CombatArena3D = memo(function CombatArena3D({ view, seed, skipToken
         <group key={sceneKey}>
           <ArenaScene view={view} seed={seed} clockRef={clockRef} pointLights={pointLights} attackColor={atkColor} defendColor={defColor} />
           {/* l'orologio parte solo a modelli caricati */}
-          <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} onStage={onStage} />
+          <ClockDriver clockRef={clockRef} speed={view.speed} skipToken={skipToken} sounds={sounds} impact={impact} onStage={onStage} />
           <FirstFrame onReady={onReady} />
         </group>
       </Suspense>

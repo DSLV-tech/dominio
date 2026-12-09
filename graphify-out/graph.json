@@ -967,74 +967,74 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "scripts_combat_check",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "combat-check.ts"
     },
     {
       "label": "mulberry32()",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "ast",
       "id": "scripts_combat_check_mulberry32",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "mulberry32()"
     },
     {
       "label": "check()",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L20",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "scripts_combat_check_check",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "check()"
     },
     {
       "label": "fromId",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "scripts_combat_check_fromid",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "fromid"
     },
     {
       "label": "effects",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L54",
+      "source_location": "L55",
       "_origin": "ast",
       "id": "scripts_combat_check_effects",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "effects"
     },
     {
       "label": "st()",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L57",
+      "source_location": "L58",
       "_origin": "ast",
       "id": "scripts_combat_check_st",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "st()"
     },
     {
       "label": "Case",
       "file_type": "code",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L82",
+      "source_location": "L83",
       "_origin": "ast",
       "id": "scripts_combat_check_case",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 4,
+      "community_name": "types/index.ts",
       "norm_label": "case"
     },
     {
@@ -1291,7 +1291,7 @@
       "_origin": "ast",
       "id": "scripts_simulate",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "simulate.ts"
     },
     {
@@ -1302,7 +1302,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_args",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "args"
     },
     {
@@ -1313,7 +1313,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_positional",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "positional"
     },
     {
@@ -1324,7 +1324,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_games",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "games"
     },
     {
@@ -1335,7 +1335,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_players",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "players"
     },
     {
@@ -1346,7 +1346,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_results",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "results"
     },
     {
@@ -1357,7 +1357,7 @@
       "_origin": "ast",
       "id": "scripts_simulate_rounds",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "rounds"
     },
     {
@@ -1368,7 +1368,7 @@
       "_origin": "ast",
       "id": "scripts_story_check",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "story-check.ts"
     },
     {
@@ -1379,7 +1379,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_games",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "games"
     },
     {
@@ -1390,7 +1390,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_players",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "players"
     },
     {
@@ -1401,7 +1401,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_kinds",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "kinds"
     },
     {
@@ -1412,7 +1412,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_chronicle",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "chronicle"
     },
     {
@@ -1423,7 +1423,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_seen",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "seen"
     },
     {
@@ -1434,7 +1434,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_lastchronicle",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "lastchronicle"
     },
     {
@@ -1445,7 +1445,7 @@
       "_origin": "ast",
       "id": "scripts_story_check_pergame",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "pergame"
     },
     {
@@ -1675,8 +1675,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "src_app_loadboard3d",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "loadboard3d()"
     },
     {
@@ -1730,8 +1730,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_app_appcrash",
-      "community": 10,
-      "community_name": "CardHandPanel.tsx",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": "appcrash()"
     },
     {
@@ -1741,8 +1741,8 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "src_app_gamescreen",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": "gamescreen()"
     },
     {
@@ -1752,8 +1752,8 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "src_app_app",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "app()"
     },
     {
@@ -2534,7 +2534,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camerarig.tsx"
     },
     {
@@ -2545,7 +2545,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_up",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "up"
     },
     {
@@ -2556,7 +2556,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_clamp",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "clamp()"
     },
     {
@@ -2567,7 +2567,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_easeinout",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "easeinout()"
     },
     {
@@ -2578,7 +2578,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_introstate",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "introstate"
     },
     {
@@ -2589,7 +2589,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_savedview",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "savedview"
     },
     {
@@ -2600,7 +2600,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_camerarig_camerarig",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camerarig"
     },
     {
@@ -2654,8 +2654,8 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_components_board3d_connectionarcs_connectionarcs",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 31,
+      "community_name": "BoardScene.tsx",
       "norm_label": "connectionarcs"
     },
     {
@@ -2666,7 +2666,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_conquestpulse",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "conquestpulse.tsx"
     },
     {
@@ -2677,7 +2677,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_conquestpulse_conquestpulseprops",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "conquestpulseprops"
     },
     {
@@ -2688,7 +2688,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_conquestpulse_easeout",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "easeout()"
     },
     {
@@ -2699,7 +2699,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_conquestpulse_conquestpulse",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "conquestpulse"
     },
     {
@@ -2732,7 +2732,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_hexbase",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hexbase.tsx"
     },
     {
@@ -2743,7 +2743,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_hexbase_hexbaseprops",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hexbaseprops"
     },
     {
@@ -2754,7 +2754,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_hexbase_hexbase",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hexbase"
     },
     {
@@ -2764,8 +2764,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_ownershipdecal",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "ownershipdecal.tsx"
     },
     {
@@ -2775,8 +2775,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_board3d_ownershipdecal_no_raycast",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "no_raycast()"
     },
     {
@@ -2786,8 +2786,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_board3d_ownershipdecal_getfallofftexture",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "getfallofftexture()"
     },
     {
@@ -2797,8 +2797,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_components_board3d_ownershipdecal_ownershipdecalprops",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "ownershipdecalprops"
     },
     {
@@ -2808,8 +2808,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_components_board3d_ownershipdecal_ownershipdecal",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "ownershipdecal"
     },
     {
@@ -2819,8 +2819,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_stablehtml",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 94,
+      "community_name": "StableHtml.tsx",
       "norm_label": "stablehtml.tsx"
     },
     {
@@ -2830,8 +2830,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_board3d_stablehtml_stablehtmlprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 94,
+      "community_name": "StableHtml.tsx",
       "norm_label": "stablehtmlprops"
     },
     {
@@ -2841,8 +2841,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_board3d_stablehtml_stablehtml",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 94,
+      "community_name": "StableHtml.tsx",
       "norm_label": "stablehtml()"
     },
     {
@@ -2853,7 +2853,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territory3d",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "territory3d.tsx"
     },
     {
@@ -2864,7 +2864,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territory3d_phaseof",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "phaseof()"
     },
     {
@@ -2886,7 +2886,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territory3d_territory3d",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "territory3d"
     },
     {
@@ -2897,7 +2897,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "territorybadge.tsx"
     },
     {
@@ -2907,8 +2907,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_territorybadgeprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 4,
+      "community_name": "types/index.ts",
       "norm_label": "territorybadgeprops"
     },
     {
@@ -2919,7 +2919,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_nameplate",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "nameplate()"
     },
     {
@@ -2930,7 +2930,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_troopdeltachip",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "troopdeltachip()"
     },
     {
@@ -2941,7 +2941,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_z_idle",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "z_idle"
     },
     {
@@ -2952,7 +2952,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_z_named",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "z_named"
     },
     {
@@ -2963,7 +2963,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_territorybadge_territorybadge",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "territorybadge"
     },
     {
@@ -3029,7 +3029,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_variantring",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "variantring.tsx"
     },
     {
@@ -3040,7 +3040,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_variantring_variantringprops",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "variantringprops"
     },
     {
@@ -3051,7 +3051,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_variantring_variantring",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "variantring"
     },
     {
@@ -3160,8 +3160,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boats.tsx"
     },
     {
@@ -3171,8 +3171,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_boatsprops",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boatsprops"
     },
     {
@@ -3182,8 +3182,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_hullstyle",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "hullstyle"
     },
     {
@@ -3193,8 +3193,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_style",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "style"
     },
     {
@@ -3204,8 +3204,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_wakegeometry",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "wakegeometry()"
     },
     {
@@ -3215,8 +3215,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_wake",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "wake"
     },
     {
@@ -3226,8 +3226,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_boatprops",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boatprops"
     },
     {
@@ -3237,8 +3237,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_boat",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boat"
     },
     {
@@ -3248,8 +3248,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_boats_boats",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boats"
     },
     {
@@ -3259,8 +3259,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_citylife",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "citylife.tsx"
     },
     {
@@ -3270,8 +3270,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_citylife_citylifeprops",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "citylifeprops"
     },
     {
@@ -3281,8 +3281,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_citylife_citylifecontent",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "citylifecontent"
     },
     {
@@ -3292,8 +3292,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_citylife_citylife",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "citylife"
     },
     {
@@ -3303,8 +3303,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_gulls",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gulls.tsx"
     },
     {
@@ -3314,8 +3314,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_gulls_gullsprops",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gullsprops"
     },
     {
@@ -3325,8 +3325,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_gulls_gullspec",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gullspec"
     },
     {
@@ -3336,8 +3336,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_gulls_wing",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "wing"
     },
     {
@@ -3347,8 +3347,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_gulls_gulls",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gulls"
     },
     {
@@ -3358,8 +3358,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_lighthouse",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "lighthouse.tsx"
     },
     {
@@ -3369,8 +3369,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_lighthouse_lighthouseprops",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "lighthouseprops"
     },
     {
@@ -3380,8 +3380,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_lighthouse_beamgeometry",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "beamgeometry()"
     },
     {
@@ -3391,8 +3391,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_lighthouse_lighthouse",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "lighthouse"
     },
     {
@@ -3490,8 +3490,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_components_board3d_ambient_traffic_traffic",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "traffic"
     },
     {
@@ -3623,7 +3623,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "cameraview.ts"
     },
     {
@@ -3634,7 +3634,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview_offset_length",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "offset_length"
     },
     {
@@ -3645,7 +3645,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview_city_center",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "city_center"
     },
     {
@@ -3656,7 +3656,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview_portrait_target",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "portrait_target"
     },
     {
@@ -3667,7 +3667,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview_cameraview",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "cameraview"
     },
     {
@@ -3678,7 +3678,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_cameraview_fitdistance",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "fitdistance()"
     },
     {
@@ -3699,7 +3699,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_constants",
-      "community": 21,
+      "community": 3,
       "community_name": "constants.ts",
       "norm_label": "constants.ts"
     },
@@ -3711,7 +3711,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_hex_radius",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hex_radius"
     },
     {
@@ -3722,7 +3722,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_hex_top_radius",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hex_top_radius"
     },
     {
@@ -3733,7 +3733,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_hex_skirt_depth",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "hex_skirt_depth"
     },
     {
@@ -3777,7 +3777,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_neutral_color",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "neutral_color"
     },
     {
@@ -3788,7 +3788,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_paving_color",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "paving_color"
     },
     {
@@ -3798,7 +3798,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_board3d_constants_background_color",
-      "community": 21,
+      "community": 3,
       "community_name": "constants.ts",
       "norm_label": "background_color"
     },
@@ -3810,7 +3810,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_camera_offset",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camera_offset"
     },
     {
@@ -3821,7 +3821,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_camera_target",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camera_target"
     },
     {
@@ -3832,7 +3832,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_camera_ref_aspect",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camera_ref_aspect"
     },
     {
@@ -3843,7 +3843,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_camera_fov",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "camera_fov"
     },
     {
@@ -3854,7 +3854,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_pan_limit",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "pan_limit"
     },
     {
@@ -3865,7 +3865,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_variant_ring",
       "community": 21,
-      "community_name": "constants.ts",
+      "community_name": "Territory3D.tsx",
       "norm_label": "variant_ring"
     },
     {
@@ -3898,7 +3898,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_intro_duration",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "intro_duration"
     },
     {
@@ -3909,7 +3909,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_intro_distance",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "intro_distance"
     },
     {
@@ -3920,7 +3920,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_constants_intro_orbit",
       "community": 3,
-      "community_name": "CameraRig.tsx",
+      "community_name": "constants.ts",
       "norm_label": "intro_orbit"
     },
     {
@@ -4007,8 +4007,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_htmlportal",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 94,
+      "community_name": "StableHtml.tsx",
       "norm_label": "htmlportal.ts"
     },
     {
@@ -4018,8 +4018,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_board3d_htmlportal_htmlportalcontext",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 94,
+      "community_name": "StableHtml.tsx",
       "norm_label": "htmlportalcontext"
     },
     {
@@ -4029,8 +4029,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_board3d_skyruntime",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "skyruntime.ts"
     },
     {
@@ -4040,8 +4040,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_board3d_skyruntime_skyruntime",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 45,
+      "community_name": "BoardEnvironment.tsx",
       "norm_label": "skyruntime"
     },
     {
@@ -4052,7 +4052,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "useboardmodels.ts"
     },
     {
@@ -4063,7 +4063,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_glow_material",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "glow_material"
     },
     {
@@ -4085,7 +4085,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_frame_side_material",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "frame_side_material"
     },
     {
@@ -4096,7 +4096,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_splitseasides",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "splitseasides()"
     },
     {
@@ -4107,7 +4107,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_lowergoldtrim",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "lowergoldtrim()"
     },
     {
@@ -4118,7 +4118,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_shadowflags",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "shadowflags"
     },
     {
@@ -4129,7 +4129,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_preparemodel",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "preparemodel()"
     },
     {
@@ -4140,7 +4140,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_isfactionid",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "isfactionid()"
     },
     {
@@ -4151,7 +4151,7 @@
       "_origin": "ast",
       "id": "src_components_board3d_useboardmodels_useboardmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "useboardmodels()"
     },
     {
@@ -4382,7 +4382,7 @@
       "_origin": "ast",
       "id": "src_components_cards_cardhandpanel_cardhandpanel",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "cardhandpanel"
     },
     {
@@ -4469,8 +4469,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetbar",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "eventtargetbar.tsx"
     },
     {
@@ -4480,8 +4480,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetbar_instruction",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "instruction"
     },
     {
@@ -4491,8 +4491,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetbar_eventtargetbar",
-      "community": 23,
-      "community_name": "App.tsx",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "eventtargetbar"
     },
     {
@@ -4502,8 +4502,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "eventtargetdialog.tsx"
     },
     {
@@ -4513,8 +4513,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog_playerpickerprops",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "playerpickerprops"
     },
     {
@@ -4524,8 +4524,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog_playerpicker",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "playerpicker"
     },
     {
@@ -4535,8 +4535,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog_cardlabel",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "cardlabel()"
     },
     {
@@ -4546,8 +4546,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog_cardpickerprops",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "cardpickerprops"
     },
     {
@@ -4557,8 +4557,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_components_cards_eventtargetdialog_cardpicker",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "cardpicker"
     },
     {
@@ -4755,8 +4755,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_combat_arenaemblem",
-      "community": 41,
-      "community_name": "ArenaEmblem.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "arenaemblem.tsx"
     },
     {
@@ -4766,8 +4766,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_combat_arenaemblem_arenaemblemprops",
-      "community": 41,
-      "community_name": "ArenaEmblem.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "arenaemblemprops"
     },
     {
@@ -4777,8 +4777,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_combat_arenaemblem_arenaemblem",
-      "community": 41,
-      "community_name": "ArenaEmblem.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "arenaemblem()"
     },
     {
@@ -4796,29 +4796,29 @@
       "label": "TimedSfx",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L29",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_timedsfx",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 59,
+      "community_name": "music.ts",
       "norm_label": "timedsfx"
     },
     {
       "label": "DieThrow",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_diethrow",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "diethrow"
     },
     {
       "label": "planThrows()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L48",
+      "source_location": "L51",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_planthrows",
       "community": 24,
@@ -4829,7 +4829,7 @@
       "label": "planSounds()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L71",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_plansounds",
       "community": 25,
@@ -4840,18 +4840,18 @@
       "label": "ClockDriverProps",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L92",
+      "source_location": "L95",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_clockdriverprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 25,
+      "community_name": "CombatArena3D.tsx",
       "norm_label": "clockdriverprops"
     },
     {
       "label": "ClockDriver()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L100",
+      "source_location": "L104",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_clockdriver",
       "community": 25,
@@ -4862,7 +4862,7 @@
       "label": "CAM_FROM",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L126",
+      "source_location": "L140",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_cam_from",
       "community": 25,
@@ -4873,7 +4873,7 @@
       "label": "CAM_TO",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L127",
+      "source_location": "L141",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_cam_to",
       "community": 25,
@@ -4884,7 +4884,7 @@
       "label": "CAM_CLASH",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L128",
+      "source_location": "L142",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_cam_clash",
       "community": 25,
@@ -4895,7 +4895,7 @@
       "label": "LOOK",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L129",
+      "source_location": "L143",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_look",
       "community": 25,
@@ -4906,18 +4906,18 @@
       "label": "CombatCamera()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L131",
+      "source_location": "L145",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_combatcamera",
-      "community": 25,
-      "community_name": "CombatArena3D.tsx",
+      "community": 65,
+      "community_name": "combat-check.ts",
       "norm_label": "combatcamera()"
     },
     {
       "label": "SceneProps",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L155",
+      "source_location": "L175",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_sceneprops",
       "community": 50,
@@ -4928,18 +4928,18 @@
       "label": "ArenaScene()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L164",
+      "source_location": "L184",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_arenascene",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "arenascene()"
     },
     {
       "label": "LightsProps",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L210",
+      "source_location": "L230",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_lightsprops",
       "community": 25,
@@ -4950,7 +4950,7 @@
       "label": "Lights()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L218",
+      "source_location": "L238",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_lights",
       "community": 25,
@@ -4961,7 +4961,7 @@
       "label": "runs",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L251",
+      "source_location": "L271",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_runs",
       "community": 25,
@@ -4972,7 +4972,7 @@
       "label": "startRun()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L253",
+      "source_location": "L273",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_startrun",
       "community": 25,
@@ -4983,7 +4983,7 @@
       "label": "CombatArena3DProps",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L259",
+      "source_location": "L279",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_combatarena3dprops",
       "community": 50,
@@ -4994,7 +4994,7 @@
       "label": "FrameCap()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L275",
+      "source_location": "L295",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_framecap",
       "community": 25,
@@ -5005,7 +5005,7 @@
       "label": "FirstFrame()",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L291",
+      "source_location": "L311",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_firstframe",
       "community": 25,
@@ -5016,7 +5016,7 @@
       "label": "CombatArena3D",
       "file_type": "code",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L302",
+      "source_location": "L322",
       "_origin": "ast",
       "id": "src_components_combat_combatarena3d_combatarena3d",
       "community": 25,
@@ -5129,8 +5129,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_combat_combatdie_combatdieprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 50,
+      "community_name": "CombatDice2D.tsx",
       "norm_label": "combatdieprops"
     },
     {
@@ -5206,8 +5206,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "combatsquad.tsx"
     },
     {
@@ -5217,8 +5217,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_neutral_tint",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "neutral_tint"
     },
     {
@@ -5228,8 +5228,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_instantiate",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "instantiate()"
     },
     {
@@ -5239,8 +5239,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_figureprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "figureprops"
     },
     {
@@ -5250,8 +5250,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_figure",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "figure"
     },
     {
@@ -5261,8 +5261,8 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_combatsquadprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "combatsquadprops"
     },
     {
@@ -5272,8 +5272,8 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "src_components_combat_combatsquad_combatsquad",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "combatsquad"
     },
     {
@@ -5294,8 +5294,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_combat_impactburst_impactburstprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 25,
+      "community_name": "CombatArena3D.tsx",
       "norm_label": "impactburstprops"
     },
     {
@@ -5349,8 +5349,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_combat_plinthrim_plinthrimprops",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "plinthrimprops"
     },
     {
@@ -5363,6 +5363,116 @@
       "community": 24,
       "community_name": "arenaLayout.ts",
       "norm_label": "plinthrim"
+    },
+    {
+      "label": "arenaFeel.ts",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "arenafeel.ts"
+    },
+    {
+      "label": "TRAUMA_DECAY",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_trauma_decay",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "trauma_decay"
+    },
+    {
+      "label": "SHAKE_MAX",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_shake_max",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "shake_max"
+    },
+    {
+      "label": "HIT_STOP_SLOW",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_hit_stop_slow",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "hit_stop_slow"
+    },
+    {
+      "label": "impactFeel",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L30",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_impactfeel",
+      "community": 25,
+      "community_name": "CombatArena3D.tsx",
+      "norm_label": "impactfeel"
+    },
+    {
+      "label": "addTrauma()",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_addtrauma",
+      "community": 25,
+      "community_name": "CombatArena3D.tsx",
+      "norm_label": "addtrauma()"
+    },
+    {
+      "label": "decayTrauma()",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_decaytrauma",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "decaytrauma()"
+    },
+    {
+      "label": "Shake",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_shake",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "shake"
+    },
+    {
+      "label": "REST",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_rest",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "rest"
+    },
+    {
+      "label": "shakeAt()",
+      "file_type": "code",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L57",
+      "_origin": "ast",
+      "id": "src_components_combat_arenafeel_shakeat",
+      "community": 65,
+      "community_name": "combat-check.ts",
+      "norm_label": "shakeat()"
     },
     {
       "label": "arenaLayout.ts",
@@ -5390,29 +5500,29 @@
       "label": "CombatClockRef",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L15",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_combatclockref",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 25,
+      "community_name": "CombatArena3D.tsx",
       "norm_label": "combatclockref"
     },
     {
       "label": "Vec3Tuple",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L17",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_vec3tuple",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "vec3tuple"
     },
     {
       "label": "TRAY_TOP",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L19",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_tray_top",
       "community": 24,
@@ -5423,7 +5533,7 @@
       "label": "PLINTH_TOP",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L20",
+      "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_plinth_top",
       "community": 24,
@@ -5434,7 +5544,7 @@
       "label": "PLINTH_X",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L21",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_plinth_x",
       "community": 24,
@@ -5445,7 +5555,7 @@
       "label": "DIE_SIZE",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L22",
+      "source_location": "L26",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_die_size",
       "community": 24,
@@ -5456,7 +5566,7 @@
       "label": "FIGURE_SCALE",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L23",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_figure_scale",
       "community": 24,
@@ -5467,7 +5577,7 @@
       "label": "DIE_COLUMN_X",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L24",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_die_column_x",
       "community": 24,
@@ -5478,7 +5588,7 @@
       "label": "sideSign()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L26",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_sidesign",
       "community": 24,
@@ -5489,7 +5599,7 @@
       "label": "dieRowZ()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L29",
+      "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_dierowz",
       "community": 24,
@@ -5500,7 +5610,7 @@
       "label": "dieRestPosition()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L35",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_dierestposition",
       "community": 24,
@@ -5511,7 +5621,7 @@
       "label": "figureHome()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L39",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_figurehome",
       "community": 24,
@@ -5522,7 +5632,7 @@
       "label": "figureTarget()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L46",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_figuretarget",
       "community": 24,
@@ -5533,11 +5643,11 @@
       "label": "collectMaterials()",
       "file_type": "code",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L52",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "src_components_combat_arenalayout_collectmaterials",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "collectmaterials()"
     },
     {
@@ -5724,7 +5834,7 @@
       "_origin": "ast",
       "id": "src_components_combat_usecombatmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "usecombatmodels.ts"
     },
     {
@@ -5735,7 +5845,7 @@
       "_origin": "ast",
       "id": "src_components_combat_usecombatmodels_combatmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "combatmodels"
     },
     {
@@ -5746,7 +5856,7 @@
       "_origin": "ast",
       "id": "src_components_combat_usecombatmodels_byname",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "byname()"
     },
     {
@@ -5757,7 +5867,7 @@
       "_origin": "ast",
       "id": "src_components_combat_usecombatmodels_usecombatmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "usecombatmodels()"
     },
     {
@@ -5768,7 +5878,7 @@
       "_origin": "ast",
       "id": "src_components_combat_usecombatmodels_preloadcombatmodels",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "preloadcombatmodels()"
     },
     {
@@ -5779,7 +5889,7 @@
       "_origin": "ast",
       "id": "src_components_common_barricadeicon",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "barricadeicon.tsx"
     },
     {
@@ -5790,7 +5900,7 @@
       "_origin": "ast",
       "id": "src_components_common_barricadeicon_barricadeglyph",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "barricadeglyph"
     },
     {
@@ -5801,7 +5911,7 @@
       "_origin": "ast",
       "id": "src_components_common_barricadeicon_barricadeicon",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "barricadeicon"
     },
     {
@@ -5910,8 +6020,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_components_common_errorboundary_errorboundary_reset",
-      "community": 10,
-      "community_name": "CardHandPanel.tsx",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": ".reset()"
     },
     {
@@ -5943,8 +6053,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_components_common_factionemblem_factionemblemprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 47,
+      "community_name": "PlayerPanel.tsx",
       "norm_label": "factionemblemprops"
     },
     {
@@ -5965,8 +6075,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_factionglyph",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "factionglyph.tsx"
     },
     {
@@ -5976,8 +6086,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_common_factionglyph_glyphs",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "glyphs"
     },
     {
@@ -5987,8 +6097,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_common_factionglyph_factionglyphprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "factionglyphprops"
     },
     {
@@ -5998,8 +6108,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_common_factionglyph_factionglyph",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "factionglyph"
     },
     {
@@ -6010,7 +6120,7 @@
       "_origin": "ast",
       "id": "src_components_common_segmentedcontrol",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "segmentedcontrol.tsx"
     },
     {
@@ -6021,7 +6131,7 @@
       "_origin": "ast",
       "id": "src_components_common_segmentedcontrol_segmentoption",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "segmentoption"
     },
     {
@@ -6032,7 +6142,7 @@
       "_origin": "ast",
       "id": "src_components_common_segmentedcontrol_segmentedcontrolprops",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "segmentedcontrolprops"
     },
     {
@@ -6043,7 +6153,7 @@
       "_origin": "ast",
       "id": "src_components_common_segmentedcontrol_segmentedcontrolinner",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "segmentedcontrolinner()"
     },
     {
@@ -6054,7 +6164,7 @@
       "_origin": "ast",
       "id": "src_components_common_segmentedcontrol_segmentedcontrol",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "segmentedcontrol"
     },
     {
@@ -6119,8 +6229,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_common_cssvars_cssvars",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 62,
+      "community_name": "storyStore.ts",
       "norm_label": "cssvars()"
     },
     {
@@ -6152,8 +6262,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_motion",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "motion.ts"
     },
     {
@@ -6163,8 +6273,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_common_motion_prefersreducedmotion",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "prefersreducedmotion()"
     },
     {
@@ -6174,8 +6284,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_common_motion_damp",
-      "community": 45,
-      "community_name": "BoardEnvironment.tsx",
+      "community": 21,
+      "community_name": "Territory3D.tsx",
       "norm_label": "damp()"
     },
     {
@@ -6186,7 +6296,7 @@
       "_origin": "ast",
       "id": "src_components_common_usetroopdelta",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "usetroopdelta.ts"
     },
     {
@@ -6197,7 +6307,7 @@
       "_origin": "ast",
       "id": "src_components_common_usetroopdelta_troop_delta_ms",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "troop_delta_ms"
     },
     {
@@ -6208,7 +6318,7 @@
       "_origin": "ast",
       "id": "src_components_common_usetroopdelta_troopdelta",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "troopdelta"
     },
     {
@@ -6219,7 +6329,7 @@
       "_origin": "ast",
       "id": "src_components_common_usetroopdelta_usetroopdelta",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "usetroopdelta()"
     },
     {
@@ -6230,7 +6340,7 @@
       "_origin": "ast",
       "id": "src_components_common_usetroopdelta_formatdelta",
       "community": 34,
-      "community_name": "FactionId",
+      "community_name": "TerritoryBadge.tsx",
       "norm_label": "formatdelta()"
     },
     {
@@ -6240,8 +6350,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_webgl",
-      "community": 28,
-      "community_name": "GameBoard3D.tsx",
+      "community": 26,
+      "community_name": "CombatModal.tsx",
       "norm_label": "webgl.ts"
     },
     {
@@ -6251,8 +6361,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_common_webgl_haswebgl",
-      "community": 28,
-      "community_name": "GameBoard3D.tsx",
+      "community": 26,
+      "community_name": "CombatModal.tsx",
       "norm_label": "haswebgl()"
     },
     {
@@ -6262,7 +6372,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "attackpanel.tsx"
     },
@@ -6273,7 +6383,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_dicechoice",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "dicechoice"
     },
@@ -6284,7 +6394,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_mode_options",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "mode_options"
     },
@@ -6295,7 +6405,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_mode_options_short",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "mode_options_short"
     },
@@ -6306,7 +6416,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_targetodds",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "targetodds"
     },
@@ -6317,8 +6427,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_targetswithodds",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 63,
+      "community_name": "AttackPanel.tsx",
       "norm_label": "targetswithodds()"
     },
     {
@@ -6328,7 +6438,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_pct",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "pct()"
     },
@@ -6339,7 +6449,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_tier",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "tier()"
     },
@@ -6350,7 +6460,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_onedecimal",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "onedecimal()"
     },
@@ -6361,7 +6471,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_tradetier",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "tradetier()"
     },
@@ -6372,7 +6482,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_oddschips",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "oddschips"
     },
@@ -6383,7 +6493,7 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "src_components_hud_attackpanel_attackpanelprops",
-      "community": 40,
+      "community": 63,
       "community_name": "AttackPanel.tsx",
       "norm_label": "attackpanelprops"
     },
@@ -6483,7 +6593,7 @@
       "_origin": "ast",
       "id": "src_components_hud_bottomsheet",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "bottomsheet.tsx"
     },
     {
@@ -6494,7 +6604,7 @@
       "_origin": "ast",
       "id": "src_components_hud_bottomsheet_sheetlevel",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "sheetlevel"
     },
     {
@@ -6505,7 +6615,7 @@
       "_origin": "ast",
       "id": "src_components_hud_bottomsheet_next",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "next"
     },
     {
@@ -6516,7 +6626,7 @@
       "_origin": "ast",
       "id": "src_components_hud_bottomsheet_label",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "label"
     },
     {
@@ -6527,7 +6637,7 @@
       "_origin": "ast",
       "id": "src_components_hud_bottomsheet_bottomsheet",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "bottomsheet"
     },
     {
@@ -6537,8 +6647,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_hud_coachmark",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "coachmark.tsx"
     },
     {
@@ -6548,8 +6658,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_hud_coachmark_coachmark",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "coachmark"
     },
     {
@@ -6559,8 +6669,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_hud_guidepanel",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "guidepanel.tsx"
     },
     {
@@ -6570,8 +6680,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_components_hud_guidepanel_zone_order",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "zone_order"
     },
     {
@@ -6581,8 +6691,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_components_hud_guidepanel_guidepanel",
-      "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "guidepanel"
     },
     {
@@ -6758,7 +6868,7 @@
       "_origin": "ast",
       "id": "src_components_hud_sidebar",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "sidebar.tsx"
     },
     {
@@ -6769,7 +6879,7 @@
       "_origin": "ast",
       "id": "src_components_hud_sidebar_logpanel",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "logpanel"
     },
     {
@@ -6780,7 +6890,7 @@
       "_origin": "ast",
       "id": "src_components_hud_sidebar_sidebar",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "sidebar"
     },
     {
@@ -7065,8 +7175,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_map_territorynode",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "territorynode.tsx"
     },
     {
@@ -7076,8 +7186,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_map_territorynode_nodevariant",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "nodevariant"
     },
     {
@@ -7098,8 +7208,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_components_map_territorynode_splitname",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "splitname()"
     },
     {
@@ -7109,8 +7219,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_map_territorynode_variant_text",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "variant_text"
     },
     {
@@ -7120,8 +7230,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "src_components_map_territorynode_factionmark",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "factionmark"
     },
     {
@@ -7131,8 +7241,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_components_map_territorynode_territorynode",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "territorynode"
     },
     {
@@ -7208,8 +7318,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_map_layout2d_node_w",
-      "community": 18,
-      "community_name": "GameMap.tsx",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "node_w"
     },
     {
@@ -7219,8 +7329,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_components_map_layout2d_node_h",
-      "community": 18,
-      "community_name": "GameMap.tsx",
+      "community": 70,
+      "community_name": "TerritoryNode.tsx",
       "norm_label": "node_h"
     },
     {
@@ -7516,8 +7626,8 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "src_components_modals_combatmodal_sequencestate",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 50,
+      "community_name": "CombatDice2D.tsx",
       "norm_label": "sequencestate"
     },
     {
@@ -7571,7 +7681,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_modals_occupydialog",
-      "community": 38,
+      "community": 72,
       "community_name": "useGameStore",
       "norm_label": "occupydialog.tsx"
     },
@@ -7582,8 +7692,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_modals_occupydialog_occupydialog",
-      "community": 23,
-      "community_name": "App.tsx",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": "occupydialog"
     },
     {
@@ -7593,7 +7703,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_modals_occupydialog_occupybody",
-      "community": 38,
+      "community": 72,
       "community_name": "useGameStore",
       "norm_label": "occupybody()"
     },
@@ -7605,7 +7715,7 @@
       "_origin": "ast",
       "id": "src_components_modals_victorymodal",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "victorymodal.tsx"
     },
     {
@@ -7616,7 +7726,7 @@
       "_origin": "ast",
       "id": "src_components_modals_victorymodal_condition_labels",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "condition_labels"
     },
     {
@@ -7627,7 +7737,7 @@
       "_origin": "ast",
       "id": "src_components_modals_victorymodal_victorymodal",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "victorymodal"
     },
     {
@@ -7637,8 +7747,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_online_joinscreen",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "joinscreen.tsx"
     },
     {
@@ -7648,8 +7758,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_components_online_joinscreen_joinscreen",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "joinscreen()"
     },
     {
@@ -7659,8 +7769,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_online_roomscreen",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "roomscreen.tsx"
     },
     {
@@ -7670,8 +7780,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_sharelinkprops",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "sharelinkprops"
     },
     {
@@ -7681,8 +7791,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_sharelink",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "sharelink"
     },
     {
@@ -7692,8 +7802,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_seatrowprops",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "seatrowprops"
     },
     {
@@ -7703,8 +7813,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_seatstatus",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "seatstatus()"
     },
     {
@@ -7714,8 +7824,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_seatrow",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "seatrow"
     },
     {
@@ -7725,8 +7835,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_connecting",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "connecting()"
     },
     {
@@ -7736,8 +7846,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "src_components_online_roomscreen_roomscreen",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "roomscreen()"
     },
     {
@@ -7780,8 +7890,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_setup_setupscreen_playerdraft",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 17,
+      "community_name": "SetupScreen.tsx",
       "norm_label": "playerdraft"
     },
     {
@@ -7956,8 +8066,8 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "src_components_setup_setupscreen_factionpickerprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 17,
+      "community_name": "SetupScreen.tsx",
       "norm_label": "factionpickerprops"
     },
     {
@@ -7978,8 +8088,8 @@
       "source_location": "L158",
       "_origin": "ast",
       "id": "src_components_setup_setupscreen_dossierprops",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 17,
+      "community_name": "SetupScreen.tsx",
       "norm_label": "dossierprops"
     },
     {
@@ -8055,8 +8165,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_story_actinterlude",
-      "community": 29,
-      "community_name": "storyStore.ts",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": "actinterlude.tsx"
     },
     {
@@ -8066,8 +8176,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_story_actinterlude_actinterlude",
-      "community": 29,
-      "community_name": "storyStore.ts",
+      "community": 72,
+      "community_name": "useGameStore",
       "norm_label": "actinterlude"
     },
     {
@@ -8078,7 +8188,7 @@
       "_origin": "ast",
       "id": "src_components_story_chroniclepanel",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "chroniclepanel.tsx"
     },
     {
@@ -8089,7 +8199,7 @@
       "_origin": "ast",
       "id": "src_components_story_chroniclepanel_tone_label",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "tone_label"
     },
     {
@@ -8100,7 +8210,7 @@
       "_origin": "ast",
       "id": "src_components_story_chroniclepanel_dispatchitem",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "dispatchitem"
     },
     {
@@ -8111,7 +8221,7 @@
       "_origin": "ast",
       "id": "src_components_story_chroniclepanel_chroniclepanel",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "chroniclepanel"
     },
     {
@@ -8122,7 +8232,7 @@
       "_origin": "ast",
       "id": "src_components_story_prologuescreen",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "prologuescreen.tsx"
     },
     {
@@ -8133,7 +8243,7 @@
       "_origin": "ast",
       "id": "src_components_story_prologuescreen_prologuescreen",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "prologuescreen()"
     },
     {
@@ -8144,7 +8254,7 @@
       "_origin": "ast",
       "id": "src_components_story_storyart",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "storyart.tsx"
     },
     {
@@ -8155,7 +8265,7 @@
       "_origin": "ast",
       "id": "src_components_story_storyart_storyartprops",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "storyartprops"
     },
     {
@@ -8166,7 +8276,7 @@
       "_origin": "ast",
       "id": "src_components_story_storyart_storyart",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "storyart"
     },
     {
@@ -8209,8 +8319,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_story_titlescreen",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 62,
+      "community_name": "storyStore.ts",
       "norm_label": "titlescreen.tsx"
     },
     {
@@ -8220,8 +8330,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_story_titlescreen_titleloop",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 62,
+      "community_name": "storyStore.ts",
       "norm_label": "titleloop()"
     },
     {
@@ -8231,8 +8341,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_components_story_titlescreen_titlescreen",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 62,
+      "community_name": "storyStore.ts",
       "norm_label": "titlescreen()"
     },
     {
@@ -8242,8 +8352,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_ambient",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "data/ambient.ts"
     },
     {
@@ -8253,8 +8363,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_data_ambient_isrecord",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "isrecord()"
     },
     {
@@ -8264,8 +8374,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_data_ambient_isfinitenumber",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "isfinitenumber()"
     },
     {
@@ -8275,8 +8385,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_data_ambient_tovec3",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "tovec3()"
     },
     {
@@ -8286,8 +8396,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_data_ambient_toroad",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "toroad()"
     },
     {
@@ -8297,8 +8407,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_data_ambient_parsetraffic",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "parsetraffic()"
     },
     {
@@ -8308,8 +8418,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_data_ambient_gettrafficdata",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "norm_label": "gettrafficdata()"
     },
     {
@@ -8319,8 +8429,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "src_data_ambient_boat_routes",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "boat_routes"
     },
     {
@@ -8330,8 +8440,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_data_ambient_gull_flocks",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gull_flocks"
     },
     {
@@ -8341,8 +8451,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_balance",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 64,
+      "community_name": "data/index.ts",
       "norm_label": "balance.ts"
     },
     {
@@ -8352,8 +8462,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_data_balance_balance",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 64,
+      "community_name": "data/index.ts",
       "norm_label": "balance"
     },
     {
@@ -8363,8 +8473,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_data_balance_overridebalance",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 64,
+      "community_name": "data/index.ts",
       "norm_label": "overridebalance()"
     },
     {
@@ -8374,8 +8484,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_board3d",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "data/board3d.ts"
     },
     {
@@ -8386,7 +8496,7 @@
       "_origin": "ast",
       "id": "src_data_board3d_model_urls",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "model_urls"
     },
     {
@@ -8396,8 +8506,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_data_board3d_emblem_urls",
-      "community": 41,
-      "community_name": "ArenaEmblem.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "emblem_urls"
     },
     {
@@ -8407,8 +8517,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_data_board3d_emblem_avif_urls",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 47,
+      "community_name": "PlayerPanel.tsx",
       "norm_label": "emblem_avif_urls"
     },
     {
@@ -8419,7 +8529,7 @@
       "_origin": "ast",
       "id": "src_data_board3d_draco_decoder_path",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "draco_decoder_path"
     },
     {
@@ -8429,8 +8539,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_data_board3d_isrecord",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "isrecord()"
     },
     {
@@ -8440,8 +8550,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_data_board3d_isfinitenumber",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "isfinitenumber()"
     },
     {
@@ -8451,8 +8561,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_data_board3d_toanchor",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "toanchor()"
     },
     {
@@ -8462,8 +8572,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_data_board3d_parseboardmeta",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "parseboardmeta()"
     },
     {
@@ -8473,8 +8583,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_data_board3d_getboardmeta",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 92,
+      "community_name": "data/board3d.ts",
       "norm_label": "getboardmeta()"
     },
     {
@@ -8484,7 +8594,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_cards",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "data/cards.ts"
     },
@@ -8495,7 +8605,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_data_cards_symbol_assignment",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "symbol_assignment"
     },
@@ -8506,7 +8616,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_data_cards_territory_cards",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "territory_cards"
     },
@@ -8517,8 +8627,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_data_cards_getsetbonus",
-      "community": 10,
-      "community_name": "CardHandPanel.tsx",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "getsetbonus()"
     },
     {
@@ -8528,7 +8638,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_data_cards_event_cards",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "event_cards"
     },
@@ -8539,7 +8649,7 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "src_data_cards_event_cards_2p",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "event_cards_2p"
     },
@@ -8550,8 +8660,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_coach",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coach.ts"
     },
     {
@@ -8561,8 +8671,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_data_coach_coachcontext",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coachcontext"
     },
     {
@@ -8572,8 +8682,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_data_coach_coachstep",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coachstep"
     },
     {
@@ -8583,8 +8693,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_data_coach_coach_steps",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coach_steps"
     },
     {
@@ -8605,8 +8715,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_data_combattimeline_combat_ms",
-      "community": 25,
-      "community_name": "CombatArena3D.tsx",
+      "community": 26,
+      "community_name": "CombatModal.tsx",
       "norm_label": "combat_ms"
     },
     {
@@ -8704,8 +8814,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_data_factions_faction_definitions",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 31,
+      "community_name": "BoardScene.tsx",
       "norm_label": "faction_definitions"
     },
     {
@@ -8716,7 +8826,7 @@
       "_origin": "ast",
       "id": "src_data_factions_all_faction_ids",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "all_faction_ids"
     },
     {
@@ -8726,7 +8836,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_index",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "data/index.ts"
     },
@@ -8782,7 +8892,7 @@
       "_origin": "ast",
       "id": "src_data_story_newspaper",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "newspaper"
     },
     {
@@ -8793,7 +8903,7 @@
       "_origin": "ast",
       "id": "src_data_story_chronicler",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "chronicler"
     },
     {
@@ -8804,7 +8914,7 @@
       "_origin": "ast",
       "id": "src_data_story_prologue",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "prologue"
     },
     {
@@ -8836,8 +8946,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "src_data_story_faction_lore",
-      "community": 23,
-      "community_name": "App.tsx",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "faction_lore"
     },
     {
@@ -8847,8 +8957,8 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "src_data_story_zone_lore",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "zone_lore"
     },
     {
@@ -8870,7 +8980,7 @@
       "_origin": "ast",
       "id": "src_data_story_epilogues",
       "community": 29,
-      "community_name": "storyStore.ts",
+      "community_name": "VictoryModal.tsx",
       "norm_label": "epilogues"
     },
     {
@@ -8924,8 +9034,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_data_territories_territory_definitions",
-      "community": 20,
-      "community_name": "data/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "territory_definitions"
     },
     {
@@ -8935,8 +9045,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_data_territories_zone_definitions",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 31,
+      "community_name": "BoardScene.tsx",
       "norm_label": "zone_definitions"
     },
     {
@@ -8958,7 +9068,7 @@
       "_origin": "ast",
       "id": "src_data_territories_isterritoryid",
       "community": 20,
-      "community_name": "data/index.ts",
+      "community_name": "useBoardModels.ts",
       "norm_label": "isterritoryid()"
     },
     {
@@ -8968,8 +9078,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_ai",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "ai.ts"
     },
     {
@@ -8979,8 +9089,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_engine_ai_aiaction",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aiaction"
     },
     {
@@ -8990,8 +9100,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_engine_ai_ownedterritories",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "ownedterritories()"
     },
     {
@@ -9001,8 +9111,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_engine_ai_borderterritories",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "borderterritories()"
     },
     {
@@ -9012,8 +9122,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_engine_ai_attacktargetscore",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "attacktargetscore()"
     },
     {
@@ -9023,8 +9133,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "src_engine_ai_aichoosereinforcement",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aichoosereinforcement()"
     },
     {
@@ -9034,8 +9144,8 @@
       "source_location": "L130",
       "_origin": "ast",
       "id": "src_engine_ai_findbestset",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "findbestset()"
     },
     {
@@ -9056,8 +9166,8 @@
       "source_location": "L176",
       "_origin": "ast",
       "id": "src_engine_ai_territorycount",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "territorycount()"
     },
     {
@@ -9067,8 +9177,8 @@
       "source_location": "L185",
       "_origin": "ast",
       "id": "src_engine_ai_aichooseevent",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aichooseevent()"
     },
     {
@@ -9079,7 +9189,7 @@
       "_origin": "ast",
       "id": "src_engine_ai_ai_max_attacks_per_turn",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "ai_max_attacks_per_turn"
     },
     {
@@ -9101,7 +9211,7 @@
       "_origin": "ast",
       "id": "src_engine_ai_aichooseattack",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "aichooseattack()"
     },
     {
@@ -9111,8 +9221,8 @@
       "source_location": "L345",
       "_origin": "ast",
       "id": "src_engine_ai_aimovementdecision",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aimovementdecision"
     },
     {
@@ -9122,8 +9232,8 @@
       "source_location": "L358",
       "_origin": "ast",
       "id": "src_engine_ai_enemypressure",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "enemypressure()"
     },
     {
@@ -9133,8 +9243,8 @@
       "source_location": "L365",
       "_origin": "ast",
       "id": "src_engine_ai_aichooseoccupation",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aichooseoccupation()"
     },
     {
@@ -9145,7 +9255,7 @@
       "_origin": "ast",
       "id": "src_engine_ai_aichoosemovement",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "aichoosemovement()"
     },
     {
@@ -9156,7 +9266,7 @@
       "_origin": "ast",
       "id": "src_engine_ai_aichoosebarricade",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "aichoosebarricade()"
     },
     {
@@ -9166,8 +9276,8 @@
       "source_location": "L426",
       "_origin": "ast",
       "id": "src_engine_ai_aiturnplan",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 66,
+      "community_name": "ai.ts",
       "norm_label": "aiturnplan"
     },
     {
@@ -9178,7 +9288,7 @@
       "_origin": "ast",
       "id": "src_engine_ai_planaiturn",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "planaiturn()"
     },
     {
@@ -9188,8 +9298,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_barricade",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "barricade.ts"
     },
     {
@@ -9199,8 +9309,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_engine_barricade_barricadecost",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "barricadecost()"
     },
     {
@@ -9210,8 +9320,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_engine_barricade_barricadeblocker",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "barricadeblocker()"
     },
     {
@@ -9221,8 +9331,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_engine_barricade_buildbarricade",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "buildbarricade()"
     },
     {
@@ -9232,8 +9342,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_engine_barricade_barricadespots",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "barricadespots()"
     },
     {
@@ -9243,8 +9353,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "src_engine_barricade_dropbarricade",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 93,
+      "community_name": "barricade.ts",
       "norm_label": "dropbarricade()"
     },
     {
@@ -9254,7 +9364,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_combat",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "engine/combat.ts"
     },
@@ -9265,7 +9375,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_engine_combat_rng",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "rng"
     },
@@ -9276,7 +9386,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_engine_combat_rolldie",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "rolldie()"
     },
@@ -9287,7 +9397,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_engine_combat_rolldice",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "rolldice()"
     },
@@ -9298,7 +9408,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_engine_combat_maxattackdice",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "maxattackdice()"
     },
@@ -9309,7 +9419,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_engine_combat_maxdefenddice",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "maxdefenddice()"
     },
@@ -9320,7 +9430,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_engine_combat_combatroll",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "combatroll"
     },
@@ -9331,7 +9441,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_engine_combat_defensebonus",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "defensebonus()"
     },
@@ -9342,7 +9452,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_engine_combat_resolvecombatroll",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "resolvecombatroll()"
     },
@@ -9353,8 +9463,8 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_engine_combat_iseffect",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 63,
+      "community_name": "AttackPanel.tsx",
       "norm_label": "iseffect()"
     },
     {
@@ -9364,8 +9474,8 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "src_engine_combat_hastruce",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 63,
+      "community_name": "AttackPanel.tsx",
       "norm_label": "hastruce()"
     },
     {
@@ -9375,7 +9485,7 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "src_engine_combat_attackvalidationresult",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "attackvalidationresult"
     },
@@ -9386,8 +9496,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "src_engine_combat_validateattack",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 63,
+      "community_name": "AttackPanel.tsx",
       "norm_label": "validateattack()"
     },
     {
@@ -9397,7 +9507,7 @@
       "source_location": "L179",
       "_origin": "ast",
       "id": "src_engine_combat_resolveattack",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "resolveattack()"
     },
@@ -9408,7 +9518,7 @@
       "source_location": "L222",
       "_origin": "ast",
       "id": "src_engine_combat_max_blitz_rounds",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "max_blitz_rounds"
     },
@@ -9419,7 +9529,7 @@
       "source_location": "L224",
       "_origin": "ast",
       "id": "src_engine_combat_attackordercontext",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "attackordercontext"
     },
@@ -9430,7 +9540,7 @@
       "source_location": "L233",
       "_origin": "ast",
       "id": "src_engine_combat_clampattackdice",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "clampattackdice()"
     },
@@ -9441,7 +9551,7 @@
       "source_location": "L244",
       "_origin": "ast",
       "id": "src_engine_combat_resolveattackorder",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "resolveattackorder()"
     },
@@ -9452,7 +9562,7 @@
       "source_location": "L287",
       "_origin": "ast",
       "id": "src_engine_combat_orderfromprefs",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "orderfromprefs()"
     },
@@ -9463,8 +9573,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_events",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "events.ts"
     },
     {
@@ -9485,8 +9595,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_engine_events_removecardfromhand",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "removecardfromhand()"
     },
     {
@@ -9496,8 +9606,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_engine_events_drawterritorycards",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "drawterritorycards()"
     },
     {
@@ -9507,8 +9617,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_engine_events_draweventcards",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "draweventcards()"
     },
     {
@@ -9518,8 +9628,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_engine_events_addeffect",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "addeffect()"
     },
     {
@@ -9529,8 +9639,8 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_engine_events_eventcardresult",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "eventcardresult"
     },
     {
@@ -9540,8 +9650,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_engine_events_resolveeventcard",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "resolveeventcard()"
     },
     {
@@ -9551,8 +9661,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "src_engine_events_resolveeventinner",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "resolveeventinner()"
     },
     {
@@ -9562,8 +9672,8 @@
       "source_location": "L304",
       "_origin": "ast",
       "id": "src_engine_events_canplayeventcard",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "canplayeventcard()"
     },
     {
@@ -9573,8 +9683,8 @@
       "source_location": "L343",
       "_origin": "ast",
       "id": "src_engine_events_no_territories",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 76,
+      "community_name": "events.ts",
       "norm_label": "no_territories"
     },
     {
@@ -9584,8 +9694,8 @@
       "source_location": "L346",
       "_origin": "ast",
       "id": "src_engine_events_geteventtargets",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 63,
+      "community_name": "AttackPanel.tsx",
       "norm_label": "geteventtargets()"
     },
     {
@@ -9595,7 +9705,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_index",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "engine/index.ts"
     },
@@ -9628,8 +9738,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_engine_movement_reachablefriendly",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "reachablefriendly()"
     },
     {
@@ -9826,7 +9936,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_odds",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "odds.ts"
     },
@@ -9837,7 +9947,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_engine_odds_attackodds",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "attackodds"
     },
@@ -9848,7 +9958,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_engine_odds_rolloutcomes",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "rolloutcomes"
     },
@@ -9859,7 +9969,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_engine_odds_rollcache",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "rollcache"
     },
@@ -9870,7 +9980,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_engine_odds_faces",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "faces()"
     },
@@ -9881,7 +9991,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_engine_odds_oddscontext",
-      "community": 44,
+      "community": 14,
       "community_name": "engine/index.ts",
       "norm_label": "oddscontext"
     },
@@ -9904,7 +10014,7 @@
       "_origin": "ast",
       "id": "src_engine_recap_summarizeturn",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "summarizeturn()"
     },
     {
@@ -9914,8 +10024,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_reinforcements",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "reinforcements.ts"
     },
     {
@@ -9925,8 +10035,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_engine_reinforcements_basereinforcements",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "basereinforcements()"
     },
     {
@@ -9947,8 +10057,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_engine_reinforcements_zonebonus",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "zonebonus()"
     },
     {
@@ -9958,8 +10068,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_engine_reinforcements_factionbonus",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "factionbonus()"
     },
     {
@@ -9969,8 +10079,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_engine_reinforcements_setcashbonus",
-      "community": 10,
-      "community_name": "CardHandPanel.tsx",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "setcashbonus()"
     },
     {
@@ -9980,8 +10090,8 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "src_engine_reinforcements_scioperopenalty",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "scioperopenalty()"
     },
     {
@@ -9991,8 +10101,8 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "src_engine_reinforcements_calculatereinforcements",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 83,
+      "community_name": "reinforcements.ts",
       "norm_label": "calculatereinforcements()"
     },
     {
@@ -10002,7 +10112,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_setup",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "setup.ts"
     },
@@ -10013,7 +10123,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_engine_setup_shuffle",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "shuffle()"
     },
@@ -10024,7 +10134,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_engine_setup_uuid",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "uuid()"
     },
@@ -10035,7 +10145,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_engine_setup_initial_troops",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "initial_troops"
     },
@@ -10046,7 +10156,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_engine_setup_assignterritories",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "assignterritories()"
     },
@@ -10057,7 +10167,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_engine_setup_distributeinitialtroops",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "distributeinitialtroops()"
     },
@@ -10068,7 +10178,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "src_engine_setup_createinitialgamestate",
-      "community": 20,
+      "community": 64,
       "community_name": "data/index.ts",
       "norm_label": "createinitialgamestate()"
     },
@@ -10079,8 +10189,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_engine_victory",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "victory.ts"
     },
     {
@@ -10101,8 +10211,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_engine_victory_checktotaldomination",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "checktotaldomination()"
     },
     {
@@ -10112,8 +10222,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_engine_victory_checkpoliticalcontrol",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "checkpoliticalcontrol()"
     },
     {
@@ -10123,8 +10233,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "src_engine_victory_checkelimination",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "checkelimination()"
     },
     {
@@ -10134,8 +10244,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_engine_victory_updatepiazzahold",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "updatepiazzahold()"
     },
     {
@@ -10145,8 +10255,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_engine_victory_geteliminatedplayerids",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "geteliminatedplayerids()"
     },
     {
@@ -10156,8 +10266,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_engine_victory_checkvictory",
-      "community": 44,
-      "community_name": "engine/index.ts",
+      "community": 85,
+      "community_name": "victory.ts",
       "norm_label": "checkvictory()"
     },
     {
@@ -10168,7 +10278,7 @@
       "_origin": "ast",
       "id": "src_hooks_useaiplayer",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "useaiplayer.ts"
     },
     {
@@ -10179,7 +10289,7 @@
       "_origin": "ast",
       "id": "src_hooks_useaiplayer_focuson",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "focuson()"
     },
     {
@@ -10190,7 +10300,7 @@
       "_origin": "ast",
       "id": "src_hooks_useaiplayer_useaiplayer",
       "community": 44,
-      "community_name": "engine/index.ts",
+      "community_name": "useAIPlayer.ts",
       "norm_label": "useaiplayer()"
     },
     {
@@ -10200,7 +10310,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_useautosave",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "useautosave.ts"
     },
@@ -10211,7 +10321,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_hooks_useautosave_useautosave",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "useautosave()"
     },
@@ -10255,8 +10365,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_hooks_usegameaudio_useaudiounlock",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "useaudiounlock()"
     },
     {
@@ -10321,8 +10431,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_useisnarrow",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 40,
+      "community_name": "Sidebar.tsx",
       "norm_label": "useisnarrow.ts"
     },
     {
@@ -10332,8 +10442,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_hooks_useisnarrow_subscribe",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 40,
+      "community_name": "Sidebar.tsx",
       "norm_label": "subscribe()"
     },
     {
@@ -10343,8 +10453,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_hooks_useisnarrow_useisnarrow",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 40,
+      "community_name": "Sidebar.tsx",
       "norm_label": "useisnarrow()"
     },
     {
@@ -10464,8 +10574,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_useterritoryinteraction",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "useterritoryinteraction.ts"
     },
     {
@@ -10486,8 +10596,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_hooks_useterritoryinteraction_empty",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "empty"
     },
     {
@@ -10508,8 +10618,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "main.tsx"
     },
     {
@@ -10574,8 +10684,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_online_codes_invitelink",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "invitelink()"
     },
     {
@@ -10608,7 +10718,7 @@
       "_origin": "ast",
       "id": "src_online_control",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "control.ts"
     },
     {
@@ -10618,8 +10728,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_online_control_onlineseat",
-      "community": 60,
-      "community_name": "onlineStore.ts",
+      "community": 38,
+      "community_name": "useControl.ts",
       "norm_label": "onlineseat"
     },
     {
@@ -10629,8 +10739,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_online_control_heartbeat_ms",
-      "community": 38,
-      "community_name": "useGameStore",
+      "community": 60,
+      "community_name": "onlineStore.ts",
       "norm_label": "heartbeat_ms"
     },
     {
@@ -10641,7 +10751,7 @@
       "_origin": "ast",
       "id": "src_online_control_stale_ms",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "stale_ms"
     },
     {
@@ -10652,7 +10762,7 @@
       "_origin": "ast",
       "id": "src_online_control_away_ms",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "away_ms"
     },
     {
@@ -10663,7 +10773,7 @@
       "_origin": "ast",
       "id": "src_online_control_presentmembers",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "presentmembers()"
     },
     {
@@ -10674,7 +10784,7 @@
       "_origin": "ast",
       "id": "src_online_control_cpudriveruid",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "cpudriveruid()"
     },
     {
@@ -10685,7 +10795,7 @@
       "_origin": "ast",
       "id": "src_online_control_shouldclaimcpu",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "shouldclaimcpu()"
     },
     {
@@ -10696,7 +10806,7 @@
       "_origin": "ast",
       "id": "src_online_control_absentseats",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "absentseats()"
     },
     {
@@ -10707,7 +10817,7 @@
       "_origin": "ast",
       "id": "src_online_control_controlleruid",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "controlleruid()"
     },
     {
@@ -10718,7 +10828,7 @@
       "_origin": "ast",
       "id": "src_online_control_drivesindex",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "drivesindex()"
     },
     {
@@ -10729,7 +10839,7 @@
       "_origin": "ast",
       "id": "src_online_control_islocalturn",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "islocalturn()"
     },
     {
@@ -10740,7 +10850,7 @@
       "_origin": "ast",
       "id": "src_online_control_autopilothere",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "autopilothere()"
     },
     {
@@ -10751,7 +10861,7 @@
       "_origin": "ast",
       "id": "src_online_control_runsai",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "runsai()"
     },
     {
@@ -10762,7 +10872,7 @@
       "_origin": "ast",
       "id": "src_online_control_viewerid",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "viewerid()"
     },
     {
@@ -10772,8 +10882,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "src_online_control_waitinglabel",
-      "community": 23,
-      "community_name": "App.tsx",
+      "community": 32,
+      "community_name": "PhaseBar.tsx",
       "norm_label": "waitinglabel()"
     },
     {
@@ -10893,8 +11003,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_online_localtransport",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "localtransport.ts"
     },
     {
@@ -10904,8 +11014,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_online_localtransport_read",
-      "community": 33,
-      "community_name": "types.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "read()"
     },
     {
@@ -10915,8 +11025,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_online_localtransport_getchannel",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "getchannel()"
     },
     {
@@ -10926,8 +11036,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_online_localtransport_roommessage",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "roommessage"
     },
     {
@@ -10937,8 +11047,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_online_localtransport_locallisteners",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "locallisteners"
     },
     {
@@ -10948,8 +11058,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_online_localtransport_write",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "write()"
     },
     {
@@ -10959,8 +11069,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_online_localtransport_localtransport",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "localtransport"
     },
     {
@@ -10981,8 +11091,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_online_onlinestore_seatdraft",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 60,
+      "community_name": "onlineStore.ts",
       "norm_label": "seatdraft"
     },
     {
@@ -11069,8 +11179,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_online_onlinestore_allseatstaken",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "allseatstaken()"
     },
     {
@@ -11113,8 +11223,8 @@
       "source_location": "L153",
       "_origin": "ast",
       "id": "src_online_onlinestore_useonlinestore",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "useonlinestore"
     },
     {
@@ -11124,8 +11234,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_online_playername",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "playername.ts"
     },
     {
@@ -11135,8 +11245,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_online_playername_default_online_name",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "default_online_name"
     },
     {
@@ -11146,8 +11256,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_online_playername_loadplayername",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "loadplayername()"
     },
     {
@@ -11157,8 +11267,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_online_playername_saveplayername",
-      "community": 17,
-      "community_name": "SetupScreen.tsx",
+      "community": 82,
+      "community_name": "useOnlineStore",
       "norm_label": "saveplayername()"
     },
     {
@@ -11223,8 +11333,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_online_types_seat",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 71,
+      "community_name": "RoomScreen.tsx",
       "norm_label": "seat"
     },
     {
@@ -11278,8 +11388,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_online_types_roomerror",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": "roomerror"
     },
     {
@@ -11289,8 +11399,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_online_types_roomerror_constructor",
-      "community": 53,
-      "community_name": "firebaseTransport.ts",
+      "community": 78,
+      "community_name": "localTransport.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -11477,7 +11587,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "usecontrol.ts"
     },
     {
@@ -11488,7 +11598,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol_useonlineseat",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "useonlineseat()"
     },
     {
@@ -11498,7 +11608,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_online_usecontrol_uselocalturn",
-      "community": 38,
+      "community": 72,
       "community_name": "useGameStore",
       "norm_label": "uselocalturn()"
     },
@@ -11510,7 +11620,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol_useautopilot",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "useautopilot()"
     },
     {
@@ -11521,7 +11631,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol_useviewerid",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "useviewerid()"
     },
     {
@@ -11532,7 +11642,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol_none",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "none"
     },
     {
@@ -11554,7 +11664,7 @@
       "_origin": "ast",
       "id": "src_online_usecontrol_usedrivescurrent",
       "community": 38,
-      "community_name": "useGameStore",
+      "community_name": "useControl.ts",
       "norm_label": "usedrivescurrent()"
     },
     {
@@ -11762,8 +11872,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_store_audiostore_useaudiostore",
-      "community": 52,
-      "community_name": "audioStore.ts",
+      "community": 58,
+      "community_name": "AudioControls.tsx",
       "norm_label": "useaudiostore"
     },
     {
@@ -11784,8 +11894,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_store_gamestore",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "gamestore.ts"
     },
     {
@@ -11806,8 +11916,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_store_gamestore_drawterritorycard",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "drawterritorycard()"
     },
     {
@@ -11817,8 +11927,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_store_gamestore_nextactiveplayerindex",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 41,
+      "community_name": "gameStore.ts",
       "norm_label": "nextactiveplayerindex()"
     },
     {
@@ -11828,7 +11938,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "src_store_gamestore_usegamestore",
-      "community": 38,
+      "community": 72,
       "community_name": "useGameStore",
       "norm_label": "usegamestore"
     },
@@ -11839,7 +11949,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_store_savedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "savedgame.ts"
     },
@@ -11850,7 +11960,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_store_savedgame_savedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "savedgame"
     },
@@ -11861,7 +11971,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_store_savedgame_issavedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "issavedgame()"
     },
@@ -11872,7 +11982,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_store_savedgame_loadsavedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "loadsavedgame()"
     },
@@ -11883,7 +11993,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_store_savedgame_writesavedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "writesavedgame()"
     },
@@ -11894,7 +12004,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_store_savedgame_clearsavedgame",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "clearsavedgame()"
     },
@@ -11905,8 +12015,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_store_savedgame_continuesavedgame",
-      "community": 47,
-      "community_name": "PlayerPanel.tsx",
+      "community": 62,
+      "community_name": "storyStore.ts",
       "norm_label": "continuesavedgame()"
     },
     {
@@ -12004,8 +12114,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_store_settingsstore_cpu_delay_factor",
-      "community": 58,
-      "community_name": "AudioControls.tsx",
+      "community": 23,
+      "community_name": "App.tsx",
       "norm_label": "cpu_delay_factor"
     },
     {
@@ -12015,7 +12125,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_store_storystore",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "storystore.ts"
     },
@@ -12026,7 +12136,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_store_storystore_storysnapshot",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "storysnapshot"
     },
@@ -12037,8 +12147,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_store_storystore_storystore",
-      "community": 29,
-      "community_name": "storyStore.ts",
+      "community": 4,
+      "community_name": "types/index.ts",
       "norm_label": "storystore"
     },
     {
@@ -12048,7 +12158,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_store_storystore_usestorystore",
-      "community": 29,
+      "community": 62,
       "community_name": "storyStore.ts",
       "norm_label": "usestorystore"
     },
@@ -12059,8 +12169,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_store_tutorialstore",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "tutorialstore.ts"
     },
     {
@@ -12070,8 +12180,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_store_tutorialstore_coachstepid",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coachstepid"
     },
     {
@@ -12081,8 +12191,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_store_tutorialstore_coach_step_ids",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "coach_step_ids"
     },
     {
@@ -12092,8 +12202,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_store_tutorialstore_persisted",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "persisted"
     },
     {
@@ -12103,8 +12213,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_store_tutorialstore_read",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "read()"
     },
     {
@@ -12114,8 +12224,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_store_tutorialstore_tutorialstore",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "tutorialstore"
     },
     {
@@ -12125,8 +12235,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_store_tutorialstore_usetutorialstore",
-      "community": 14,
-      "community_name": "CoachMark.tsx",
+      "community": 19,
+      "community_name": "narrative.ts",
       "norm_label": "usetutorialstore"
     },
     {
@@ -12170,7 +12280,7 @@
       "_origin": "ast",
       "id": "src_store_uistore_sidebartab",
       "community": 40,
-      "community_name": "AttackPanel.tsx",
+      "community_name": "Sidebar.tsx",
       "norm_label": "sidebartab"
     },
     {
@@ -12279,8 +12389,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_types_ambient_boatroute",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 73,
+      "community_name": "Boats.tsx",
       "norm_label": "boatroute"
     },
     {
@@ -12290,8 +12400,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_types_ambient_gullflock",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 69,
+      "community_name": "CityLife.tsx",
       "norm_label": "gullflock"
     },
     {
@@ -12301,8 +12411,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_types_audio",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 59,
+      "community_name": "music.ts",
       "norm_label": "audio.ts"
     },
     {
@@ -12312,8 +12422,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_types_audio_sfxname",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 59,
+      "community_name": "music.ts",
       "norm_label": "sfxname"
     },
     {
@@ -12323,8 +12433,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_types_audio_musicmood",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 59,
+      "community_name": "music.ts",
       "norm_label": "musicmood"
     },
     {
@@ -12334,8 +12444,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_types_audio_sfxoptions",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 59,
+      "community_name": "music.ts",
       "norm_label": "sfxoptions"
     },
     {
@@ -12345,8 +12455,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_types_audio_audiosettings",
-      "community": 36,
-      "community_name": "AudioEngine",
+      "community": 52,
+      "community_name": "audioStore.ts",
       "norm_label": "audiosettings"
     },
     {
@@ -12642,8 +12752,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_types_combat_combatstage",
-      "community": 4,
-      "community_name": "types/index.ts",
+      "community": 50,
+      "community_name": "CombatDice2D.tsx",
       "norm_label": "combatstage"
     },
     {
@@ -12653,8 +12763,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_types_combat_combatside",
-      "community": 69,
-      "community_name": "CombatSquad.tsx",
+      "community": 24,
+      "community_name": "arenaLayout.ts",
       "norm_label": "combatside"
     },
     {
@@ -13027,8 +13137,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_types_player_factionid",
-      "community": 34,
-      "community_name": "FactionId",
+      "community": 4,
+      "community_name": "types/index.ts",
       "norm_label": "factionid"
     },
     {
@@ -13181,8 +13291,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_types_story_dispatch",
-      "community": 29,
-      "community_name": "storyStore.ts",
+      "community": 4,
+      "community_name": "types/index.ts",
       "norm_label": "dispatch"
     },
     {
@@ -14139,41 +14249,41 @@
       "_origin": "ast",
       "id": "readme",
       "community": 13,
-      "community_name": "React + TypeScript + Vite",
+      "community_name": "README.md",
       "norm_label": "readme.md"
     },
     {
-      "label": "React + TypeScript + Vite",
+      "label": "Cosa c'\u00e8 dentro",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L1",
+      "source_location": "L20",
       "_origin": "ast",
-      "id": "readme_react_typescript_vite",
+      "id": "readme_cosa_c_\u00e8_dentro",
       "community": 13,
-      "community_name": "React + TypeScript + Vite",
-      "norm_label": "react + typescript + vite"
+      "community_name": "README.md",
+      "norm_label": "cosa c'e dentro"
     },
     {
-      "label": "React Compiler",
+      "label": "Come si gioca",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L10",
+      "source_location": "L43",
       "_origin": "ast",
-      "id": "readme_react_compiler",
+      "id": "readme_come_si_gioca",
       "community": 13,
-      "community_name": "React + TypeScript + Vite",
-      "norm_label": "react compiler"
+      "community_name": "README.md",
+      "norm_label": "come si gioca"
     },
     {
-      "label": "Expanding the ESLint configuration",
+      "label": "Avvio",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L14",
+      "source_location": "L57",
       "_origin": "ast",
-      "id": "readme_expanding_the_eslint_configuration",
+      "id": "readme_avvio",
       "community": 13,
-      "community_name": "React + TypeScript + Vite",
-      "norm_label": "expanding the eslint configuration"
+      "community_name": "README.md",
+      "norm_label": "avvio"
     },
     {
       "label": "src_styles_cards",
@@ -14189,8 +14299,8 @@
     },
     {
       "label": "src_data_traffic",
-      "community": 22,
-      "community_name": "Traffic.tsx",
+      "community": 80,
+      "community_name": "data/ambient.ts",
       "external": true,
       "file_type": "concept",
       "norm_label": "src_data_traffic",
@@ -14309,8 +14419,8 @@
     },
     {
       "label": "src_index",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "src_index",
@@ -14321,8 +14431,8 @@
     },
     {
       "label": "src_styles_animations",
-      "community": 48,
-      "community_name": "useGameAudio.ts",
+      "community": 23,
+      "community_name": "App.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "src_styles_animations",
@@ -15289,7 +15399,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15300,7 +15410,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15311,7 +15421,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15322,7 +15432,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15333,7 +15443,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15344,7 +15454,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15360,7 +15470,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
-      "target": "src_data_index",
+      "target": "src_components_combat_arenafeel",
       "confidence_score": 1.0
     },
     {
@@ -15369,6 +15479,90 @@
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
       "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_addtrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_decaytrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_impactfeel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_shake_max",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_shakeat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_components_combat_arenafeel_trauma_decay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
+      "target": "src_data_index",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
@@ -15516,6 +15710,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check",
+      "target": "src_types_combat_combatview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/combat-check.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_combat_check",
       "target": "src_types_game_territorystate",
       "confidence_score": 1.0
     },
@@ -15560,7 +15766,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check_case",
@@ -15572,7 +15778,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "scripts/combat-check.ts",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_combat_check_case",
@@ -18057,7 +18263,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -18598,7 +18804,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -24084,7 +24290,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -24132,7 +24338,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26439,7 +26645,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26475,7 +26681,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26487,7 +26693,79 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel_addtrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel_decaytrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel_hit_stop_slow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel_impactfeel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_combat_arenafeel_shakeat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26499,7 +26777,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26511,7 +26789,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26523,7 +26801,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26535,7 +26813,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26547,7 +26825,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26558,7 +26836,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L164",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26569,7 +26847,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L128",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26580,7 +26858,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L126",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26591,7 +26869,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L127",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26602,7 +26880,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L100",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26613,7 +26891,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L92",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26624,7 +26902,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L302",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26635,7 +26913,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L259",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26646,7 +26924,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L131",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26657,7 +26935,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26668,7 +26946,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L291",
+      "source_location": "L311",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26679,7 +26957,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L275",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26690,7 +26968,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L218",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26701,7 +26979,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L210",
+      "source_location": "L230",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26712,7 +26990,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L129",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26723,7 +27001,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L71",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26734,7 +27012,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L48",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26745,7 +27023,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L251",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26756,7 +27034,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L155",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26767,7 +27045,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L253",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26778,7 +27056,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26790,7 +27068,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26802,7 +27080,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26814,7 +27092,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26826,7 +27104,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26838,7 +27116,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26850,7 +27128,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26862,7 +27140,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26874,7 +27152,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26886,7 +27164,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26898,7 +27176,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26910,7 +27188,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26922,7 +27200,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26934,7 +27212,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26946,7 +27224,31 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L14",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_common_motion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d",
+      "target": "src_components_common_motion_prefersreducedmotion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26958,7 +27260,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26970,7 +27272,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26982,7 +27284,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -26994,7 +27296,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27006,7 +27308,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27018,7 +27320,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27030,7 +27332,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27042,7 +27344,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27054,7 +27356,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d",
@@ -27066,7 +27368,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_timedsfx",
@@ -27078,7 +27380,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L40",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_diethrow",
@@ -27090,7 +27392,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_diethrow",
@@ -27102,7 +27404,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L166",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_arenascene",
@@ -27114,7 +27416,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L60",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_planthrows",
@@ -27126,7 +27428,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_planthrows",
@@ -27138,7 +27440,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L49",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_planthrows",
@@ -27150,7 +27452,19 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L93",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d_clockdriverprops",
+      "target": "src_components_combat_arenafeel_impactfeel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_clockdriverprops",
@@ -27162,7 +27476,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L97",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_clockdriverprops",
@@ -27174,7 +27488,19 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L118",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d_clockdriver",
+      "target": "src_components_combat_arenafeel_addtrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_clockdriver",
@@ -27182,11 +27508,35 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d_combatcamera",
+      "target": "src_components_combat_arenafeel_decaytrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/CombatArena3D.tsx",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_combatarena3d_combatcamera",
+      "target": "src_components_combat_arenafeel_shakeat",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L158",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_sceneprops",
@@ -27198,7 +27548,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L156",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_sceneprops",
@@ -27210,7 +27560,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L165",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_arenascene",
@@ -27222,7 +27572,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L263",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_combatarena3dprops",
@@ -27234,7 +27584,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/CombatArena3D.tsx",
-      "source_location": "L260",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_combatarena3d_combatarena3dprops",
@@ -28311,8 +28661,131 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_addtrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_decaytrauma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_hit_stop_slow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_impactfeel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_rest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_shake",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_shake_max",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_shakeat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_components_combat_arenafeel_trauma_decay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_types_combat_combatview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/combat/arenaFeel.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_components_combat_arenafeel",
+      "target": "src_types_index",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L52",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28334,7 +28807,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L15",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28345,7 +28818,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L24",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28356,7 +28829,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L22",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28367,7 +28840,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L35",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28378,7 +28851,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L29",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28389,7 +28862,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28400,7 +28873,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L39",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28411,7 +28884,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L46",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28422,7 +28895,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L20",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28433,7 +28906,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L21",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28444,7 +28917,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L26",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28455,7 +28928,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L19",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28466,7 +28939,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L17",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout",
@@ -28502,7 +28975,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L36",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout_dierestposition",
@@ -28514,7 +28987,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout_figurehome",
@@ -28526,7 +28999,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L47",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout_figuretarget",
@@ -28538,7 +29011,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L36",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout_dierestposition",
@@ -28550,7 +29023,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/combat/arenaLayout.ts",
-      "source_location": "L47",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_combat_arenalayout_figuretarget",
@@ -52706,36 +53179,36 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L1",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme",
-      "target": "readme_react_typescript_vite",
+      "target": "readme_avvio",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L14",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_react_typescript_vite",
-      "target": "readme_expanding_the_eslint_configuration",
+      "source": "readme",
+      "target": "readme_come_si_gioca",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L10",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_react_typescript_vite",
-      "target": "readme_react_compiler",
+      "source": "readme",
+      "target": "readme_cosa_c_\u00e8_dentro",
       "confidence_score": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "5108c5e10755533313bddf30d79131195a04ee4f"
+  "built_at_commit": "a74fd0c0739d3b06d56f3474a797ee14014931cd"
 }
